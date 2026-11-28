@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:i-ve-heard-this-somewhere-perm@afisha-art
-DTSTAMP:20261128T174907Z
+DTSTAMP:20261128T223203Z
 DTSTART:20261130T140000Z
 DTEND:20261130T160000Z
 SUMMARY:Концерт «Я где-то это слышал…»
@@ -24,25 +24,6 @@ URL:https://doublebasskakov.github.io/radar/#e=i-ve-heard-this-somewhere-
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Концерт «Я где-то это слышал…»
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:the-planets-of-the-little-prince-perm@afisha-art
-DTSTAMP:20261128T174907Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261129
-SUMMARY:Планеты Маленького Принца
-LOCATION:Планетарий\, Пермь
-DESCRIPTION:Мультимедийная полнокупольная и
- нтерпретация сказки Экзюпери\, сочетающ
- ая цифровую графику и литературный сюже
- т.\n\nhttps://www.afisha.ru/prm/schedule_exhibition/
-URL:https://doublebasskakov.github.io/radar/#e=the-planets-of-the-little-
- prince-perm
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Планеты Маленького Принца
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
