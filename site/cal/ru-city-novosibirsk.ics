@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:lecture-rodchenko-sargent-terborch-novosibirsk@afisha-art
-DTSTAMP:20261129T181815Z
+DTSTAMP:20261129T224113Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Лекторий: Родченко\, Сарджент\, Терб
@@ -30,74 +30,9 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:the-romanovs-novosibirsk@afisha-art
-DTSTAMP:20261129T181815Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-SUMMARY:Последний день: Романовы
-LOCATION:Исторический парк «Россия — моя ис
- тория»\, ул. Василия Старощука\, 24\, Новос
- ибирск
-DESCRIPTION:Масштабный мультимедийный проек
- т\, охватывающий 300-летнюю историю импер
- аторской династии через интерактивные 
- экраны и проекции.\nNone\nhttps://www.afisha.ru/exhibition
- /romanovy-290527/
-URL:https://doublebasskakov.github.io/radar/#e=the-romanovs-novosibirsk
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Романовы
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:the-rurikids-novosibirsk@afisha-art
-DTSTAMP:20261129T181815Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-SUMMARY:Последний день: Рюриковичи
-LOCATION:Исторический парк «Россия — моя ис
- тория»\, ул. Василия Старощука\, 24\, Новос
- ибирск
-DESCRIPTION:Цифровая выставка\, оживляющая ис
- торию древней Руси и первой правящей ди
- настии с помощью мультимедийных инстал
- ляций.\nNone\nhttps://www.afisha.ru/exhibition/ryurikovichi-290527/
-URL:https://doublebasskakov.github.io/radar/#e=the-rurikids-novosibirsk
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Рюриковичи
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:chronicle-of-the-history-of-the-siberian-military-novosibirsk@afisha-
- art
-DTSTAMP:20261129T181815Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-SUMMARY:Последний день: Летопись истории Си
- бирского воинства
-LOCATION:Исторический парк «Россия — моя ис
- тория»\, ул. Василия Старощука\, 24\, Новос
- ибирск
-DESCRIPTION:Специализированная мультимедийн
- ая выставка\, посвященная развитию воен
- ного дела и подвигам сибиряков.\nNone\nhttps://
- www.afisha.ru/exhibition/letopis-istorii-sibirskogo-voinstva-316309/
-URL:https://doublebasskakov.github.io/radar/#e=chronicle-of-the-history-o
- f-the-siberian-military-novosibirsk
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Летопись истории 
- Сибирского воинства
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:all-russian-composers-competition-siberian-rhapsody-named-af-novosibi
  rsk@afisha-art
-DTSTAMP:20261129T181815Z
+DTSTAMP:20261129T224113Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Открытие: Всероссийский конкурс ко
