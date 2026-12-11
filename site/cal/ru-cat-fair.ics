@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:painting-and-graphics-exhibition-with-auction-moscow@afisha-art
-DTSTAMP:20261210T191407Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:Открытие: Выставка живописи и графи
- ки с аукционом
+DTSTAMP:20261211T025407Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Последний день: Выставка живописи и
+  графики с аукционом
 LOCATION:Creativity Place\, Москва
 DESCRIPTION:Предновогодняя выставка-продажа 
  произведений живописи и графики в тради
@@ -25,8 +25,8 @@ URL:https://doublebasskakov.github.io/radar/#e=painting-and-graphics-exhi
  bition-with-auction-moscow
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Открытие: Выставка живописи и гра
- фики с аукционом
+DESCRIPTION:Последний день: Выставка живопис
+ и и графики с аукционом
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
