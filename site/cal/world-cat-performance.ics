@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ryman-in-rhythm-tyroneisaacstuart-london@afisha-art
-DTSTAMP:20261211T080118Z
+DTSTAMP:20261211T203723Z
 DTSTART:20261211T191500Z
 DTEND:20261211T211500Z
 SUMMARY:Ryman in Rhythm: tyroneisaacstuart
@@ -28,8 +28,46 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:therapeutic-group-tashkent@afisha-art
+DTSTAMP:20261211T203723Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Терапевтическая группа
+LOCATION:Арт-пространство «Артха»\, 1-й проез
+ д Мукими\, 8А (метро «Новза»)\, Ташкент\, Уз
+ бекистан
+DESCRIPTION:Терапевтическая группа в преддве
+ рии зимнего солнцестояния.\nvarious\nhttps://t.me/
+ kettuz/6733
+URL:https://doublebasskakov.github.io/radar/#e=therapeutic-group-tashkent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Терапевтическая группа
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:creative-meeting-tashkent@afisha-art
+DTSTAMP:20261211T203723Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Творческая встреча
+LOCATION:Мастерская «Сансара»\, Юнусабадски
+ й р-н\, Ц- 5\, дом 79\, Ташкент\, Узбекистан
+DESCRIPTION:Приглашаем вас на творческую вст
+ речу по созданию Лулы — женского талисм
+ ана с вашим личным намерением.\nvarious\nhttps:/
+ /t.me/artha_uz/12767
+URL:https://doublebasskakov.github.io/radar/#e=creative-meeting-tashkent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Творческая встреча
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:immersive-dance-performance-l-ombre-madrid-2@afisha-art
-DTSTAMP:20261211T080118Z
+DTSTAMP:20261211T203723Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270125
 SUMMARY:Иммерсивный танцевальный спектакл
@@ -51,7 +89,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cecilia-bengolea-shelly-belly-inna-real-life-madrid@afisha-art
-DTSTAMP:20261211T080118Z
+DTSTAMP:20261211T203723Z
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
 SUMMARY:Открытие: Сесилия Бенголеа. Шелли Б
@@ -74,7 +112,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:chanel-commission-lina-lapelyte-we-make-years-out-of-hours-berlin@afi
  sha-art
-DTSTAMP:20261211T080118Z
+DTSTAMP:20261211T203723Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: CHANEL Commission: Lina Lapelytė. W
@@ -97,7 +135,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:holland-festival-2027@afisha-art
-DTSTAMP:20261211T080118Z
+DTSTAMP:20261211T203723Z
 DTSTART;VALUE=DATE:20270603
 DTEND;VALUE=DATE:20270604
 SUMMARY:Открытие: Holland Festival 2027
