@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:imaginary-cosmos-samara@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Последний день: Воображаемый космо
@@ -27,24 +27,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Последний день: Воображаемый кос
  мос
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:packaging-station-samara@afisha-art
-DTSTAMP:20261211T203723Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:Упаковочная станция
-LOCATION:Галерея «Виктория»\, Самара
-DESCRIPTION:Художественный проект\, анализир
- ующий эстетику упаковки и повседневных 
- материалов через призму современного и
- скусства.\n\nhttps://www.afisha.ru/samara/schedule_exhibition/
-URL:https://doublebasskakov.github.io/radar/#e=packaging-station-samara
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Упаковочная станция
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

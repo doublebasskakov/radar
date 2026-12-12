@@ -7,8 +7,26 @@ X-WR-CALNAME:Радар — Мир / World · country-uzbekistan
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:kettu-play-tashkent@afisha-art
+DTSTAMP:20261212T025152Z
+DTSTART:20261213T140000Z
+DTEND:20261213T160000Z
+SUMMARY:КЕТТУ ИГРАТЬ
+LOCATION:Peggy’s Pub\, Яшнабадский р-н\, ул. Султа
+ нали Машхади\, 123А\, Ташкент\, Узбекистан
+DESCRIPTION:Игра командная\, несколько команд
+  от 6 до 12 человек в каждой.\nvarious\nhttps://t.me/ke
+ ttuz/6734
+URL:https://doublebasskakov.github.io/radar/#e=kettu-play-tashkent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:КЕТТУ ИГРАТЬ
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:therapeutic-group-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Терапевтическая группа
@@ -27,7 +45,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:creative-meeting-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Творческая встреча
@@ -45,26 +63,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kettu-play-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
-DTSTART:20261213T140000Z
-DTEND:20261213T160000Z
-SUMMARY:КЕТТУ ИГРАТЬ
-LOCATION:Peggy’s Pub\, Яшнабадский р-н\, ул. Султа
- нали Машхади\, 123А\, Ташкент\, Узбекистан
-DESCRIPTION:Игра командная\, несколько команд
-  от 6 до 12 человек в каждой.\nvarious\nhttps://t.me/ke
- ttuz/6734
-URL:https://doublebasskakov.github.io/radar/#e=kettu-play-tashkent
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:КЕТТУ ИГРАТЬ
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:hikmah-exhibition-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка Hikmah
@@ -82,7 +82,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:savitsky-s-diaries-old-and-new-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Дневники Савицкого.
@@ -105,7 +105,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:san-at-up-exhibition-project-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Последний день: Выставочный проект 
@@ -127,7 +127,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:interflows-exhibition-tashkent@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Последний день: Выставка Interflows

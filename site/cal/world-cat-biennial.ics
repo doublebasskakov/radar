@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:documenta-16@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 SUMMARY:Открытие: documenta 16
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lyon-biennale-18@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Последний день: 18e Biennale de Lyon: Passer d'un r
@@ -53,7 +53,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rubaiya-qatar-quadrennial-of-contemporary-art-doha@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Последний день: Квадриеннале совре
@@ -75,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bangkok-art-biennale-2026@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Bangkok Art Biennale 2026: Angels & 
@@ -97,8 +97,32 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:14th-berlin-biennale-for-contemporary-art-central-europe-eas-berlin@a
+ fisha-art
+DTSTAMP:20261212T025152Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Открытие: 14-я Берлинская биеннале с
+ овременного искусства: Central Europe Eastern Time
+LOCATION:KW Institute for Contemporary Art и другие площадк
+ и\, Берлин\, Германия
+DESCRIPTION:Открытие 14-й Берлинской биеннале 
+ современного искусства под кураторской
+  концепцией Central Europe Eastern Time.\nРазные худо
+ жники\nhttps://www.kw-berlin.de/en/exhibitions/14th-berlin-biennale-
+ for-contemporary-art-central-europe-eastern-time
+URL:https://doublebasskakov.github.io/radar/#e=14th-berlin-biennale-for-c
+ ontemporary-art-central-europe-eas-berlin
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: 14-я Берлинская биеннале
+  современного искусства: Central Europe Eastern Time
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:yokohama-triennale-9@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Открытие: 9th Yokohama Triennale
@@ -120,7 +144,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-biennial-2027@afisha-art
-DTSTAMP:20261211T203723Z
+DTSTAMP:20261212T025152Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:Открытие: Liverpool Biennial 2027
