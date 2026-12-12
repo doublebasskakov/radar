@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:documenta-16@afisha-art
-DTSTAMP:20261212T025152Z
+DTSTAMP:20261212T080548Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 SUMMARY:Открытие: documenta 16
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lyon-biennale-18@afisha-art
-DTSTAMP:20261212T025152Z
+DTSTAMP:20261212T080548Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Последний день: 18e Biennale de Lyon: Passer d'un r
@@ -53,7 +53,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rubaiya-qatar-quadrennial-of-contemporary-art-doha@afisha-art
-DTSTAMP:20261212T025152Z
+DTSTAMP:20261212T080548Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Последний день: Квадриеннале совре
@@ -74,32 +74,9 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:bangkok-art-biennale-2026@afisha-art
-DTSTAMP:20261212T025152Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:Последний день: Bangkok Art Biennale 2026: Angels & 
- Mara
-LOCATION:Wat Arun\, Wat Pho\, BACC\, One Bangkok и др.\, Бангко
- к\, Таиланд
-DESCRIPTION:Пятая Бангкокская биеннале на те
- му «Ангелы и Мара» размещает современно
- е искусство в храмах Ват Арун и Ват Пхо\, 
- музеях и торговых центрах.\n\nhttps://www.tatnews.o
- rg/2026/09/tat-spotlights-bangkok-art-biennale-2026-as-a-contemporary-cit
- ywide-art-experience/
-URL:https://doublebasskakov.github.io/radar/#e=bangkok-art-biennale-2026
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Bangkok Art Biennale 2026: Angel
- s & Mara
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:14th-berlin-biennale-for-contemporary-art-central-europe-eas-berlin@a
  fisha-art
-DTSTAMP:20261212T025152Z
+DTSTAMP:20261212T080548Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Открытие: 14-я Берлинская биеннале с
@@ -121,8 +98,31 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:bangkok-art-biennale-2026@afisha-art
+DTSTAMP:20261212T080548Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Последний день: Bangkok Art Biennale 2026: Angels & 
+ Mara
+LOCATION:Wat Arun\, Wat Pho\, BACC\, One Bangkok и др.\, Бангко
+ к\, Таиланд
+DESCRIPTION:Пятая Бангкокская биеннале на те
+ му «Ангелы и Мара» размещает современно
+ е искусство в храмах Ват Арун и Ват Пхо\, 
+ музеях и торговых центрах.\n\nhttps://www.tatnews.o
+ rg/2026/09/tat-spotlights-bangkok-art-biennale-2026-as-a-contemporary-cit
+ ywide-art-experience/
+URL:https://doublebasskakov.github.io/radar/#e=bangkok-art-biennale-2026
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Bangkok Art Biennale 2026: Angel
+ s & Mara
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:yokohama-triennale-9@afisha-art
-DTSTAMP:20261212T025152Z
+DTSTAMP:20261212T080548Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Открытие: 9th Yokohama Triennale
@@ -144,7 +144,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-biennial-2027@afisha-art
-DTSTAMP:20261212T025152Z
+DTSTAMP:20261212T080548Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:Открытие: Liverpool Biennial 2027
