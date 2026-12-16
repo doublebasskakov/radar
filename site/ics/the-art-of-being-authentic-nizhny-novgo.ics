@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:the-art-of-being-authentic-nizhny-novgo@afisha-art
+DTSTAMP:20261216T002824Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Последний день: Выставка «Искусств
+ о быть настоящим»
+LOCATION:НГХМ | Искусство XX века\, Нижний Нов
+ город\, Нижний Новгород
+DESCRIPTION:Выставка\, посвященная творчеств
+ у Евгения Евстигнеева\nНижегородский ху
+ дожественный музей\nhttps://nn.kudago.com/event/vyistavk
+ a-iskusstvo-byit-nastoyaschim/
+URL:https://doublebasskakov.github.io/radar/#e=the-art-of-being-authentic
+ -nizhny-novgo
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Выставка «Искусс
+ тво быть настоящим»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

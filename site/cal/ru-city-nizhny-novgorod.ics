@@ -7,8 +7,52 @@ X-WR-CALNAME:Радар — Россия · city-nizhny-novgorod
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:by-the-highest-orders-nizhny-novgo@afisha-art
+DTSTAMP:20261216T002824Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Последний день: Выставка «По Высоча
+ йшим указаниям»
+LOCATION:Усадьба Рукавишниковых\, Нижний Но
+ вгород\, Нижний Новгород
+DESCRIPTION:Выставка\, посвященная Николаю I и
+  его роли в истории Нижнего Новгорода\nУ
+ садьба Рукавишниковых\nhttps://nn.kudago.com/event/vy
+ istavka-po-vyisochajshim-ukazaniyam/
+URL:https://doublebasskakov.github.io/radar/#e=by-the-highest-orders-nizh
+ ny-novgo
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Выставка «По Высо
+ чайшим указаниям»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:the-art-of-being-authentic-nizhny-novgo@afisha-art
+DTSTAMP:20261216T002824Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Последний день: Выставка «Искусств
+ о быть настоящим»
+LOCATION:НГХМ | Искусство XX века\, Нижний Нов
+ город\, Нижний Новгород
+DESCRIPTION:Выставка\, посвященная творчеств
+ у Евгения Евстигнеева\nНижегородский ху
+ дожественный музей\nhttps://nn.kudago.com/event/vyistavk
+ a-iskusstvo-byit-nastoyaschim/
+URL:https://doublebasskakov.github.io/radar/#e=the-art-of-being-authentic
+ -nizhny-novgo
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Выставка «Искусс
+ тво быть настоящим»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:bardo-001-panterra-art-group-exhibition-nizhny-novgo@afisha-art
-DTSTAMP:20261215T122935Z
+DTSTAMP:20261216T002824Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: BARDO 001 — выставка ар

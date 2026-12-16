@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:by-the-highest-orders-nizhny-novgo@afisha-art
+DTSTAMP:20261216T002824Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Последний день: Выставка «По Высоча
+ йшим указаниям»
+LOCATION:Усадьба Рукавишниковых\, Нижний Но
+ вгород\, Нижний Новгород
+DESCRIPTION:Выставка\, посвященная Николаю I и
+  его роли в истории Нижнего Новгорода\nУ
+ садьба Рукавишниковых\nhttps://nn.kudago.com/event/vy
+ istavka-po-vyisochajshim-ukazaniyam/
+URL:https://doublebasskakov.github.io/radar/#e=by-the-highest-orders-nizh
+ ny-novgo
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Выставка «По Высо
+ чайшим указаниям»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
