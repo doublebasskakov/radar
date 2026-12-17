@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:novogodnii-bazar-saint-peters@afisha-art
+DTSTAMP:20261217T104221Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Последний день: Новогодний базар
+LOCATION:около Инфоцентра\, Санкт-Петербург
+DESCRIPTION:Новогодний базар открывается в с
+ убботу\, а вот ёлочный базар уже работае
+ т!\n\nhttps://t.me/newhollandsp/6097
+URL:https://doublebasskakov.github.io/radar/#e=novogodnii-bazar-saint-pet
+ ers
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Новогодний базар
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
