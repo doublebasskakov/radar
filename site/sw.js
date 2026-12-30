@@ -1,53 +1,56 @@
-// Офлайн-режим: оболочка приложения из кэша, данные — сначала из сети.
-const VERSION = "afisha-v9";
-const SHELL = ["./", "index.html", "app.css", "app.js?v=20261230", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+// Приложение берём из версионного кэша, фоновое обновление афиши выполняет app.js.
+const VERSION = "radar-shell-v10";
+const SHELL = ["./", "index.html", "app.css", "app.js?v=20261230-2", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const scope = self.registration.scope;
+const shellURLs = new Set(SHELL.map(file => new URL(file, scope).href));
+const images = "radar-covers-v1";
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    await cache.addAll(SHELL.map(file => new Request(new URL(file, scope), {cache:"reload"})));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => /^radar-shell-v\d+$/.test(k) && k !== VERSION).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-async function networkFirst(request, url) {
-  const cache = await caches.open(VERSION);
-  const key = request.mode === "navigate" && (url.pathname === new URL(self.registration.scope).pathname || url.pathname.endsWith("/index.html")) ? new URL("./", self.registration.scope).href : request;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  let response;
+async function cachedResource(request, key, bucket) {
+  let cache;
   try {
-    response = await fetch(request, { signal: controller.signal, cache: "no-cache" });
-    if (!response.ok) return (await cache.match(key)) || response;
-    if (url.pathname.endsWith("/data/events.json")) {
-      const data = await response.clone().json();
-      if (!Array.isArray(data.events)) throw new Error("Invalid event list");
-    }
-    try { await cache.put(key, response.clone()); } catch (_) { /* Storage may be full. */ }
-    return response;
-  } catch (_) {
-    return (await cache.match(key)) || Response.error();
-  } finally {
-    clearTimeout(timer);
+    cache = await caches.open(bucket);
+    const saved = await cache.match(key);
+    if (saved) return saved;
+  } catch (_) {}
+  const response = await fetch(request);
+  if (response.ok && cache) {
+    try {
+      await cache.put(key, response.clone());
+      if (bucket === images) {
+        const keys = await cache.keys();
+        if (keys.length > 200) await Promise.all(keys.slice(0, keys.length - 180).map(k => cache.delete(k)));
+      }
+    } catch (_) {}
   }
+  return response;
 }
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const request = event.request;
+  if (request.method !== "GET" || !request.url.startsWith(scope)) return;
   const url = new URL(request.url);
-  if (request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
-  const asset = /\.(json|ics|html|js|css)$/.test(url.pathname);
-  if (request.mode === "navigate" || asset) {
-    event.respondWith(networkFirst(request, url));
-    return;
+  const root = new URL(scope).pathname;
+  if (request.mode === "navigate" && [root, root + "index.html"].includes(url.pathname)) {
+    event.respondWith(cachedResource(request, scope, VERSION));
+  } else if (shellURLs.has(url.href)) {
+    event.respondWith(cachedResource(request, request, VERSION));
+  } else if (url.pathname.startsWith(root + "img/")) {
+    event.respondWith(cachedResource(request, request, images));
   }
-  event.respondWith((async () => {
-    const cache = await caches.open(VERSION);
-    const hit = await cache.match(request);
-    if (hit) return hit;
-    const response = await fetch(request);
-    if (response.ok && url.pathname.includes("/img/")) {
-      try { await cache.put(request, response.clone()); } catch (_) {}
-    }
-    return response;
-  })());
+  // JSON идёт напрямую в приложение с условным HTTP-запросом и отдельным хранилищем.
 });
