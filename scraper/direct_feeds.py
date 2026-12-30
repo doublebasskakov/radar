@@ -439,6 +439,116 @@ def new_stage(get):
                            desc="Программа Новой сцены имени Вс. Мейерхольда.", _art_evidence=method[0])
 
 
+CEAM = "https://ceam.space/events/"
+PHIL = "https://meloman.ru"
+GRM = "https://www.104.fr/fr/programmation/"
+
+
+def ceam(get):
+    seen = set()
+    soup = BeautifulSoup(get(CEAM).content, "html.parser")
+    for link in soup.select(".thumbnail-wrap a.thumb[data-title][href]"):
+        text = " ".join(link.find_parent(class_="thumbnail-wrap").stripped_strings)
+        stamp = re.search(r"(\d{1,2})\s*\.\s*(\d{2})\s*\.\s*(20\d\d)\D{1,18}(\d\d:\d\d)", text)
+        url = urljoin(CEAM, link["href"])
+        if not stamp or not url.startswith("https://ceam.space/") or url in seen:
+            continue
+        try:
+            when = dt.datetime.strptime(f"{stamp[3]}-{stamp[2]}-{stamp[1]} {stamp[4]}", "%Y-%m-%d %H:%M")
+        except ValueError:
+            continue
+        if when.date() < dt.datetime.now(ZoneInfo("Europe/Moscow")).date():
+            continue
+        venue = next((name for pattern, name in [("артемьев|артемьeв", "Арт-пространство «Артемьев»"),
+                      ("дк рассвет", "ДК Рассвет"), ("рахманиновский зал", "Рахманиновский зал консерватории"),
+                      ("камерный зал филармонии", "Камерный зал Московской филармонии")]
+                      if re.search(pattern, text, re.I)), None)
+        if not venue:
+            continue
+        seen.add(url)
+        yield dict(MOSCOW, title=link["data-title"].strip(), who="ЦЭАМ", cat="music", venue=venue,
+                   src=url, srcName="ЦЭАМ", start=when.date().isoformat(), time=stamp[4], end=None,
+                   desc="Программа Центра электроакустической музыки Московской консерватории.",
+                   festival="Биомеханика" if "биомехани" in text.lower() else None,
+                   _art_evidence="Центр электроакустической музыки")
+
+
+def philharmonic(get):
+    today = dt.datetime.now(ZoneInfo("Europe/Moscow")).date()
+    for offset in range(5):
+        month = (today.month - 1 + offset) % 12 + 1
+        year = today.year + (today.month - 1 + offset) // 12
+        code = "jan feb mar apr may jun jul aug sep oct nov dec".split()[month - 1]
+        try:
+            page = get(f"{PHIL}/concert/~{code}_sovremennaya-muzyka_{year}/")
+        except requests.RequestException:
+            continue
+        soup = BeautifulSoup(page.content, "html.parser")
+        for card in soup.select("article.article-ticket"):
+            clock = card.select_one("time[datetime]")
+            cover = card.select_one('.article-ticket__picture a[href^="/concert/"] img[alt]')
+            hall = card.select_one(".article-ticket__toolbar .editor p")
+            if not (clock and cover and hall):
+                continue
+            try:
+                when = dt.datetime.strptime(clock["datetime"], "%d.%m.%Y %H:%M")
+            except ValueError:
+                continue
+            if (when.month, when.year) != (month, year) or when.date() < today:
+                continue
+            venue = " ".join(hall.stripped_strings)
+            if not re.search(r"зал|филармония", venue, re.I) or re.search(r"отмен[её]н|перенос", card.get_text(" ", strip=True), re.I):
+                continue
+            title = " ".join(cover["alt"].split())
+            if not title or re.search(r"детск|для детей|джаз|рок-групп|мюзикл", title, re.I):
+                continue
+            url = urljoin(PHIL, cover.find_parent("a")["href"])
+            yield dict(MOSCOW, title=title, cat="music", venue=venue, start=when.date().isoformat(),
+                       time=when.strftime("%H:%M"), end=None, src=url, srcName="Московская филармония",
+                       desc="Концерт из программы современной музыки Московской филармонии.",
+                       _art_evidence="Современная музыка — раздел новой музыки Московской филармонии")
+
+
+def grm(get):
+    # Даты сеансов берём из time[datetime] с часовым поясом, не из названия сезона.
+    today = dt.datetime.now(ZoneInfo("Europe/Paris")).date()
+    season = today.year - int(today.month < 8)
+    prefix = f"{GRM}saison-{season}-{season+1}/concert/"
+    urls = [prefix + f"live-electronics-{season+1}", prefix + "focus-8"]
+    for url in urls:
+        try:
+            soup = BeautifulSoup(get(url).content, "html.parser")
+        except requests.RequestException:
+            continue
+        if not re.search(r"Ina\s+GRM", soup.get_text(" ", strip=True), re.I):
+            continue
+        for tag in soup.select('script[type="application/ld+json"]'):
+            try:
+                rows = json.loads(tag.get_text()).get("@graph", [])
+            except (ValueError, AttributeError):
+                continue
+            for row in rows:
+                if row.get("@type") != "Event" or row.get("location", {}).get("address", {}).get("addressLocality") != "Paris":
+                    continue
+                if row.get("eventStatus") and not row["eventStatus"].endswith("EventScheduled"):
+                    continue
+                first = dt.datetime.fromisoformat(row["startDate"])
+                last = dt.datetime.fromisoformat(row["endDate"])
+                times = {first}
+                for tagtime in soup.select('div[class*="_dates_"] time[datetime]'):
+                    when = dt.datetime.fromisoformat(tagtime["datetime"]).astimezone(ZoneInfo("Europe/Paris"))
+                    if first <= when < last:
+                        times.add(when)
+                for when in sorted(times):
+                    if when.date() < today:
+                        continue
+                    yield dict(city="Париж", city_en="Paris", country="Франция", country_en="France", region="world",
+                               tz="Europe/Paris", title=row["name"], title_en=row["name"], who="INA GRM", cat="music",
+                               venue=row["location"]["name"], start=when.date().isoformat(), time=when.strftime("%H:%M"), end=None,
+                               src=url, srcName="CENTQUATRE Paris", importance=4, tba=False, tg=False, press=False,
+                               desc="Программа электроакустической музыки INA GRM в Париже.", _art_evidence="INA GRM")
+
+
 def read_feeds(headers, report):
     cache = {}
 
@@ -463,6 +573,6 @@ def read_feeds(headers, report):
 
     # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam)):
+        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm)):
             yield from rows
     yield from read(digest)  # Используем уже прочитанные страницы консерватории.
