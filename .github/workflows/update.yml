@@ -2,13 +2,14 @@ name: Обновить афишу
 
 on:
   schedule:
+    - cron: "11 1,4,7,10,13,16,19,22 * * *"  # быстрые расписания без ключей каждые три часа по UTC
     - cron: "17 3 * * *"     # каждый день в 06:17 по Москве
-    - cron: "43 9 * * *"     # 12:43 по Москве — только уточнить время (после сброса квоты Gemini)
+    - cron: "43 9 * * *"     # 12:43 по Москве — только уточнить время
     - cron: "17 15 * * *"    # 18:17 по Москве — второй сбор за день
   workflow_dispatch:          # кнопка «Run workflow» для ручного запуска
     inputs:
       mode:
-        description: "all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — проверить подключение к моделям"
+        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — проверить подключение к моделям"
         default: all
   push:
     branches: [main]
@@ -66,8 +67,17 @@ jobs:
           UPDATE_MODE: ${{ inputs.mode }}
           UPDATE_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Для Workers AI нужны ID аккаунта и токен"; exit 1; fi
-          if [ "$UPDATE_MODE" = "times" ] || [ "$UPDATE_SCHEDULE" = "43 9 * * *" ]; then python scraper/robot.py times; else python scraper/robot.py collect; fi
+          if [ "$UPDATE_MODE" = "fast" ] || [ "$UPDATE_SCHEDULE" = "11 1,4,7,10,13,16,19,22 * * *" ]; then
+            python scraper/robot.py fast
+            echo "AFISHA_IMAGES=0" >> "$GITHUB_ENV"
+          elif [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Workers AI не настроен. Обновляем прямые источники."
+            python scraper/robot.py fast
+          elif [ "$UPDATE_MODE" = "times" ] || [ "$UPDATE_SCHEDULE" = "43 9 * * *" ]; then
+            python scraper/robot.py times
+          else
+            python scraper/robot.py collect
+          fi
 
       - name: Собрать сайт и календари
         env:
@@ -79,6 +89,7 @@ jobs:
         run: |
           jq -e '.generated | test("^[0-9]{8}T[0-9]{6}Z$")' site/data/events.json >/dev/null
           jq -e '.count > 0 and .count == (.events | length)' site/data/events.json >/dev/null
+          jq -e --slurpfile legacy site/data/events.json '.generated == $legacy[0].generated and (.events | map(.id)) == ($legacy[0].events | map(.id))' site/data/listings.json >/dev/null
           echo "generated=$(jq -r .generated site/data/events.json)" >> "$GITHUB_OUTPUT"
 
       - name: Сохранить изменения
@@ -139,6 +150,8 @@ jobs:
         run: |
           for attempt in {1..12}; do
             if curl -fsS --max-time 10 "${PAGE_URL%/}/data/events.json?verify=$GENERATED-$attempt" |
+              jq -e --arg generated "$GENERATED" '.generated == $generated and .count > 0 and .count == (.events | length)' >/dev/null &&
+              curl -fsS --max-time 10 "${PAGE_URL%/}/data/listings.json?verify=$GENERATED-$attempt" |
               jq -e --arg generated "$GENERATED" '.generated == $generated and .count > 0 and .count == (.events | length)' >/dev/null; then
               echo "Публичная афиша проверена ($GENERATED)" >> "$GITHUB_STEP_SUMMARY"
               exit 0
