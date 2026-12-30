@@ -240,7 +240,7 @@ _ART_FOCUS = re.compile(
 
 
 _METHOD = re.compile(
-    r"improv sessions|интермедиальн|ретрофутуризм|новые медиа|современный танец|современная хореография|документальн\w* театр|"
+    r"improv sessions|интермедиальн|ретрофутуризм|новые медиа|современный танец|современная хореография|документальн\w* (?:театр|читк)|медиаарт|"
     r"инсталляц|видеоарт|перформанс|саунд[ -]?арт|нейросетев|медиахудож|партитур|"
     r"междисциплин|эксперимент|цифровое искусство|новой музыки|(?:Кейдж|Лахенман|Ксенакис|Булез)\b|"
     r"installation|performance art|experimental|new music|sound art|video art", re.I)
@@ -256,6 +256,8 @@ def fits_art_focus(ev):
 
 def outside_scope(ev):
     titles = [str(ev.get(k) or "") for k in ("title", "title_en")]
+    if ev.get("srcName") == "Афиша" and re.search(r"иллюзионн", str(ev.get("title")), re.I):
+        return True
     return any(_WELLNESS.search(title) or _MEDITATION_TITLE.search(title) or re.search(
         r"^(?:новогодний базар|[её]лочный базар|терапевтическая группа|christmas market)\b", title, re.I)
         for title in titles)
