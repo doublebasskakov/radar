@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:msk-ges2-posle-zhanra@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART:20261015T080000Z
 DTEND:20261015T100000Z
 SUMMARY:Открытие: «Натюрморт. Портрет. Пейз
@@ -32,7 +32,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:erarta-prize-2027-saint-peters@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART:20270205T080000Z
 DTEND:20270205T100000Z
 SUMMARY:Открытие: Эрарта Премия — 2027
@@ -52,31 +52,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tatiana-mavrina-solo-exhibition-the-talent-to-live-moscow@afisha-art
-DTSTAMP:20261230T143547Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
-SUMMARY:Последний день: Персональная выста
- вка Татьяны Мавриной «Талант жить»
-LOCATION:Postrigay Gallery\, Тверская ул.\, 3\, арт-прос
- транство КУБ\, Москва
-DESCRIPTION:Ретроспективная выставка работ с
- амобытной художницы XX века Татьяны Мавр
- иной\, сформировавшейся в эпоху русског
- о авангарда.\nТатьяна Маврина\nhttps://t.me/afish
- adaily/66582
-URL:https://doublebasskakov.github.io/radar/#e=tatiana-mavrina-solo-exhib
- ition-the-talent-to-live-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Персональная выс
- тавка Татьяны Мавриной «Талант жить»
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:exhibition-russian-avant-garde-transformation-kazan@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART:20260930T080000Z
 DTEND:20260930T100000Z
 SUMMARY:Открытие: Выставка «Русский аванга
@@ -98,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-garden-of-scents-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART:20261126T070000Z
 DTEND:20261126T090000Z
 SUMMARY:Открытие: Выставка «Сад ароматов / Ga
@@ -120,7 +97,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:intertwinings-textile-art-objects-saint-peters@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART:20260904T080000Z
 DTEND:20260904T100000Z
 SUMMARY:Открытие: Переплетения. Арт-объекты
@@ -145,7 +122,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:petr-zaytsev-life-forms-saint-peters@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART:20261107T080000Z
 DTEND:20261107T100000Z
 SUMMARY:Открытие: Петр Зайцев. Формы жизни
@@ -167,70 +144,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:by-the-highest-orders-nizhny-novgo@afisha-art
-DTSTAMP:20261230T143547Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Последний день: Выставка «По Высоча
- йшим указаниям»
-LOCATION:Усадьба Рукавишниковых\, Нижний Но
- вгород\, Нижний Новгород
-DESCRIPTION:Выставка\, посвященная Николаю I и
-  его роли в истории Нижнего Новгорода\nУ
- садьба Рукавишниковых\nhttps://nn.kudago.com/event/vy
- istavka-po-vyisochajshim-ukazaniyam/
-URL:https://doublebasskakov.github.io/radar/#e=by-the-highest-orders-nizh
- ny-novgo
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Выставка «По Высо
- чайшим указаниям»
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:the-art-of-being-authentic-nizhny-novgo@afisha-art
-DTSTAMP:20261230T143547Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:Последний день: Выставка «Искусств
- о быть настоящим»
-LOCATION:НГХМ | Искусство XX века\, Нижний Нов
- город\, Нижний Новгород
-DESCRIPTION:Выставка\, посвященная творчеств
- у Евгения Евстигнеева\nНижегородский ху
- дожественный музей\nhttps://nn.kudago.com/event/vyistavk
- a-iskusstvo-byit-nastoyaschim/
-URL:https://doublebasskakov.github.io/radar/#e=the-art-of-being-authentic
- -nizhny-novgo
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Выставка «Искусс
- тво быть настоящим»
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:novogodnii-bazar-saint-peters@afisha-art
-DTSTAMP:20261230T143547Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Последний день: Новогодний базар
-LOCATION:около Инфоцентра\, Санкт-Петербург
-DESCRIPTION:Новогодний базар открывается в с
- убботу\, а вот ёлочный базар уже работае
- т!\n\nhttps://t.me/newhollandsp/6097
-URL:https://doublebasskakov.github.io/radar/#e=novogodnii-bazar-saint-pet
- ers
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Новогодний базар
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:exhibition-vest-2-0-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Последний день: Выставка «Весть 2.0»
@@ -254,7 +169,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:zotov-constructivism@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270616
 DTEND;VALUE=DATE:20270617
 SUMMARY:Последний день: Конструктивизм. Инс
@@ -277,7 +192,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-styles-and-directions-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Последний день: Выставка «Стили и н
@@ -300,7 +215,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:art-of-the-20th-century-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Последний день: Искусство ХХ века
@@ -321,7 +236,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:imaginary-cosmos-samara@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Последний день: Воображаемый космо
@@ -345,7 +260,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:malevich-simple-figures-zvenigorod@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Малевич. Простые фи
@@ -367,8 +282,31 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:tatiana-mavrina-solo-exhibition-the-talent-to-live-moscow@afisha-art
+DTSTAMP:20261230T143928Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Последний день: Персональная выста
+ вка Татьяны Мавриной «Талант жить»
+LOCATION:Postrigay Gallery\, Тверская ул.\, 3\, арт-прос
+ транство КУБ\, Москва
+DESCRIPTION:Ретроспективная выставка работ с
+ амобытной художницы XX века Татьяны Мавр
+ иной\, сформировавшейся в эпоху русског
+ о авангарда.\nТатьяна Маврина\nhttps://t.me/afish
+ adaily/66582
+URL:https://doublebasskakov.github.io/radar/#e=tatiana-mavrina-solo-exhib
+ ition-the-talent-to-live-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Персональная выс
+ тавка Татьяны Мавриной «Талант жить»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:global-city-fragmentation-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Последний день: Глобальный город. Ф
@@ -392,7 +330,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:global-city-limits-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: Глобальный город. П
@@ -415,7 +353,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-discovering-the-names-of-the-avant-garde-savely-s-st-peter
  sbur@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Последний день: Выставка «Открывая 
@@ -438,7 +376,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-melting-diary-ivan-novikov-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Выставка «Тающий дн
@@ -461,7 +399,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harley-davidson-the-spirit-of-freedom-saint-peters@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Harley-Davidson. Дух свобод
@@ -485,7 +423,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:inexpressible-notes-on-loneliness-exhibition-saint-peters@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка «Невырази
@@ -508,7 +446,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-dot-and-line-kaliningrad@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Последний день: Выставка «Точка и л
@@ -530,7 +468,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-the-estate-speaks-winter-stories-ivanovo@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Последний день: Выставка «Усадьба г
@@ -554,11 +492,12 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cosmos-exhibition-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Выставка «Космос»
-LOCATION:Арт-пространство «Cube.Moscow»\, Москва
+LOCATION:Арт-пространство «Cube.Moscow»\, Москва\,
+  ул. Тверская\, д. 3\, Москва
 DESCRIPTION:Групповая выставка резидентов га
  лереи ЛУЧ и приглашённых авторов\, раскр
  ывающая тему космоса через живопись\, гр
@@ -574,7 +513,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nestrasnye-skazki-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: НеСтрашные сказки
@@ -597,7 +536,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:undress-fears-dress-light-yaroslavl@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Последний день: Раздень страхи — од
@@ -620,30 +559,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kosmos-moscow@afisha-art
-DTSTAMP:20261230T143547Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:Последний день: Космос
-LOCATION:Галерея ЛУЧ\, Москва\, ул. Тверская\, 
- д. 3\, Москва
-DESCRIPTION:Сергей Вэ\, Андрей Помулев\, Верон
- ика Козачёнок\, Кирилл Кипятков\, Андрей 
- Крисанов. Графика\, Объекты\, Живопись\, С
- кульптура\, Видеоарт.\nСергей Вэ\, Андрей 
- Помулев\, Вероника Козачёнок\, Кирилл Ки
- пятков\, Андрей Крисанов\nhttps://ewert.ru/exhibition
- /kosmos/
-URL:https://doublebasskakov.github.io/radar/#e=kosmos-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Космос
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:nezrimoe-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: Незримое
@@ -666,7 +583,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zima-v-ajure-krujevo-zolotnoe-sit-e-i-sovremennoe-iskusstvo-moscow@af
  isha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Последний день: Зима в ажуре. Кружев
@@ -694,7 +611,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-from-letter-to-digit-artist-s-book-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Выставка «От буквы 
@@ -718,7 +635,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:stitched-and-embroidered-traditional-folk-embroidery-and-con-moscow@a
  fisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка «Шито-выши
@@ -744,7 +661,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:msk-maslovka-zhenskie-strasti@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Последний день: «Женские страсти»
@@ -766,7 +683,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cultural-code-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Культурный код
@@ -784,7 +701,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:museum-about-love-kazan@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Последний день: Музей «Про любовь»
@@ -804,7 +721,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:time-laboratory-function-of-images-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Последний день: Лаборатория времен
@@ -825,7 +742,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:where-the-flowers-are-st-petersbur@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Где цветы
@@ -845,7 +762,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vagon-idet-v-park-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Вагон идет в парк
@@ -864,7 +781,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vypusk-26-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Последний день: ВЫПУСК’26
@@ -883,7 +800,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:erarta-robino@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Массимилиано Робин
@@ -904,7 +821,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:invarianty-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Последний день: Инварианты
@@ -923,7 +840,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nikolai-onisenko-obsie-nebesa-moscow@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Николай Онищенко. О
@@ -944,7 +861,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vld-zarya-na-nozhkakh@afisha-art
-DTSTAMP:20261230T143547Z
+DTSTAMP:20261230T143928Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Последний день: «На ножках»
