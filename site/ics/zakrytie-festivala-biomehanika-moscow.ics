@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:zakrytie-festivala-biomehanika-moscow@afisha-art
+DTSTAMP:20261230T194604Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Закрытие фестиваля «Биомеханика»
+LOCATION:Рахманиновский зал Московской кон
+ серватории\, Москва
+DESCRIPTION:Концерт фестиваля электроакусти
+ ческой и мультимедийной музыки «Биомех
+ аника».\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=zakrytie-festivala-biomeha
+ nika-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Закрытие фестиваля «Биомеханика
+ »
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

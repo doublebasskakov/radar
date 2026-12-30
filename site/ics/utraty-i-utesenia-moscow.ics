@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:utraty-i-utesenia-moscow@afisha-art
+DTSTAMP:20261230T194604Z
+DTSTART:20270303T160000Z
+DTEND:20270303T180000Z
+SUMMARY:Утраты и утешения
+LOCATION:Московский театр «Новая опера» им. 
+ Е. В. Колобова\, Москва
+DESCRIPTION:Концерт фестиваля электроакусти
+ ческой и мультимедийной музыки «Биомех
+ аника».\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=utraty-i-utesenia-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Утраты и утешения
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
