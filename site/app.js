@@ -81,8 +81,8 @@
   const L = (ev, f) => (S.lang === "en" && ev[f + "_en"]) ? ev[f + "_en"] : ev[f];
 
   // dates (по Москве)
-  const nowMsk = new Date(Date.now() + 3 * 3600e3);
-  const TODAY = Date.UTC(nowMsk.getUTCFullYear(), nowMsk.getUTCMonth(), nowMsk.getUTCDate());
+  const moscowDay = () => Math.floor((Date.now() + 3 * 3600e3) / 864e5) * 864e5;
+  let TODAY = moscowDay();
   const D = (s) => (s && s.length === 10 ? Date.parse(s + "T00:00:00Z") : null);
   const DAY = 864e5;
   const fmtD = (ms, year) => { const d = new Date(ms); const y = d.getUTCFullYear(); const m = t("mon")[d.getUTCMonth()];
@@ -123,7 +123,16 @@
 
   // ------------------------------------------------------------ covers
   function rng(seed) { let h = 2166136261; for (const c of seed) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+  const covers = new Map();
   function genCover(e) {
+    const key = e.id + ":" + e.cat;
+    if (!covers.has(key)) {
+      if (covers.size >= 120) covers.delete(covers.keys().next().value);
+      covers.set(key, buildCover(e));
+    }
+    return covers.get(key);
+  }
+  function buildCover(e) {
     const r = rng(e.id), c = CAT_HEX[e.cat] || "#fff", W = 480, H = 300; let g = "";
     const f = (n) => n.toFixed(0);
     if (e.cat === "music") {
@@ -194,10 +203,17 @@
     const w = window.open(url, "_blank");
     if (w) { try { w.opener = null; } catch (_) {} } else location.href = url;   // всплывающее окно заблокировано — открываем здесь
   }
+  function googleCalendar(e) {
+    if (!e.calDates) return e.gcal;
+    const params = new URLSearchParams({action: "TEMPLATE", text: e.calSummary || e.title,
+      dates: e.calDates, details: (e.desc || "") + "\n" + e.src,
+      location: [e.venue, e.city].filter(Boolean).join(", ")});
+    return "https://calendar.google.com/calendar/render?" + params;
+  }
   function addToCal(e, kind) {
-    if (kind === "google" || !e.ics) return openExternal(e.gcal);
+    if (kind === "google" || !e.ics) return openExternal(googleCalendar(e));
     if (/^data:/.test(e.ics)) {            // личная находка: файл собран в браузере
-      if (IN_TG) return openExternal(e.gcal);
+      if (IN_TG) return openExternal(googleCalendar(e));
       const a = document.createElement("a"); a.href = e.ics; a.download = "event.ics"; document.body.appendChild(a); a.click(); a.remove(); return;
     }
     if (IN_TG) {
@@ -385,7 +401,7 @@
     const picks = base.filter((e) => (e.importance || 3) >= 4 && (cur === "all" || e[key] === cur) && !e.tba &&
       (D(e.start) ?? TODAY) <= TODAY + 45 * DAY && (D(e.end) ?? D(e.start)) >= TODAY).sort((a, b) => startKey(a) - startKey(b)).slice(0, 12);
     $("#picksWrap").hidden = !picks.length || !!q || S.cat !== "all" || S.when !== "all";
-    $("#picks").innerHTML = picks.map(card).join("");
+    $("#picks").innerHTML = $("#picksWrap").hidden ? "" : picks.map(card).join("");
 
     const soon = list.filter((e) => !isLive(e)).sort((a, b) => startKey(a) - startKey(b));
     const live = list.filter(isLive).sort((a, b) => startKey(a) - startKey(b));
@@ -612,6 +628,7 @@
     if (!TGW || !TGW.initData) return;
     IN_TG = true;
     document.documentElement.classList.add("in-tg");
+    try { TGW.onEvent?.("activated", resume); } catch (_) {}
     try { TGW.ready(); TGW.expand(); TGW.setHeaderColor && TGW.setHeaderColor("#0c0c0f"); TGW.setBackgroundColor && TGW.setBackgroundColor("#0c0c0f"); } catch (_) {}
   }
   const telegramEntry = new URLSearchParams(location.search).has("tg");
@@ -623,39 +640,114 @@
   }
   const firstVisit = !store.get("seen", false);
 
-  async function loadListings() {
+  // Сохранённая публичная афиша и личные находки никогда не записываются вместе.
+  const FEED = "data/listings.json";
+  const SNAPSHOTS = "radar-public-listings-v1";
+  let refreshing = false, lastCheck = 0, pending = null;
+
+  function validListings(data) {
+    return data && /^\d{8}T\d{6}Z$/.test(data.generated) && Array.isArray(data.events) &&
+      data.count > 0 && data.events.length === data.count && data.events.every(e => e && e.id && e.title);
+  }
+  function current(e) {
+    if (e.tba && !e.end) return (e.start || "").slice(0, 7) >= new Date(TODAY).toISOString().slice(0, 7);
+    return (D(e.end) || D(e.start) || TODAY) >= TODAY;
+  }
+  function installListings(data, cached) {
+    if (!validListings(data) || (S.data && S.data.generated >= data.generated)) return;
+    const initial = !S.data;
     const eventLink = location.hash.startsWith("#e=");
-    const list = $("#list");
-    list.textContent = S.lang === "ru" ? "Загружаем афишу…" : "Loading events…";
-    try {
-      const response = await fetch("data/events.json", { cache: "no-cache" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const d = await response.json();
-      if (!Array.isArray(d.events)) throw new Error("Invalid event list");
-      const saved = store.get("mine", []);
-      const mine = (Array.isArray(saved) ? saved : []).filter((e) => e && ( (D(e.end) || D(e.start) || TODAY) >= TODAY));
+    if (initial && cached && eventLink) {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(3)); } catch (_) { return; }
+      if (!data.events.some(e => e.id === id || (e.aliases || []).includes(id))) return;
+    }
+    if (!initial && (!$("#modal").hidden || document.activeElement?.type === "date")) {
+      if (!pending || data.generated > pending.generated) pending = data;
+      return;
+    }
+    const saved = store.get("mine", []);
+    const mine = (Array.isArray(saved) ? saved : []).filter(e => e && current(e));
+    const events = data.events.filter(current).concat(mine);
+    if (cached && !events.length) return;
+    const aliases = new Map();
+    events.forEach(e => (e.aliases || []).forEach(id => aliases.set(id, e.id)));
+    S.fav = new Set([...S.fav].map(id => aliases.get(id) || id));
+    if (!cached) {
       store.set("mine", mine);
-      d.events = d.events.concat(mine);
-      const alias = {};   // карточки-дубликаты слиты: переносим избранное на оставшуюся
-      d.events.forEach((e) => (e.aliases || []).forEach((a) => { alias[a] = e.id; }));
-      S.fav = new Set([...S.fav].map((id) => alias[id] || id));
-      const ids = new Set(d.events.map((e) => e.id)); // чистим избранное от прошедших
-      S.fav = new Set([...S.fav].filter((id) => ids.has(id))); store.set("fav", [...S.fav]);
-      S.data = d;
+      store.set("fav", [...S.fav]);
+    }
+    S.data = { ...data, events };
+    if (initial) {
       route();
-      // первый экран — выбор города (в Telegram и при первом визите)
-      if ((telegramEntry || firstVisit) && !eventLink && S.tab === "ru" && S.place.ru === "all") { const b = $("#placeBtn"); if (b) b.click(); }
+      if ((telegramEntry || firstVisit) && !eventLink && S.tab === "ru" && S.place.ru === "all") $("#placeBtn")?.click();
       store.set("seen", true);
+    } else render();
+  }
+  function applyPending() {
+    if (!pending || !$("#modal").hidden || document.activeElement?.type === "date") return;
+    const data = pending;
+    pending = null;
+    installListings(data, false);
+  }
+  new MutationObserver(applyPending).observe($("#modal"), { attributes: true, attributeFilter: ["hidden"] });
+  document.addEventListener("focusout", () => { if (pending) setTimeout(applyPending, 0); });
+
+  async function restoreListings() {
+    try {
+      const cache = await caches.open(SNAPSHOTS);
+      const response = await cache.match(FEED);
+      if (response) installListings(await response.json(), true);
+    } catch (_) { /* Private browsing can disable Cache Storage. */ }
+  }
+  async function loadListings() {
+    if (refreshing) return;
+    refreshing = true;
+    lastCheck = Date.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      let response = await fetch(FEED, { cache: "no-cache", signal: controller.signal });
+      if (response.status === 404) response = await fetch("data/events.json", { cache: "no-cache", signal: controller.signal });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      if (!validListings(data)) throw new Error("Invalid event list");
+      if (S.data && S.data.generated >= data.generated) return;
+      installListings(data, false);
+      try {
+        const cache = await caches.open(SNAPSHOTS);
+        await cache.put(FEED, new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json" } }));
+      } catch (_) { /* The rendered list does not depend on disk space. */ }
     } catch (error) {
+      if (S.data) return;
       console.error("Radar startup", error);
       const retry = document.createElement("button");
       retry.className = "btn";
       retry.textContent = S.lang === "ru" ? "Повторить загрузку" : "Retry";
       retry.onclick = loadListings;
-      list.textContent = S.lang === "ru" ? "Не удалось открыть афишу. " : "Could not open the listings. ";
-      list.append(retry);
+      $("#list").textContent = S.lang === "ru" ? "Не удалось открыть афишу. " : "Could not open the listings. ";
+      $("#list").append(retry);
+    } finally {
+      clearTimeout(timeout);
+      refreshing = false;
     }
   }
+  function resume() {
+    if (document.hidden) return;
+    const day = moscowDay();
+    if (TODAY !== day) {
+      TODAY = day;
+      if (S.data) { S.data.events = S.data.events.filter(current); render(); }
+    }
+    applyPending();
+    if (Date.now() - lastCheck >= 60000) loadListings();
+  }
+  document.addEventListener("visibilitychange", resume);
+  window.addEventListener("pageshow", resume);
+  window.addEventListener("online", loadListings);
+  setInterval(resume, 300000);
   render();
+  $("#list").textContent = S.lang === "ru" ? "Загружаем афишу…" : "Loading events…";
+  restoreListings();
   loadListings();
 })();
