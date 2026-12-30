@@ -207,3 +207,38 @@ def test_exhibition_requires_explicit_medium_and_city():
     assert robot.valid(ev) and ev["cat"] == "media" and ev["end"] == "2027-01-24"
     assert not exhibition(dict(row, mediums=[{"slug": "painting", "name": "Живопись"}]))
     assert not exhibition(dict(row, institution={"city": [{"slug": "spb"}]}))
+
+
+def test_match_exhibition_dates_across_sources():
+    a = dict(title="Выставка «Космос»", city="Москва", cat="gallery", venue="Cube.Moscow",
+             desc="Выставка резидентов галереи ЛУЧ", start="2026-11-22", end="2027-01-24")
+    b = dict(a, title="Космос", start="2026-11-07", venue="Галерея ЛУЧ", desc="Видеоарт")
+    assert robot.same_exhibition(a, b)
+    assert not robot.same_exhibition(a, dict(b, venue="Галерея Север"))
+    assert not robot.same_exhibition(a, dict(b, start="2027-02-01", end="2027-03-01"))
+    assert not robot.same_exhibition(a, dict(b, cat="music"))
+    assert not robot.same_exhibition(a, dict(b, city="Казань"))
+
+
+def test_no_unrelated_evidence_or_wellness():
+    assert not robot.fits_art_focus({"title": "Базар", "_art_evidence": "Ёлочный базар открыт с 12:00"})
+    assert robot.outside_scope({"title": "Новогодний базар"})
+    assert robot.outside_scope({"title": "Терапевтическая группа"})
+    assert robot.fits_art_focus({"title": "Из материи сновидений", "_art_evidence": "Видеоарт, Инсталляция"})
+
+
+def test_limit_stops_following_batches_without_ack(monkeypatch):
+    calls = []
+    class Limited:
+        status_code = 429
+    monkeypatch.setattr(robot, "_paused", False)
+    monkeypatch.setattr(robot, "_cf_usage", dict(robot._cf_usage))
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "0" * 32)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test")
+    monkeypatch.setenv("RADAR_AI_PROVIDER", "cloudflare")
+    monkeypatch.setattr(robot.requests, "post", lambda *a, **k: calls.append(1) or Limited())
+    rows = [dict(key=f"tg:v2:channel/{i}", text="13 января 2027", srcName="channel", url="https://example.org")
+            for i in range(12)]
+    state = {"seen": [], "pages": {}}
+    assert robot.process_queue({"ru": [rows]}, state, []) == 0
+    assert calls == [1] and state["seen"] == []
