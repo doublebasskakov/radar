@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nocnye-metamorfozy-moscow@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270221T160000Z
+DTEND:20270221T180000Z
+SUMMARY:Ночные метаморфозы
+LOCATION:Камерный зал Филармонии\, Москва
+DESCRIPTION:Концерт из программы современной
+  музыки Московской филармонии.\n\nhttps://melom
+ an.ru/concert/kzf-2027-02-21/
+URL:https://doublebasskakov.github.io/radar/#e=nocnye-metamorfozy-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ночные метаморфозы
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

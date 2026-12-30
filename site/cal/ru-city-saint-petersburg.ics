@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:exhibition-as-the-world-gathers-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20261113T080000Z
 DTEND:20261113T100000Z
 SUMMARY:Открытие: Выставка «Пока собираетс
@@ -32,7 +32,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:erarta-prize-2027-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270205T080000Z
 DTEND:20270205T100000Z
 SUMMARY:Открытие: Эрарта Премия — 2027
@@ -53,7 +53,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:komorebi-multimedia-concert-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
 SUMMARY:Мультимедийный концерт «Коморэби»
@@ -75,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:intertwinings-textile-art-objects-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20260904T080000Z
 DTEND:20260904T100000Z
 SUMMARY:Открытие: Переплетения. Арт-объекты
@@ -100,7 +100,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:petr-zaytsev-life-forms-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20261107T080000Z
 DTEND:20261107T100000Z
 SUMMARY:Открытие: Петр Зайцев. Формы жизни
@@ -122,8 +122,83 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:mei-erhol-d-cujoi-teatr-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270105T163000Z
+DTEND:20270105T183000Z
+SUMMARY:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
+LOCATION:Новая сцена Александринского теат
+ ра\, Санкт-Петербург
+DESCRIPTION:Программа Новой сцены имени Вс. М
+ ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/meyerkh
+ old-chuzhoy-teatr/
+URL:https://doublebasskakov.github.io/radar/#e=mei-erhol-d-cujoi-teatr-sa
+ int-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mei-erhol-d-cujoi-teatr-saint-peters-2@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270106T163000Z
+DTEND:20270106T183000Z
+SUMMARY:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
+LOCATION:Новая сцена Александринского теат
+ ра\, Санкт-Петербург
+DESCRIPTION:Программа Новой сцены имени Вс. М
+ ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/meyerkh
+ old-chuzhoy-teatr/
+URL:https://doublebasskakov.github.io/radar/#e=mei-erhol-d-cujoi-teatr-sa
+ int-peters-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:piavki-saint-peters-2@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270112T170000Z
+DTEND:20270112T190000Z
+SUMMARY:ПИЯВКИ
+LOCATION:Новая сцена Александринского теат
+ ра\, Санкт-Петербург
+DESCRIPTION:Программа Новой сцены имени Вс. М
+ ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/piyavki
+ -otkrytaya-repetitsiya/
+URL:https://doublebasskakov.github.io/radar/#e=piavki-saint-peters-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ПИЯВКИ
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mediaplei-s-dialog-tre-h-media-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270123T160000Z
+DTEND:20270123T180000Z
+SUMMARY:МЕДИАПЛЭЙС: Диалог трёх медиа
+LOCATION:Новая сцена Александринского теат
+ ра\, Санкт-Петербург
+DESCRIPTION:Программа Новой сцены имени Вс. М
+ ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/mediapl
+ eys-dialog-tryekh-media/
+URL:https://doublebasskakov.github.io/radar/#e=mediaplei-s-dialog-tre-h-m
+ edia-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:МЕДИАПЛЭЙС: Диалог трёх медиа
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:skaz-pro-petra-tvorenie-i-navodnenie-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270130T150000Z
 DTEND:20270130T170000Z
 SUMMARY:Сказ про Петра творение и наводнени
@@ -144,7 +219,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nazlo-gravitacii-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270109T130000Z
 DTEND:20270109T150000Z
 SUMMARY:Назло гравитации
@@ -163,7 +238,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snegopady-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20261230T160000Z
 DTEND:20261230T180000Z
 SUMMARY:Снегопады
@@ -180,7 +255,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eto-britni-bic-forum-spektakl-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270122T170000Z
 DTEND:20270122T190000Z
 SUMMARY:Это Бритни\, бич! Форум-спектакль
@@ -199,7 +274,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:piavki-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270111T170000Z
 DTEND:20270111T190000Z
 SUMMARY:Пиявки
@@ -217,7 +292,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a-zdes-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270206T160000Z
 DTEND:20270206T180000Z
 SUMMARY:Я здесь
@@ -234,7 +309,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:severnye-cudesa-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270106T090000Z
 DTEND:20270106T110000Z
 SUMMARY:Северные чудеса
@@ -253,7 +328,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-motylek-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270123T160000Z
 DTEND:20270123T180000Z
 SUMMARY:Каннон Данс. «Мотылек»
@@ -271,7 +346,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-frei-a-paradigma-lubvi-kredo-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270118T160000Z
 DTEND:20270118T180000Z
 SUMMARY:Каннон Данс. «Фрейя. Парадигма любв
@@ -292,7 +367,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bar-oko-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270227T160000Z
 DTEND:20270227T180000Z
 SUMMARY:Бар.око
@@ -309,7 +384,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-besserdecnost-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270227T140000Z
 DTEND:20270227T160000Z
 SUMMARY:Каннон Данс. «Бессердечность»
@@ -327,7 +402,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-spektakl-balet-ki-motylek-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270119T160000Z
 DTEND:20270119T180000Z
 SUMMARY:Каннон Данс. Спектакль-балет «КИ»\, 
@@ -348,7 +423,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-frei-a-paradigma-lubvi-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270123T140000Z
 DTEND:20270123T160000Z
 SUMMARY:Каннон Данс. «Фрейя. Парадигма любв
@@ -367,8 +442,364 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:s-carl-zom-bukovski-za-barnoi-stoi-koi-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20261230T160000Z
+DTEND:20261230T180000Z
+SUMMARY:С Чарльзом Буковски за барной стойк
+ ой
+LOCATION:Fiddler's Green\, Рубинштейна\, 5\, Санкт-Пет
+ ербург
+DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/s-
+ charlzom-bukovski-za-barnoy-stoykoy-191308/
+URL:https://doublebasskakov.github.io/radar/#e=s-carl-zom-bukovski-za-bar
+ noi-stoi-koi-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:С Чарльзом Буковски за барной сто
+ йкой
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:homo-omon-eho-budusego-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270226T163000Z
+DTEND:20270226T183000Z
+SUMMARY:Hоmo Omon. Эхо будущего
+LOCATION:Театр Поколений\, Курляндская\, 49\, С
+ анкт-Петербург
+DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/ho
+ mo-omon-eho-budushchego-262574/
+URL:https://doublebasskakov.github.io/radar/#e=homo-omon-eho-budusego-sai
+ nt-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hоmo Omon. Эхо будущего
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pol-skii-kur-er-v-3-0-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270123T170000Z
+DTEND:20270123T190000Z
+SUMMARY:Польский курьер V.3.0
+LOCATION:Скороход\, Московский просп.\, 107\, ко
+ рп. 5\, 4 этаж\, Санкт-Петербург
+DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/po
+ lskiy-kurer-v-3-0-1009449/
+URL:https://doublebasskakov.github.io/radar/#e=pol-skii-kur-er-v-3-0-sain
+ t-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Польский курьер V.3.0
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:les-ojidanie-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270217T163000Z
+DTEND:20270217T183000Z
+SUMMARY:Лес. Ожидание
+LOCATION:Театр Поколений\, Курляндская\, 49\, С
+ анкт-Петербург
+DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/le
+ s-ozhidanie-248778/
+URL:https://doublebasskakov.github.io/radar/#e=les-ojidanie-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Лес. Ожидание
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20261230T160000Z
+DTEND:20261230T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-2@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270109T160000Z
+DTEND:20270109T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-3@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270110T150000Z
+DTEND:20270110T170000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-4@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270126T160000Z
+DTEND:20270126T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-4
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-5@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270203T160000Z
+DTEND:20270203T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-kamennyi-gost-saint-peters@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270205T160000Z
+DTEND:20270205T180000Z
+SUMMARY:Опыты драматических изучений. Каме
+ нный гость
+LOCATION:ОСНОВНАЯ СЦЕНА БДТ\, наб. Фонтанки\, 
+ 65\, Санкт-Петербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-kamennyy-gost-general/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-kamennyi-gost-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Ка
+ менный гость
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-6@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270210T160000Z
+DTEND:20270210T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-6
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-7@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270211T160000Z
+DTEND:20270211T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-7
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-8@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270222T160000Z
+DTEND:20270222T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-8
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-9@afisha-a
+ rt
+DTSTAMP:20261230T150719Z
+DTSTART:20270305T160000Z
+DTEND:20270305T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-9
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-kamennyi-gost-saint-peters-2@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:Опыты драматических изучений. Каме
+ нный гость
+LOCATION:ОСНОВНАЯ СЦЕНА БДТ\, наб. Фонтанки\, 
+ 65\, Санкт-Петербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-kamennyy-gost-general/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-kamennyi-gost-saint-peters-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Ка
+ менный гость
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-10@afisha-
+ art
+DTSTAMP:20261230T150719Z
+DTSTART:20270306T160000Z
+DTEND:20270306T180000Z
+SUMMARY:Опыты драматических изучений. Моца
+ рт и Сальери
+LOCATION:ВТОРАЯ СЦЕНА БДТ\, (Каменноостровск
+ ий театр)\, пл. Старого Театра\, 13\, Санкт-П
+ етербург
+DESCRIPTION:Экспериментальный проект Большо
+ го драматического театра имени Г. А. Тов
+ стоногова.\n\nhttps://www.bdt.spb.ru/spektakli/opyty-dramatiches
+ kikh-izucheniy-motsart-i-saleri-2/
+URL:https://doublebasskakov.github.io/radar/#e=opyty-dramaticeskih-izucen
+ ii-mocart-i-sal-eri-saint-peters-10
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Опыты драматических изучений. Мо
+ царт и Сальери
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:prizraki-proslogo-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270109T140000Z
 DTEND:20270109T160000Z
 SUMMARY:Призраки прошлого
@@ -386,7 +817,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:retrofuturizm-i-vintajnyi-dizai-n-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270116T140000Z
 DTEND:20270116T160000Z
 SUMMARY:Ретрофутуризм и винтажный дизайн
@@ -404,7 +835,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:improv-sessions-vol-50-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270104T173000Z
 DTEND:20270104T193000Z
 SUMMARY:IMPROV SESSIONS Vol.50
@@ -425,7 +856,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:improv-sessions-vol-51-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART:20270109T173000Z
 DTEND:20270109T193000Z
 SUMMARY:Improv Sessions Vol.51
@@ -444,156 +875,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:mei-erhol-d-cujoi-teatr-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270105T163000Z
-DTEND:20270105T183000Z
-SUMMARY:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
-LOCATION:Новая сцена Александринского теат
- ра\, Санкт-Петербург
-DESCRIPTION:Программа Новой сцены имени Вс. М
- ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/meyerkh
- old-chuzhoy-teatr/
-URL:https://doublebasskakov.github.io/radar/#e=mei-erhol-d-cujoi-teatr-sa
- int-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:mei-erhol-d-cujoi-teatr-saint-peters-2@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270106T163000Z
-DTEND:20270106T183000Z
-SUMMARY:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
-LOCATION:Новая сцена Александринского теат
- ра\, Санкт-Петербург
-DESCRIPTION:Программа Новой сцены имени Вс. М
- ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/meyerkh
- old-chuzhoy-teatr/
-URL:https://doublebasskakov.github.io/radar/#e=mei-erhol-d-cujoi-teatr-sa
- int-peters-2
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:piavki-saint-peters-2@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270112T170000Z
-DTEND:20270112T190000Z
-SUMMARY:ПИЯВКИ
-LOCATION:Новая сцена Александринского теат
- ра\, Санкт-Петербург
-DESCRIPTION:Программа Новой сцены имени Вс. М
- ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/piyavki
- -otkrytaya-repetitsiya/
-URL:https://doublebasskakov.github.io/radar/#e=piavki-saint-peters-2
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:ПИЯВКИ
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:mediaplei-s-dialog-tre-h-media-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270123T160000Z
-DTEND:20270123T180000Z
-SUMMARY:МЕДИАПЛЭЙС: Диалог трёх медиа
-LOCATION:Новая сцена Александринского теат
- ра\, Санкт-Петербург
-DESCRIPTION:Программа Новой сцены имени Вс. М
- ейерхольда.\n\nhttps://alexandrinsky.ru/afisha-i-bilety/mediapl
- eys-dialog-tryekh-media/
-URL:https://doublebasskakov.github.io/radar/#e=mediaplei-s-dialog-tre-h-m
- edia-saint-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:МЕДИАПЛЭЙС: Диалог трёх медиа
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:s-carl-zom-bukovski-za-barnoi-stoi-koi-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20261230T160000Z
-DTEND:20261230T180000Z
-SUMMARY:С Чарльзом Буковски за барной стойк
- ой
-LOCATION:Fiddler's Green\, Рубинштейна\, 5\, Санкт-Пет
- ербург
-DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/s-
- charlzom-bukovski-za-barnoy-stoykoy-191308/
-URL:https://doublebasskakov.github.io/radar/#e=s-carl-zom-bukovski-za-bar
- noi-stoi-koi-saint-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:С Чарльзом Буковски за барной сто
- йкой
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:homo-omon-eho-budusego-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270226T163000Z
-DTEND:20270226T183000Z
-SUMMARY:Hоmo Omon. Эхо будущего
-LOCATION:Театр Поколений\, Курляндская\, 49\, С
- анкт-Петербург
-DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/ho
- mo-omon-eho-budushchego-262574/
-URL:https://doublebasskakov.github.io/radar/#e=homo-omon-eho-budusego-sai
- nt-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hоmo Omon. Эхо будущего
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pol-skii-kur-er-v-3-0-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270123T170000Z
-DTEND:20270123T190000Z
-SUMMARY:Польский курьер V.3.0
-LOCATION:Скороход\, Московский просп.\, 107\, ко
- рп. 5\, 4 этаж\, Санкт-Петербург
-DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/po
- lskiy-kurer-v-3-0-1009449/
-URL:https://doublebasskakov.github.io/radar/#e=pol-skii-kur-er-v-3-0-sain
- t-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Польский курьер V.3.0
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:les-ojidanie-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART:20270217T163000Z
-DTEND:20270217T183000Z
-SUMMARY:Лес. Ожидание
-LOCATION:Театр Поколений\, Курляндская\, 49\, С
- анкт-Петербург
-DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/le
- s-ozhidanie-248778/
-URL:https://doublebasskakov.github.io/radar/#e=les-ojidanie-saint-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Лес. Ожидание
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:spb-manezh-stsena-deystviya@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: «Сцена действия»
@@ -615,7 +898,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-hold-your-breath-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Выставка «Задержит
@@ -638,7 +921,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harley-davidson-the-spirit-of-freedom-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Harley-Davidson. Дух свобод
@@ -662,7 +945,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:inexpressible-notes-on-loneliness-exhibition-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка «Невырази
@@ -684,29 +967,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:erarta-robino@afisha-art
-DTSTAMP:20261230T150235Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:Последний день: Массимилиано Робин
- о. Уроки пластики
-LOCATION:Музей современного искусства «Эра
- рта»\, 29-я линия В.О.\, 2\, Санкт-Петербург
-DESCRIPTION:Концептуальные работы итальянск
- ого художника. Билет от 700 ₽.\nМассимилиа
- но Робино\nhttps://www.kp.ru/afisha/spb/vistavki/vystavka-massimi
- liano-robino-uroki-plastiki-v-sankt-peterburge-2026-2027/
-URL:https://doublebasskakov.github.io/radar/#e=erarta-robino
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Массимилиано Роб
- ино. Уроки пластики
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:golova-noga-vystavka-sovremennogo-iskusstva-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Открытие: Голова-нога. Выставка сов
@@ -727,8 +989,29 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:erarta-robino@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Последний день: Массимилиано Робин
+ о. Уроки пластики
+LOCATION:Музей современного искусства «Эра
+ рта»\, 29-я линия В.О.\, 2\, Санкт-Петербург
+DESCRIPTION:Концептуальные работы итальянск
+ ого художника. Билет от 700 ₽.\nМассимилиа
+ но Робино\nhttps://www.kp.ru/afisha/spb/vistavki/vystavka-massimi
+ liano-robino-uroki-plastiki-v-sankt-peterburge-2026-2027/
+URL:https://doublebasskakov.github.io/radar/#e=erarta-robino
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Массимилиано Роб
+ ино. Уроки пластики
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:arkadii-ognev-metafiziceskie-kuby-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270119
 SUMMARY:Аркадий Огнев. Метафизические кубы
@@ -748,7 +1031,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:svetlana-kozlova-v-tvoih-rukah-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Открытие: Светлана Козлова. В твоих 
@@ -769,7 +1052,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:futurione-emotions-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Futurione Emotions
@@ -788,7 +1071,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:zina-nikolaeva-kantatnyi-zoopark-saint-peters@afisha-art
-DTSTAMP:20261230T150235Z
+DTSTAMP:20261230T150719Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270109
 SUMMARY:Зина Николаева. Кантатный зоопарк

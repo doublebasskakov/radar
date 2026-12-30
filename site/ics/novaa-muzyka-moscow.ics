@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:novaa-muzyka-moscow@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270223T160000Z
+DTEND:20270223T180000Z
+SUMMARY:Новая музыка
+LOCATION:Камерный зал Филармонии\, Москва
+DESCRIPTION:Концерт из программы современной
+  музыки Московской филармонии.\n\nhttps://melom
+ an.ru/concert/kzf-2027-02-23/
+URL:https://doublebasskakov.github.io/radar/#e=novaa-muzyka-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Новая музыка
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

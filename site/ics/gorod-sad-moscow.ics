@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gorod-sad-moscow@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270401T160000Z
+DTEND:20270401T180000Z
+SUMMARY:Город-сад
+LOCATION:Камерный зал Филармонии\, Москва
+DESCRIPTION:Концерт из программы современной
+  музыки Московской филармонии.\n\nhttps://melom
+ an.ru/concert/kzf-2027-04-01/
+URL:https://doublebasskakov.github.io/radar/#e=gorod-sad-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Город-сад
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

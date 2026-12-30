@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:effekt-maatnika-zamedlenie-moscow@afisha-art
+DTSTAMP:20261230T150719Z
+DTSTART:20270220T170000Z
+DTEND:20270220T190000Z
+SUMMARY:Эффект маятника. Замедление
+LOCATION:Арт-пространство «Артемьев»\, Моск
+ ва
+DESCRIPTION:Программа Центра электроакустич
+ еской музыки Московской консерватории.\
+ nЦЭАМ\nhttps://ceam.space/sf-effectmayatnica/
+URL:https://doublebasskakov.github.io/radar/#e=effekt-maatnika-zamedlenie
+ -moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Эффект маятника. Замедление
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
