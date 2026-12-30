@@ -205,34 +205,41 @@ def combine():
     master = r.load_json(r.EVENTS_FILE, None)
     summary = r.load_json(r.DATA / "collection.json", {})
     counts, decisions, remaining = Counter(), {}, []
+    awaiting = {"partial", "insufficient_evidence", "retry"}
     additions = 0
     for item in rows:
         kid = local_api.identity(item["key"])
         answers = results.get(kid)
         if answers is None:
             status = "retry"
-            remaining.append(item)
         elif not answers:
             status = "no_event"
         else:
             found = [ev for fields in answers if (ev := verify(item, fields))]
             added = r.merge(master, found)
             status = "new" if added else "existing" if found else "insufficient_evidence"
+            if found and len(found) < len(answers):
+                status = "partial"
             additions += added
             if found:
                 print("Прошёл проверки", kid, len(found))
-        if status != "retry":
+        if status in awaiting:
+            remaining.append(item)
+            if re.fullmatch(r"https://t\.me/[A-Za-z0-9_]+/\d+", item["url"]):
+                print("Повторная сверка", item["url"])
+        else:
             state["seen"].append(item["key"])
         decisions[kid] = status
         counts[status] += 1
-    if len(rows) != len(decisions) or len(results) != len(rows)-len(remaining):
+    if len(rows) != len(decisions) or len(results) != len(rows)-counts["retry"]:
         raise ValueError("Результаты не совпали с очередью")
     report = dict(checked=a.dt.datetime.now(a.dt.timezone.utc).isoformat(), model=MODEL, revision=REV,
                   snapshot=digest, received=len(rows), analyzed=len(results), pending=len(remaining),
                   added=additions, decisions=counts)
     r.report(f"Qwen — разобрано {len(results)} из {len(rows)}, добавлено {additions}, повторить {len(remaining)}")
     r.report(str(dict(counts)))
-    state["seen"] = list(dict.fromkeys(state["seen"]))[-20000:]
+    waiting_keys = {it["key"] for it in remaining}
+    state["seen"] = [k for k in dict.fromkeys(state["seen"]) if k not in waiting_keys][-20000:]
     state["retry"] = sorted(set(state.get("retry", []))-set(state["seen"]))
     summary.update(pending=len(remaining), second_pass=report)
     r.save_json(r.DATA / "collection.json", summary)
