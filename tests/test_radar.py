@@ -526,3 +526,40 @@ def test_edited_telegram_post_reopens_only_when_text_changes(monkeypatch):
     updated, = robot.fetch_telegram("venue", seen, versions=versions, scanned=new_versions)
     assert updated["key"] == post["key"] and updated["text"].endswith("20:00")
     assert robot.fetch_telegram("venue", seen, versions=new_versions) == []
+    page.text = page.text.replace('20:00', '20:00<a href="https://venue.test/show/1?session=ignore"></a>')
+    linked, = robot.fetch_telegram("venue", seen, versions=new_versions)
+    assert linked["text"] == updated["text"]
+    assert linked["refs"] == ["https://venue.test/show/1"]
+
+
+def test_linked_program_without_posted_day():
+    from scraper import announcements as a, evidence as e
+    item = announcement_sample("Расписание. Концерт. Билеты на сайте.")
+    item["refs"] = ["https://venue.test/show"]
+    assert a.assess(robot, item, {"margin": -1}, {})[0] == "date_check"
+    assert not a.NO_SHOW.search("перенесли гоголевский сюжет в наши дни")
+    assert a.NO_SHOW.search("перенесли спектакль на 15 января")
+    for link in ("http://venue.test/x", "https://venue.test.other/x", "https://name@venue.test/x", "https://venue.test/pay"):
+        assert not e.address(link, {"venue.test"})
+    assert e.address("https://venue.test/play?utm=1#about", {"venue.test"}) == "https://venue.test/play"
+
+
+def test_program_matches_both_concert_sessions_but_not_sales_deadline():
+    from scraper import evidence as e
+    html = "<title>SOUND UP sense of senses</title>Дом Пашкова 14.02.2027 17:00 20:00 БИЛЕТЫ Музыка Дэвида Лэнга"
+    item = announcement_sample("SOUND UP sense of senses. В 17:00 и 20:00. Купить до 11.02 в 23:59.")
+    page = ("https://soundup.world/events/example", html)
+    slots = list(e.page_events(item, page))
+    assert [(s["start"], s["time"]) for s in slots] == [("2027-02-14", "17:00"), ("2027-02-14", "20:00")]
+    assert not robot.same_event(*slots)
+    assert not list(e.page_events(dict(item, text=item["text"]+" Концерт отменён"), page))
+
+
+def test_primary_program_requires_matching_title_and_local_time():
+    from scraper import evidence as e
+    html = ('<title>transmediale | Open Range</title><time class="infoline" datetime="2027-01-29T12:00:00Z"></time>'
+            '<li class="infoline location">silent green</li><ul class="infoline format">Performance</ul>digital art')
+    page = ("https://transmediale.de/en/event/test", html)
+    show, = e.page_events(announcement_sample("Open Range, Berlin"), page)
+    assert (show["city"], show["start"], show["time"]) == ("Берлин", "2027-01-29", "13:00")
+    assert not list(e.page_events(announcement_sample("Another title, Berlin"), page))
