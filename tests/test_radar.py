@@ -372,3 +372,40 @@ def test_museum_name_is_not_enough():
     card = dict(title="История мотоциклов", who="Музей современного искусства Эрарта")
     assert not robot.fits_art_focus(card)
     assert robot.fits_art_focus(dict(card, desc="Звуковая инсталляция"))
+
+
+def test_local_http_api_batches_without_an_external_key():
+    from scraper import local_api
+    calls = []
+    def classifier(texts):
+        calls.append(len(texts))
+        return [{"category": "music", "margin": 0.1} for _ in texts]
+    result = local_api.classify([dict(text="Вечер электроакустики") for _ in range(97)], classifier)
+    assert len(result) == 97 and calls == [48, 48, 1]
+    with pytest.raises(ValueError):
+        local_api.classify([dict(text="анонс")], lambda texts: [])
+
+
+def test_e5_dates_and_replay(monkeypatch):
+    from scraper import announcements as a
+    posted = dt.date(2026, 11, 25)
+    def days(text):
+        return [d.isoformat() for d, _ in a.dates(text, posted)]
+    assert days("8 января, 19:00, завтра") == ["2027-01-08", "2026-11-26"]
+    assert days("January 8, 2026 or 09.01.27") == ["2026-01-08", "2027-01-09"]
+    assert days("2025-12-30, 31 февраля 2027") == ["2025-12-30"]
+    texts = ["8 января в 19:30 в Музее звука состоится концерт электроакустической музыки «Другая волна»",
+             "Практика йоги 7 января", "Экспериментальный концерт 3 января 2025 года",
+             "Выставка видеоарта 4 января в 19:00, билеты на сайте"]
+    rows = [dict(key=f"tg:v2:venue/{i}", date=posted.isoformat(), text=text, srcName="Telegram", region="ru",
+                 url=f"https://t.me/venue/{i}") for i, text in enumerate(texts)]
+    fake = lambda items: [dict(category="music", margin=0.1) for _ in items]
+    report, pending, events = a.analyze(robot, rows, [], fake)
+    assert report["decisions"] == {"confirmed": 1, "wellness": 1, "expired": 1, "event_check": 1}
+    assert pending == [rows[3]] and events[0]["city"] == "Санкт-Петербург"
+    assert a.analyze(robot, rows, events, fake)[0]["decisions"]["existing"] == 1
+    assert report["analyzed"] == 4 and len(report["outcomes"]) == 4
+    with pytest.raises(ValueError):
+        a.analyze(robot, rows, [], lambda batch: [])
+    with pytest.raises(ValueError):
+        a.analyze(robot, [rows[0], rows[0]], [], fake)
