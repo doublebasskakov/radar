@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Радар — Россия · city-gorki-leninskiye
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:mecta-prostranstvo-vozmojnogo-moscow@afisha-art
+DTSTAMP:20261230T193136Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Последний день: Мечта. Пространство
+  возможного
+LOCATION:Музей-заповедник «Горки Ленинские
+ »\, Ленинский р-н\, пос. Горки Ленинские\, 
+ Горки Ленинские
+DESCRIPTION:Видео\, Фотография\, Живопись\, Инс
+ талляция\, Новые медиа\, Смешанные техни
+ ки\, Современное искусство.\n\nhttps://mgorki.ru/
+URL:https://doublebasskakov.github.io/radar/#e=mecta-prostranstvo-vozmojn
+ ogo-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Мечта. Пространст
+ во возможного
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
