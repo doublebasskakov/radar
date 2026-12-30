@@ -162,6 +162,11 @@ def same_event(a, b):
             return False
     if a.get("festival") and b.get("festival") and a.get("venue") and b.get("venue") and a["venue"] != b["venue"]:
         return False
+    # Фестиваль и отдельный концерт открытия могут совпадать по дате и цитате в заголовке.
+    if _multi(a) != _multi(b):
+        parent, child = (a, b) if _multi(a) else (b, a)
+        if child.get("festival") and part_of(child, parent):
+            return False
     if _quoted(a) & _quoted(b) and not (_CHILD.search(a.get("title") or "") or _CHILD.search(b.get("title") or "")):
         return True
     if part_of(a, b) or part_of(b, a):
@@ -251,6 +256,8 @@ def fits_art_focus(ev):
     if isinstance(evidence, str) and (_ART_FOCUS.search(evidence) or _METHOD.search(evidence)):
         return True
     text = " ".join(str(ev.get(k) or "") for k in ("title", "title_en", "desc", "desc_en", "who", "festival"))
+    # Название институции не говорит о художественном методе конкретного события.
+    text = re.sub(r"(?:музе[йеяю]|центр\w*|галере\w*) современного искусства|(?:museum|cent(?:er|re)) of contemporary art\b", "", text, flags=re.I)
     return bool(_ART_FOCUS.search(text))
 
 
@@ -810,6 +817,8 @@ def merge(master, new):
         if old is not None:
             if ev.get("_art_evidence"):
                 old["_art_evidence"] = ev["_art_evidence"]
+            if ev.get("festival") and ev.get("srcName") == "ЦЭАМ" and not _multi(old):
+                old["festival"] = ev["festival"]
             for f in ("end", "time", "address", "venue", "desc_en", "title_en", "who"):
                 if not old.get(f) and ev.get(f):
                     old[f] = ev[f]
@@ -867,7 +876,16 @@ def process_queue(pool, state, master):
         offset = (turn * 59) % max(1, len(groups))
         items = fair_queue(groups[offset:] + groups[:offset])
         if turn % 3 != 2:
-            items.sort(key=lambda it: (it["key"] in old_failures, not _ART_FOCUS.search(it["text"])))
+            # Отдаём первые запросы датированным анонсам. Каждый третий проход сохраняет порядок обхода.
+            def priority(it):
+                text = it["text"]
+                dates = _POST_DATE.finditer(text)
+                upcoming = any((int(m[3]) if m[3] else TODAY.year + int(TODAY.month >= 11 and _MONTHS_RU.index(m[2].lower()) < 2),
+                                _MONTHS_RU.index(m[2].lower()) + 1, int(m[1])) >= (TODAY.year, TODAY.month, TODAY.day)
+                               for m in dates)
+                return (it["key"] in old_failures, not (_ART_FOCUS.search(text) or _METHOD.search(text)),
+                        not upcoming, not _DATE_HINT.search(text), bool(it.get("long")))
+            items.sort(key=priority)
         queues[region] = list(batches(items[:MAX_POSTS_PER_RUN]))
     totals = Counter()
     accepted = {region: set() for region in queues}
