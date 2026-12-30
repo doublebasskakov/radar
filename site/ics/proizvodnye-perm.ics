@@ -5,17 +5,22 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:proizvodnye-perm@afisha-art
-DTSTAMP:20261230T202615Z
-DTSTART:20270102T140000Z
-DTEND:20270102T160000Z
-SUMMARY:Производные
-LOCATION:Музей современного искусства Перм
- м\, Пермь
-DESCRIPTION:\n\nhttps://t.me/maxartperm/835
+DTSTAMP:20261230T203009Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Открытие: Производные
+LOCATION:Музей современного искусства ПЕРМ
+ М\, ул. Крисанова\, 4\, Пермь
+DESCRIPTION:Художники резиденции MaxArt исследу
+ ют память о заводах Пермского края. В ки
+ нетической скульптуре Артёма Киселёва 
+ вибрации мостов приводят в движение кер
+ амику.\n\nhttps://artuzel.com/content/so-2-yanvarya-v-muzee-permm-fo
+ nd-maxart-predstavit-vystavku-proizvodnye
 URL:https://doublebasskakov.github.io/radar/#e=proizvodnye-perm
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Производные
+DESCRIPTION:Открытие: Производные
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

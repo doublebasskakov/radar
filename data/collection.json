@@ -3,7 +3,7 @@
  "new": 7,
  "direct": 7,
  "structured": 0,
- "pending": 707,
+ "pending": 704,
  "ai_paused": true,
  "fallbacks": 19,
  "sources": {
@@ -5244,23 +5244,30 @@
   "resolved": 841
  },
  "second_pass": {
-  "checked": "2026-12-30T20:25:02.788552+00:00",
+  "checked": "2026-12-30T20:30:07.009298+00:00",
   "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
   "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
-  "snapshot": "f2e04a7092197e674e25c9d9654cc8c504edb3939083e89e818aa283a003f07f",
-  "content": "0b2be7ab8c26331be2f41f2ff7206f66cf7c0927a2330768186e89434c6effeb",
-  "received": 721,
-  "analyzed": 690,
-  "fresh": 690,
-  "reused": 0,
-  "pending": 707,
-  "added": 8,
+  "snapshot": "01f950876e44430f8dfe51b059b3f1e0ea6c7b4cf560e4283ea975a1baf917e7",
+  "content": "75ea6165e9ff3120ca487dcc4b6ecefec4fa3ccb435e41f91f8c9a0850bfa86a",
+  "received": 707,
+  "analyzed": 707,
+  "fresh": 31,
+  "reused": 676,
+  "pending": 704,
+  "added": 0,
   "decisions": {
-   "insufficient_evidence": 672,
-   "retry": 31,
-   "no_event": 10,
-   "partial": 4,
-   "new": 4
+   "insufficient_evidence": 703,
+   "existing": 3,
+   "partial": 1
+  },
+  "pending_reasons": {
+   "no_confirmed_start": 289,
+   "no_art_signal": 310,
+   "unverified_fields": 60,
+   "no_event_signal": 10,
+   "no_confirmed_time": 17,
+   "change_or_open_call": 17,
+   "partial": 1
   }
  }
 }
