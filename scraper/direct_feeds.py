@@ -185,9 +185,11 @@ def bdt(get):
     for offset in range(4):
         month = (today.month - 1 + offset) % 12 + 1
         try:
-            soup = BeautifulSoup(get(BDT + f"?month={month}").content, "html.parser")
-        except requests.RequestException:
+            soup = BeautifulSoup(get(BDT + f"?month={month}").content.decode("utf-8", "replace"), "html.parser")
+        except requests.RequestException as exc:
+            print("БДТ", month, type(exc).__name__, getattr(getattr(exc, "response", None), "status_code", ""))
             continue
+        print("БДТ", month, "программ", len(soup.select(".cell-name a.h5")), "с датами", len(soup.select('.cell-ticket a[href*="/t_"]')))
         for title in soup.select('.cell-name a.h5[href^="/spektakli/"]'):
             row = title.find_parent(class_="cell-name")
             program = row.get_text(" ", strip=True)
@@ -269,7 +271,7 @@ def schedule_event(row, city):
     if genres.keys() & {"trade_exhibition", "natural-science_exhibitions", "for_kids", "kids", "master-classes",
                          "musicals", "comedies", "circus", "musical_plays", "childrens_plays", "lectures"}:
         return
-    if re.search(r"детск|для детей|шоу|йог[аиеу]|кабаре|медитаци|новогодн|самоцвет|магические камни|мюзикл|квест|мастер-класс|экскурси", title, re.I):
+    if re.search(r"иллюзионн|детск|для детей|шоу|йог[аиеу]|кабаре|медитаци|новогодн|самоцвет|магические камни|мюзикл|квест|мастер-класс|экскурси", title, re.I):
         return
     end = clock = None
     if row["Type"] == "Exhibition":
@@ -350,6 +352,93 @@ def ircam(get):
                    src=urljoin(IRCAM, link["href"]), srcName="IRCAM", _art_evidence="IRCAM — concert")
 
 
+DOC = "https://www.teatrdoc.ru/schedule/"
+ALEX = "https://alexandrinsky.ru/afisha-i-bilety/kalendar/"
+
+
+def teatrdoc(get):
+    soup = BeautifulSoup(get(DOC).content, "html.parser")
+    dates = {}
+    for tag in soup.select(".day[data-date]:not(.noactive)"):
+        try:
+            date = dt.datetime.strptime(tag["data-date"], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        label = f"{'пн вт ср чт пт сб вс'.split()[date.weekday()]}, {date.day} {MONTHS[date.month-1]}"
+        dates[label] = date
+    for label in soup.select(".item > .date"):
+        date = dates.get(label.get_text(" ", strip=True).lower())
+        if not date:
+            continue
+        for card in label.parent.select(".events .event"):
+            link = card.select_one('.title a[href^="/schedule/"]')
+            place = card.select_one('.loc a[href^="/areas/"]')
+            stamp = card.select_one(".time")
+            if not (link and place and stamp) or place["href"] not in {"/areas/doc-industrial/", "/areas/doc-na-lesnoj/"}:
+                continue
+            name = link.get_text(" ", strip=True)
+            clock = stamp.get_text(strip=True)
+            if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", clock):
+                continue
+            info = card.select_one(".short_desc")
+            about = info.get_text(" ", strip=True) if info else ""
+            if re.search(r"детск|для детей|[её]лка|тренинг|мастер-класс|экскурсия|занятие", name + " " + about[:110], re.I):
+                continue
+            venue = place.get_text(" ", strip=True)
+            address = place.parent.get_text(" ", strip=True).removeprefix(venue).strip(" ()")
+            yield dict(MOSCOW, title=name, cat="theatre", start=date.isoformat(), end=None, time=clock,
+                       srcName="Театр.doc", src=urljoin(DOC, link["href"]), venue=venue, address=address,
+                       desc="Показ из репертуара независимого документального театра Театр.doc.",
+                       _art_evidence="Документальный театр — Театр.doc")
+
+
+def new_stage(get):
+    today = dt.datetime.now(ZoneInfo("Europe/Moscow")).date()
+    by_url = {}
+    for offset in range(2):
+        month = (today.month - 1 + offset) % 12 + 1
+        year = today.year + (today.month - 1 + offset) // 12
+        soup = BeautifulSoup(get(ALEX + f"?month={month}&year={year}").content, "html.parser")
+        for cell in soup.select("td"):
+            day = cell.select_one('a[href*="ajax.php?date="]')
+            if not day:
+                continue
+            try:
+                date = dt.datetime.strptime(day["href"].split("?date=")[-1], "%d.%m.%Y").date()
+            except ValueError:
+                continue
+            if date < today or date.month != month or date.year != year:
+                continue
+            for marker in cell.select(".box-calendar-event .marker-new-scene"):
+                link = marker.parent.select_one('.box-calendar-event_txt a[href^="/afisha-i-bilety/"]')
+                if not link:
+                    continue
+                title = link.get_text(" ", strip=True)
+                if re.search(r"группа |новый год|экскурсия|детск|презентация альбома", title, re.I):
+                    continue
+                by_url.setdefault(urljoin(ALEX, link["href"]), {})[date] = title
+    for url, shows in list(by_url.items())[:25]:
+        try:
+            page = BeautifulSoup(get(url).content, "html.parser")
+        except requests.RequestException:
+            continue
+        text = page.get_text(" ", strip=True)
+        method = re.search(r"документальн\w* (?:театр|читк)\w*|медиаарт\w*|перформанс\w*|экспериментальн\w* (?:театр|спектакль|проект)|"
+                           r"междисциплинарн\w* импровизац\w*|современн\w* (?:танец|танца|хореограф\w*)", text, re.I)
+        if not method:
+            continue
+        for heading in page.select("h2.tickets-calendar__title"):
+            stamp = heading.get_text(" ", strip=True).lower()
+            for date, title in shows.items():
+                match = re.fullmatch(rf"0?{date.day}\s+{MONTHS[date.month-1]}\s+([012]\d:[0-5]\d)", stamp)
+                if not match or int(match[1][:2]) >= 24:
+                    continue
+                cat = "performance" if re.search("медиаплэйс|перформанс", title, re.I) else "theatre"
+                yield dict(PETERSBURG, title=title, cat=cat, venue="Новая сцена Александринского театра",
+                           start=date.isoformat(), end=None, time=match[1], src=url, srcName="Александринский театр",
+                           desc="Программа Новой сцены имени Вс. Мейерхольда.", _art_evidence=method[0])
+
+
 def read_feeds(headers, report):
     cache = {}
 
@@ -374,6 +463,6 @@ def read_feeds(headers, report):
 
     # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for rows in pool.map(read, (afisha, exhibitions, conservatory, sound_museum, bdt, myth, ircam)):
+        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam)):
             yield from rows
     yield from read(digest)  # Используем уже прочитанные страницы консерватории.
