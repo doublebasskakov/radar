@@ -7,8 +7,29 @@ X-WR-CALNAME:Радар — Мир / World · cat-gallery
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:prix-marcel-duchamp-2026-paris@afisha-art
+DTSTAMP:20261230T194704Z
+DTSTART:20261002T080000Z
+DTEND:20261002T100000Z
+SUMMARY:Открытие: Премия Марселя Дюшана 2026
+LOCATION:Musée d’art moderne de Paris\, 11 Avenue du Président Wilson
+ \, 75116 Paris\, Париж\, Франция
+DESCRIPTION:Выставка номинантов престижной п
+ ремии Марселя Дюшана в Музее современно
+ го искусства Парижа.\n\nhttps://www.centrepompidou.fr/en
+ /program/calendar/event/LlITTOD
+URL:https://doublebasskakov.github.io/radar/#e=prix-marcel-duchamp-2026-p
+ aris
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Премия Марселя Дюшана 20
+ 26
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kvareli-foundation-opening@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART:20261102T060000Z
 DTEND:20261102T080000Z
 SUMMARY:Открытие: Georgian Contemporary Art: Origins and Continui
@@ -31,7 +52,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-muse-e-sentimental-in-lyon-lyon@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART:20260911T080000Z
 DTEND:20260911T100000Z
 SUMMARY:Открытие: Выставка «Musée sentimental» в Ли
@@ -52,7 +73,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:to-open-eyes-regards-d-artistes-ma-laga@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART:20250703T073000Z
 DTEND:20250703T093000Z
 SUMMARY:Открытие: To Open Eyes. Regards d'artistes
@@ -71,7 +92,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:la-bataille-des-couleurs-paris@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART:20260817T090000Z
 DTEND:20260817T110000Z
 SUMMARY:Открытие: Битва цветов
@@ -90,7 +111,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a-long-shadow-postwar-japan-through-the-lens-new-york@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Последний день: A Long Shadow: Postwar Japan Through
@@ -114,7 +135,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ulay-ulay-abramovic-berlin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Последний день: Ulay\, Ulay & Abramović
@@ -135,7 +156,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gordon-matta-clark-not-the-work-the-worker-rome@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Гордон Матта-Кларк: 
@@ -158,7 +179,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:maxxi-bvlgari-prize-2026-rome@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Последний день: Премия MAXXI BVLGARI 2026
@@ -178,8 +199,28 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:stan-douglas-parallax-paris@afisha-art
+DTSTAMP:20261230T194704Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Последний день: Stan Douglas: Parallax
+LOCATION:Jeu de Paume\, 1 Place de la Concorde\, 75008 Paris\, Париж
+ \, Франция
+DESCRIPTION:Масштабная выставка работ извест
+ ного художника Стэна Дугласа в центре с
+ овременного искусства Jeu de Paume.\nStan Douglas\nht
+ tps://jeudepaume.org/en/evenement/stan-douglas/
+URL:https://doublebasskakov.github.io/radar/#e=stan-douglas-parallax-pari
+ s
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Stan Douglas: Parallax
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:ana-mendieta-london@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Последний день: Ана Мендьета
@@ -199,7 +240,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:william-kentridge-i-am-not-me-the-horse-is-not-mine-brussels@afisha-a
  rt
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Последний день: William Kentridge: I am not me\, the
@@ -220,7 +261,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-cezanne-et-nous-at-grand-palais-paris@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Последний день: Выставка «Cezanne et nous»
@@ -241,7 +282,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:shirin-neshat-do-u-dare-rome@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Ширин Нешат: Смеешь 
@@ -262,7 +303,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:alechinsky-in-paperland-london@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Открытие: Пьер Алечинский: In Paperland
@@ -283,7 +324,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:through-holes-in-the-clouds-london@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 SUMMARY:Открытие: Through Holes in the Clouds
@@ -304,7 +345,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cecilia-vicun-a-living-threads-london@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Сесилия Викунья: Жи
@@ -327,7 +368,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:maxxi-collection-ritrovarsi-rome@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Последний день: Коллекция MAXXI: Встре
@@ -348,7 +389,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jake-elwes-vienna@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:Открытие: Jake Elwes
@@ -367,7 +408,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mary-helena-clark-vienna@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 SUMMARY:Открытие: Mary Helena Clark
@@ -387,7 +428,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:yoshinori-niwa-travelling-backwards-along-the-paths-taken-by-vienna@a
  fisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Yoshinori Niwa: Travelling Backwards
@@ -409,7 +450,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mplus-lin-tianmiao-wang-gongxin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Последний день: Lin Tianmiao and Wang Gongxin: Here 
@@ -432,7 +473,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vlassis-caniaris-red-carnations-berlin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Открытие: Выставка Vlassis Caniaris: Red Carnatio
@@ -455,7 +496,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:edith-dekyndt-x-cristo-bal-balenciaga-the-fabric-decides-brussels@afi
  sha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Edith Dekyndt x Cristóbal Balenciag
@@ -476,7 +517,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:susan-hiller-bad-dreams-berlin-2@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Сьюзен Хиллер: Плох
@@ -498,7 +539,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hikmah-exhibition-tashkent@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка Hikmah
@@ -516,7 +557,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:louvre-abu-dhabi-art-here-2026@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Art Here 2026: Confluences
@@ -537,7 +578,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:unruly-waters-doha@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Последний день: Неукротимые воды
@@ -555,7 +596,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:flv-gustave-fayet@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Последний день: Gustave Fayet. Collectionneur — Cr
@@ -577,7 +618,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:materialistin-matter-of-care-care-of-matter-berlin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Последний день: [ materialistin ] Matter of Care\, C
@@ -599,7 +640,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bu-ed-nadhar-experimental-labs-doha@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Bu'ed Nadhar – Experimental Labs
@@ -619,7 +660,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:no-admittance-except-on-business-istanbul-2@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: No Admittance Except on Business
@@ -638,7 +679,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nidhal-chamekh-d-altronde-siamo-di-qui-milan@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Последний день: Nidhal Chamekh D’altronde\, siamo 
@@ -658,7 +699,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:la-menesunda-according-to-marta-minuji-n-madrid@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Последний день: «Ла Менесунда» по М
@@ -680,7 +721,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:abbas-akhavan-if-and-only-if-berlin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Открытие: Abbas Akhavan – if and only if
@@ -700,8 +741,29 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:push-and-pull-a-furniture-comedy-vienna@afisha-art
+DTSTAMP:20261230T194704Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Последний день: Push and Pull: A Furniture Comedy
+LOCATION:mumok\, Museumsplatz 1\, 1070 Wien\, Вена\, Австрия
+DESCRIPTION:Масштабная выставка в музее совр
+ еменного искусства mumok\, посвященная вза
+ имодействию человека\, пространства и п
+ редметов мебели.\nmumok\nhttps://www.mumok.at/en/exhibition
+ s
+URL:https://doublebasskakov.github.io/radar/#e=push-and-pull-a-furniture-
+ comedy-vienna
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Push and Pull: A Furniture Comed
+ y
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:rafik-greiss-the-city-and-the-city-berlin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Rafik Greiss – The City and the Ci
@@ -724,7 +786,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:koo-jeong-a-ousssean-berlin@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Koo Jeong A – Ousssean
@@ -743,7 +805,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ucca-john-baldessari@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Последний день: John Baldessari

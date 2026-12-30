@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ars-electronica-2027@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270908
 DTEND;VALUE=DATE:20270913
 SUMMARY:Ars Electronica Festival 2027
@@ -27,7 +27,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jake-elwes-vienna@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:Открытие: Jake Elwes
@@ -46,7 +46,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mary-helena-clark-vienna@afisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 SUMMARY:Открытие: Mary Helena Clark
@@ -66,7 +66,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:yoshinori-niwa-travelling-backwards-along-the-paths-taken-by-vienna@a
  fisha-art
-DTSTAMP:20261230T194604Z
+DTSTAMP:20261230T194704Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Yoshinori Niwa: Travelling Backwards
@@ -83,6 +83,27 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Последний день: Yoshinori Niwa: Travelling Backw
  ards Along the Paths Taken by People Who Left Their Country
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:push-and-pull-a-furniture-comedy-vienna@afisha-art
+DTSTAMP:20261230T194704Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Последний день: Push and Pull: A Furniture Comedy
+LOCATION:mumok\, Museumsplatz 1\, 1070 Wien\, Вена\, Австрия
+DESCRIPTION:Масштабная выставка в музее совр
+ еменного искусства mumok\, посвященная вза
+ имодействию человека\, пространства и п
+ редметов мебели.\nmumok\nhttps://www.mumok.at/en/exhibition
+ s
+URL:https://doublebasskakov.github.io/radar/#e=push-and-pull-a-furniture-
+ comedy-vienna
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Push and Pull: A Furniture Comed
+ y
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
