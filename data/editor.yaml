@@ -12,6 +12,8 @@ pin:
   - catalog-fair
 
 hide:   # джаз, эстрада, блюз и не-события — не наша тема
+  - ispanskii-cas-moscow
+  - dmitrii-sostakovic-moscow
   - 2027-grammy-awards-nominations-announcement-online
   - andrey-kondakov-trio-izhevsk
   - anna-buturlina-concert-izhevsk
@@ -86,6 +88,11 @@ hide:   # джаз, эстрада, блюз и не-события — не н�
   - atelier-jolie-art-residency-opening-tba
 
 corrections:
+  # Срок работы выставки по афише музея, отдельно от периода продажи билетов.
+  mecta-prostranstvo-vozmojnogo-moscow: {city: "Горки Ленинские", city_en: "Gorki Leninskiye", end: "2027-03-15", src: "https://mgorki.ru/", srcName: "Музей-заповедник Горки Ленинские"}
+  ansambl-solistov-studia-novoi-muzyki-moscow-2: {title: "Ансамбль солистов «Студия новой музыки»", title_en: "Studio for New Music Ensemble"}
+  grm-focus-2027: {title: "Focus #8", title_en: "Focus #8", start: "2027-04-16", end: null, time: "20:00", who: "Victoria Pham, Marcus Schmickler, Yara Asmar, Rashad Becker", desc: "Первый вечер электроакустической программы INA GRM в Париже.", src: "https://www.104.fr/fr/programmation/saison-2026-2027/concert/focus-8", srcName: "CENTQUATRE Paris"}
+  focus-8-paris: {who: "Chantal Michelle, Luke Fowler & Mark Vernon, Éliane Radigue", desc: "Второй вечер электроакустической программы INA GRM в Париже."}
   hikmah-exhibition-tashkent: {"src":"https://ccat.uz/en/programme/hikmah-exhibition","srcName":"CCA Tashkent","tg":false}
   rafik-greiss-the-city-and-the-city-berlin: {"src":"https://www.kw-berlin.de/en/exhibitions/rafik-greiss-the-city-and-the-city","srcName":"KW Institute for Contemporary Art","tg":false}
   koo-jeong-a-ousssean-berlin: {"src":"https://www.kw-berlin.de/en/exhibitions/koo-jeong-a-ousssean","srcName":"KW Institute for Contemporary Art","tg":false}
@@ -133,6 +140,8 @@ corrections:
 
 # Проверенные редакцией события и их основная рубрика
 reviewed:
+  grm-focus-2027: music
+  akov-protazanov-pikovaa-dama-1916-moscow: cinema
   index-fest-2026-vladimir-martynov-index-iii-psaruman-moscow: soundart
   indexfest-index-solo: soundart
   indexfest-rushana-stolyarov: soundart
