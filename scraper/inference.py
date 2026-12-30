@@ -71,21 +71,55 @@ def server():
         subprocess.run(["docker", "rm", "-f", "radar-nlp"], check=False)
 
 
+def calendar(item):
+    text = " ".join(item["text"].split())
+    facts = a.dates(text, r.pdate(item.get("date")))
+    dates, ranges, ends = set(), {}, set()
+    for i, (day, token) in enumerate(facts):
+        closing = re.search(r"\b(?:до|по|until|through|ends?)\s*$", text[:token.start()], re.I)
+        if i:
+            first, previous = facts[i-1]
+            gap = text[previous.end():token.start()].strip()
+            if re.fullmatch(r"[-–—]|по|до|through|until|to", gap, re.I):
+                ends.add(day)
+                if first < day and (day-first).days <= 365 and day >= r.TODAY:
+                    ranges[first.isoformat()] = day.isoformat()
+                continue
+        if not closing and day >= r.TODAY:
+            dates.add(day)
+    possible = {d.isoformat() for d in dates - ends if d <= r.TODAY + a.dt.timedelta(days=400)}
+    return sorted(possible | set(ranges)), ranges
+
+
 def options(item):
-    facts = a.dates(item["text"], r.pdate(item.get("date")))
-    return sorted({day.isoformat() for day, match in facts if r.TODAY <= day <= r.TODAY + a.dt.timedelta(days=400)})
+    return calendar(item)[0]
 
 
-def infer(client, item):
+def start_times(text):
+    return {f"{int(m[1]):02d}:{m[2]}" for m in a.CLOCK.finditer(text)
+            if not re.search(r"(?:[-–—]|\bдо|\buntil|\bto|\bконец|\bокончание)\s*:?\s*$", text[:m.start()], re.I)}
+
+
+def infer(client, item, compact=False):
     text = " ".join(item["text"].replace("<|", "").split())
     choices = ", ".join(options(item)) or "no explicit future date, check carefully"
     prompt = (f"<|im_start|>system\n{PROMPT}<|im_end|>\n<|im_start|>user\nToday {r.TODAY}. "
               f"Posted {item.get('date')}. Date options: {choices}. Post:\n{text}<|im_end|>\n<|im_start|>assistant\n")
-    res = client.post(ENDPOINT + "/completion", json=dict(prompt=prompt, n_predict=230, temperature=0,
-                      cache_prompt=True, grammar=GRAMMAR, stop=["<|im_end|>"]), timeout=(3, 70))
+    grammar = GRAMMAR
+    if compact:
+        grammar = grammar.replace('(row ("," row)?)?', 'row?').replace('{0,135}', '{0,55}')
+        prompt = prompt.replace("Output a JSON array with one row per event.",
+                                "Extract only the best supported event. Use very short excerpts.")
+    res = client.post(ENDPOINT + "/completion", json=dict(prompt=prompt, n_predict=420, temperature=0,
+                      cache_prompt=True, grammar=grammar, stop=["<|im_end|>"]), timeout=(3, 90))
     if not res.ok:
         raise ValueError("llama.cpp HTTP " + str(res.status_code))
-    data = json.loads(res.json()["content"])
+    try:
+        data = json.loads(res.json()["content"])
+    except (ValueError, KeyError):
+        if compact:
+            raise
+        return infer(client, item, compact=True)
     if not isinstance(data, list) or not all(isinstance(row, list) and len(row) == 7 and
             all(isinstance(field, str) for field in row) for row in data):
         raise ValueError("Неверный формат")
@@ -123,7 +157,22 @@ CITY = {
     "Казань": ("Kazan", "Europe/Moscow"), "Нижний Новгород": ("Nizhny Novgorod", "Europe/Moscow"),
     "Самара": ("Samara", "Europe/Samara"), "Владивосток": ("Vladivostok", "Asia/Vladivostok"),
     "Красноярск": ("Krasnoyarsk", "Asia/Krasnoyarsk"), "Новосибирск": ("Novosibirsk", "Asia/Novosibirsk"),
+    "Челябинск": ("Chelyabinsk", "Asia/Yekaterinburg"),
     "Ярославль": ("Yaroslavl", "Europe/Moscow"), "Воронеж": ("Voronezh", "Europe/Moscow"),
+}
+
+
+ADDITIONAL_PLACES = {
+    ("Almaty", "Kazakhstan"): ("Алматы", "Казахстан", "Asia/Almaty"),
+    ("Yerevan", "Armenia"): ("Ереван", "Армения", "Asia/Yerevan"),
+    ("Tbilisi", "Georgia"): ("Тбилиси", "Грузия", "Asia/Tbilisi"),
+    ("Riga", "Latvia"): ("Рига", "Латвия", "Europe/Riga"),
+    ("Vilnius", "Lithuania"): ("Вильнюс", "Литва", "Europe/Vilnius"),
+    ("Belgrade", "Serbia"): ("Белград", "Сербия", "Europe/Belgrade"),
+    ("Tashkent", "Uzbekistan"): ("Ташкент", "Узбекистан", "Asia/Tashkent"),
+    ("Hamburg", "Germany"): ("Гамбург", "Германия", "Europe/Berlin"),
+    ("Krakow", "Poland"): ("Краков", "Польша", "Europe/Warsaw"),
+    ("Dubai", "United Arab Emirates"): ("Дубай", "ОАЭ", "Asia/Dubai"),
 }
 
 
@@ -145,14 +194,14 @@ def location(item, source, venue, city):
                 return
         return dict(venue=venue, city=city, city_en=CITY[city][0], tz=CITY[city][1],
                     country="Россия", country_en="Russia", region="ru")
-    for (english, country), (name, ru_country, zone) in _PLACES.items():
+    for (english, country), (name, ru_country, zone) in (_PLACES | ADDITIONAL_PLACES).items():
         if item["region"] == "world" and city in (english, name) and (
                 english.casefold() in source.casefold() or name.casefold() in source.casefold()):
             return dict(venue=venue, city=name, city_en=english, country=ru_country,
                         country_en=country, region="world", tz=zone)
 
 
-def verify(item, fields):
+def verify(item, fields, single_program=False):
     title, cat, venue, city, day, clock, quote = [s.strip() for s in fields]
     text = " ".join(re.sub(r"^\(Город площадки:[^\n]*\)\s*", "", item["text"]).split())
     if not item["url"].startswith("https://") or cat not in r.CATS or not 4 <= len(title) <= 135:
@@ -163,7 +212,8 @@ def verify(item, fields):
     if (a.NO_SHOW.search(text) or a.CALL.search(text) or r._WELLNESS.search(text) or
             re.search(r"медитац|\bдетск|отч[её]т о|новогодн\w* (?:базар|[её]лк)|график работы|режим работы|распродаж|скидк|расписание на праздники", text, re.I)):
         return
-    if day not in options(item):
+    choices, ranges = calendar(item)
+    if day not in choices or (day in ranges and cat not in {"gallery", "media", "biennial", "fair"}):
         return
     if not (a.PROGRAM.search(text) or a.DETAIL.search(text)):
         return
@@ -171,23 +221,72 @@ def verify(item, fields):
     if not signal:
         return
     if not quote or quote.casefold() not in text.casefold() or not (r._ART_FOCUS.search(quote) or r._METHOD.search(quote)):
-        if len(set(options(item))) > 1:
+        if len(choices) > 1:
             return
         quote = text[max(0, signal.start()-35):signal.end()+55]
     where = location(item, text, venue, city)
     if not where or a.compact(title) == a.compact(where["venue"]):
         return
-    clocks = {f"{int(h):02d}:{m}" for h, m in a.CLOCK.findall(text)}
-    clock = clock.zfill(5) if clock and clock.zfill(5) in clocks else None
+    clocks = start_times(text)
+    if clock and clock.zfill(5) not in clocks:
+        return
+    clock = clock.zfill(5) if clock else None
     if cat not in {"gallery", "media", "biennial", "fair"} and not clock:
         return
-    if re.search(r"(?:до|until|through)\s+\d", text, re.I) and not re.search(r"вернисаж|открытие|opening", text, re.I):
-        return
-    candidate = dict(**where, title=title, cat=cat, start=day, time=clock, end=None,
+    if len(choices) > 1 and not single_program:
+        # Нельзя склеивать название, цитату и время из разных выступлений.
+        parts = re.split(r"[➖▪●🔸🔹•]", text)
+        units = [part for part in parts if a.compact(title) in a.compact(part) and
+                 quote.casefold() in part.casefold() and options(dict(item, text=part)) == [day]
+                 and (not clock or clock in start_times(part))]
+        if len(units) != 1:
+            return
+    candidate = dict(**where, title=title, cat=cat, start=day, time=clock, end=ranges.get(day),
                      desc="", src=item["url"], srcName=item["srcName"], importance=3,
                      tg=item["key"].startswith("tg:"), _art_evidence=quote)
     if r.valid(candidate):
         return candidate
+
+
+def structured(item):
+    """Independent checks for a venue's own agenda, labelled listings and exhibition ranges."""
+    text = " ".join(re.sub(r"^\(Город площадки:[^\n]*\)\s*", "", item["text"]).split())
+    if item["region"] != "ru" or a.NO_SHOW.search(text):
+        return []
+    where = a.venue(r, text, item["key"])
+    if not where:
+        return []
+    venue, city = where
+    rows = []
+    for block in re.split(r"[➖▪●🔸🔹•]", text):
+        signal = r._METHOD.search(block) or r._ART_FOCUS.search(block)
+        days, ranges = calendar(dict(item, text=block))
+        if not signal or not days or len(days) > 8:
+            continue
+        quote = block[max(0, signal.start()-8):signal.end()+15]
+        header = re.search(r"\b(концерт|спектакль|перформанс|показ)\s+«\s*([^«»]{4,110})»", block, re.I)
+        label = re.match(r"^(.{4,70}?)\s+[-—–]\s+\d\d?[./]\d\d?[./]\d{2,4}\s+[-—–]", block)
+        exhibition = re.match(r"^«([^«»]{4,110})»", block)
+        clock = start_times(block)
+        if exhibition and len(days) == len(ranges) == 1 and re.search(r"выставк", block, re.I):
+            title, cat, start = exhibition[1], "gallery", ""
+        elif header and not ranges and len(clock) == 1 and re.search(r"начало|приглашаем|вход|билет", block, re.I):
+            title = header[2].strip()
+            cat = {"концерт": "music", "спектакль": "theatre", "перформанс": "performance", "показ": "cinema"}[header[1].lower()]
+            start = next(iter(clock))
+        elif label and len(days) == len(clock) == 1 and not ranges and re.search(r"место:.{1,100}дата:.{1,35}время:", block, re.I) and re.search(r"noise|шумов", block, re.I):
+            title, cat, start = label[1], "soundart", next(iter(clock))
+        else:
+            continue
+        for day in days:
+            # Keep two shows in a shared heading distinct, even with one clock.
+            if len(days) > 1 and not re.search(r"\d\s*(?:и|,)\s*\d{1,2}\s+" + a.M, block, re.I):
+                continue
+            unit = dict(item, text=venue + " · " + block)
+            row = [title, cat, venue, city, day, start, quote]
+            if ev := verify(unit, row, single_program=True):
+                rows.append(ev)
+    return rows
 
 
 def combine():
@@ -210,12 +309,13 @@ def combine():
     for item in rows:
         kid = local_api.identity(item["key"])
         answers = results.get(kid)
+        exact = structured(item)
         if answers is None:
             status = "retry"
-        elif not answers:
+        elif not answers and not exact:
             status = "no_event"
         else:
-            found = [ev for fields in answers if (ev := verify(item, fields))]
+            found = exact or [ev for fields in answers if (ev := verify(item, fields))]
             added = r.merge(master, found)
             status = "new" if added else "existing" if found else "insufficient_evidence"
             if found and len(found) < len(answers):
