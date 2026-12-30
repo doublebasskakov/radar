@@ -506,3 +506,23 @@ def test_winzavod_requires_matching_dates():
     assert event["start"] == "2026-12-09" and robot.valid(event)
     row["dates"]["end"] = "2027-01-23"
     assert not winzavod_event(row, page, "https://winzavod.ru/calendar/exhibitions/sbssvn/")
+
+
+def test_edited_telegram_post_reopens_only_when_text_changes(monkeypatch):
+    first = "В Музее звука состоится концерт электроакустической музыки 8 января в 19:30"
+    class Page:
+        text = ('<div class="tgme_widget_message" data-post="venue/7">'
+                '<div class="tgme_widget_message_text">' + first + '</div></div>')
+        def raise_for_status(self):
+            pass
+    page = Page()
+    monkeypatch.setattr(robot.requests, "get", lambda *args, **kwargs: page)
+    versions = {}
+    post, = robot.fetch_telegram("venue", set(), scanned=versions)
+    seen = {post["key"]}
+    assert robot.fetch_telegram("venue", seen, versions=versions) == []
+    page.text = page.text.replace("19:30", "20:00")
+    new_versions = {}
+    updated, = robot.fetch_telegram("venue", seen, versions=versions, scanned=new_versions)
+    assert updated["key"] == post["key"] and updated["text"].endswith("20:00")
+    assert robot.fetch_telegram("venue", seen, versions=new_versions) == []
