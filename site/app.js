@@ -74,8 +74,9 @@
     lang: store.get("lang", (navigator.language || "ru").startsWith("ru") ? "ru" : "en"),
     tab: "ru", place: { ru: store.get("place-ru", "all"), world: store.get("place-world", "all") },
     cat: "all", when: "all", selectedDay: "", q: "", shown: 48,
-    fav: new Set(store.get("fav", [])), data: null,
+    fav: new Set(Array.isArray(store.get("fav", [])) ? store.get("fav", []) : []), data: null,
   };
+  if (!["ru", "en"].includes(S.lang)) S.lang = "ru";
   const t = (k) => T[S.lang][k] ?? T.ru[k] ?? k;
   const L = (ev, f) => (S.lang === "en" && ev[f + "_en"]) ? ev[f + "_en"] : ev[f];
 
@@ -585,7 +586,20 @@
   // route
   function route() {
     const h = location.hash.slice(1);
-    if (h.startsWith("e=")) { const id = decodeURIComponent(h.slice(2)); const e = S.data && S.data.events.find((x) => x.id === id); if (e) { S.tab = e.region || "ru"; render(); openModal(id, true); } return; }
+    if (h.startsWith("e=")) {
+      if (!S.data) return;
+      let id;
+      try { id = decodeURIComponent(h.slice(2)); } catch (_) { id = ""; }
+      const event = S.data.events.find((e) => e.id === id || (Array.isArray(e.aliases) && e.aliases.includes(id)));
+      if (event) {
+        S.tab = event.region || "ru";
+        render();
+        openModal(event.id, true);
+        return;
+      }
+      closeModal();
+      toast(S.lang === "ru" ? "Этого события уже нет в афише" : "This event is no longer listed");
+    }
     if (["ru", "world", "fav", "subs"].includes(h)) S.tab = h;
     render();
   }
@@ -600,27 +614,48 @@
     document.documentElement.classList.add("in-tg");
     try { TGW.ready(); TGW.expand(); TGW.setHeaderColor && TGW.setHeaderColor("#0c0c0f"); TGW.setBackgroundColor && TGW.setBackgroundColor("#0c0c0f"); } catch (_) {}
   }
-  const tgReady = new URLSearchParams(location.search).has("tg") ? new Promise((res) => {
-    const sc = document.createElement("script"); sc.src = "https://telegram.org/js/telegram-web-app.js";
-    sc.onload = () => { initTelegram(); res(); }; sc.onerror = () => res(); document.head.appendChild(sc);
-    setTimeout(res, 2500);
-  }) : Promise.resolve();
+  const telegramEntry = new URLSearchParams(location.search).has("tg");
+  if (telegramEntry) {
+    const sc = document.createElement("script");
+    sc.src = "https://telegram.org/js/telegram-web-app.js";
+    sc.onload = initTelegram;
+    document.head.appendChild(sc);
+  }
   const firstVisit = !store.get("seen", false);
 
+  async function loadListings() {
+    const eventLink = location.hash.startsWith("#e=");
+    const list = $("#list");
+    list.textContent = S.lang === "ru" ? "Загружаем афишу…" : "Loading events…";
+    try {
+      const response = await fetch("data/events.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const d = await response.json();
+      if (!Array.isArray(d.events)) throw new Error("Invalid event list");
+      const saved = store.get("mine", []);
+      const mine = (Array.isArray(saved) ? saved : []).filter((e) => e && ( (D(e.end) || D(e.start) || TODAY) >= TODAY));
+      store.set("mine", mine);
+      d.events = d.events.concat(mine);
+      const alias = {};   // карточки-дубликаты слиты: переносим избранное на оставшуюся
+      d.events.forEach((e) => (e.aliases || []).forEach((a) => { alias[a] = e.id; }));
+      S.fav = new Set([...S.fav].map((id) => alias[id] || id));
+      const ids = new Set(d.events.map((e) => e.id)); // чистим избранное от прошедших
+      S.fav = new Set([...S.fav].filter((id) => ids.has(id))); store.set("fav", [...S.fav]);
+      S.data = d;
+      route();
+      // первый экран — выбор города (в Telegram и при первом визите)
+      if ((telegramEntry || firstVisit) && !eventLink && S.tab === "ru" && S.place.ru === "all") { const b = $("#placeBtn"); if (b) b.click(); }
+      store.set("seen", true);
+    } catch (error) {
+      console.error("Radar startup", error);
+      const retry = document.createElement("button");
+      retry.className = "btn";
+      retry.textContent = S.lang === "ru" ? "Повторить загрузку" : "Retry";
+      retry.onclick = loadListings;
+      list.textContent = S.lang === "ru" ? "Не удалось открыть афишу. " : "Could not open the listings. ";
+      list.append(retry);
+    }
+  }
   render();
-  Promise.all([fetch("data/events.json", { cache: "no-cache" }).then((r) => r.json()), tgReady]).then(([d]) => {
-    S.data = d;
-    const mine = store.get("mine", []).filter((e) => (D(e.end) || D(e.start) || TODAY) >= TODAY);
-    store.set("mine", mine);
-    d.events = d.events.concat(mine);
-    const alias = {};   // карточки-дубликаты слиты: переносим избранное на оставшуюся
-    d.events.forEach((e) => (e.aliases || []).forEach((a) => { alias[a] = e.id; }));
-    S.fav = new Set([...S.fav].map((id) => alias[id] || id));
-    const ids = new Set(d.events.map((e) => e.id)); // чистим избранное от прошедших
-    S.fav = new Set([...S.fav].filter((id) => ids.has(id))); store.set("fav", [...S.fav]);
-    route();
-    // первый экран — выбор города (в Telegram и при первом визите)
-    if ((IN_TG || firstVisit) && !location.hash.startsWith("#e=") && S.tab === "ru" && S.place.ru === "all") { const b = $("#placeBtn"); if (b) b.click(); }
-    store.set("seen", true);
-  }).catch(() => { $("#list").innerHTML = `<div class="empty">Не удалось загрузить данные. Проверьте подключение.</div>`; });
+  loadListings();
 })();
