@@ -126,13 +126,35 @@ def infer(client, item, compact=False):
     return data
 
 
+def fingerprint(item):
+    fields = [item.get(k) for k in ("key", "text", "date", "region", "url", "srcName")]
+    return hashlib.sha256(json.dumps([REV, 1, fields], ensure_ascii=False).encode()).hexdigest()
+
+
+def content_digest(rows):
+    return hashlib.sha256("\n".join(sorted(map(fingerprint, rows))).encode()).hexdigest()
+
+
+def previous_decision(item, previous):
+    kid = local_api.identity(item["key"])
+    status = previous.get("outcomes", {}).get(kid)
+    if status in {"insufficient_evidence", "partial"} and previous.get("fingerprints", {}).get(kid) == fingerprint(item):
+        return status
+
+
 def worker(index, count):
     rows = json.loads(QUEUE.read_text())
     digest = local_api.snapshot(rows)
-    todo = rows[index::count]
+    previous = r.load_json(r.DATA / "inference.json", {})
+    batch = rows[index::count]
+    todo = [row for row in batch if not previous_decision(row, previous)]
     result = {}
+    print("Нужно проверить", len(todo), "предыдущих решений", len(batch)-len(todo))
     started = time.monotonic()
     errors = 0
+    if not todo:
+        save_answers(index, digest, rows, result)
+        return
     with server() as client:
         for n, item in enumerate(todo, 1):
             if time.monotonic() - started > 1300:
@@ -148,7 +170,12 @@ def worker(index, count):
             if n == 1 or n % 10 == 0 or n == len(todo):
                 print(index, n, "/", len(todo), "событий-кандидатов", sum(map(len, result.values())),
                       "секунд", round(time.monotonic() - started), flush=True)
-    Path(f"results-{index}.json").write_text(json.dumps({"snapshot": digest, "results": result}, ensure_ascii=False))
+    save_answers(index, digest, rows, result)
+
+
+def save_answers(index, digest, rows, result):
+    bundle = dict(snapshot=digest, content=content_digest(rows), results=result)
+    Path(f"results-{index}.json").write_text(json.dumps(bundle, ensure_ascii=False))
 
 
 CITY = {
@@ -292,13 +319,20 @@ def structured(item):
 def combine():
     rows = json.loads(QUEUE.read_text())
     digest = local_api.snapshot(rows)
+    content = content_digest(rows)
+    previous = r.load_json(r.DATA / "inference.json", {})
+    reused = {local_api.identity(it["key"]): status for it in rows if (status := previous_decision(it, previous))}
     results = {}
     for f in Path(".answers").glob("results-*.json"):
         package = json.loads(f.read_text())
+        if package.get("content", content) != content:
+            raise ValueError("После извлечения изменились тексты или даты")
         if package["snapshot"] != digest or set(results).intersection(package["results"]):
             raise ValueError("Несовместимые результаты")
         results.update(package["results"])
-    if not results:
+    for kid in results:
+        reused.pop(kid, None)
+    if not results and not reused:
         raise RuntimeError("Нет результатов, исходная очередь сохранена")
     state = r.load_json(r.STATE_FILE, None)
     master = r.load_json(r.EVENTS_FILE, None)
@@ -310,7 +344,13 @@ def combine():
         kid = local_api.identity(item["key"])
         answers = results.get(kid)
         exact = structured(item)
-        if answers is None:
+        if kid in reused:
+            status = reused[kid]
+            if exact:
+                added = r.merge(master, exact)
+                additions += added
+                status = "new" if added else "existing"
+        elif answers is None:
             status = "retry"
         elif not answers and not exact:
             status = "no_event"
@@ -331,19 +371,21 @@ def combine():
             state["seen"].append(item["key"])
         decisions[kid] = status
         counts[status] += 1
-    if len(rows) != len(decisions) or len(results) != len(rows)-counts["retry"]:
+    if len(rows) != len(decisions) or len(results)+len(reused) != len(rows)-counts["retry"]:
         raise ValueError("Результаты не совпали с очередью")
     report = dict(checked=a.dt.datetime.now(a.dt.timezone.utc).isoformat(), model=MODEL, revision=REV,
-                  snapshot=digest, received=len(rows), analyzed=len(results), pending=len(remaining),
+                  snapshot=digest, content=content, received=len(rows), analyzed=len(results)+len(reused),
+                  fresh=len(results), reused=len(reused), pending=len(remaining),
                   added=additions, decisions=counts)
-    r.report(f"Qwen — разобрано {len(results)} из {len(rows)}, добавлено {additions}, повторить {len(remaining)}")
+    r.report(f"Qwen — разобрано {len(results)+len(reused)} из {len(rows)} (новых ответов {len(results)}), добавлено {additions}, повторить {len(remaining)}")
     r.report(str(dict(counts)))
     waiting_keys = {it["key"] for it in remaining}
     state["seen"] = [k for k in dict.fromkeys(state["seen"]) if k not in waiting_keys][-20000:]
     state["retry"] = sorted(set(state.get("retry", []))-set(state["seen"]))
     summary.update(pending=len(remaining), second_pass=report)
     r.save_json(r.DATA / "collection.json", summary)
-    r.save_json(r.DATA / "inference.json", dict(report, outcomes=decisions))
+    saved = {local_api.identity(it["key"]): fingerprint(it) for it in remaining}
+    r.save_json(r.DATA / "inference.json", dict(report, outcomes=decisions, fingerprints=saved))
     r.save_json(r.STATE_FILE, state)
     r.save_json(r.EVENTS_FILE, master)
     r.save_json(QUEUE, remaining)
