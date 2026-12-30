@@ -7,23 +7,21 @@ X-WR-CALNAME:Радар — Россия · city-chelyabinsk
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:chel-masm-avangard@afisha-art
-DTSTAMP:20261128T174907Z
-DTSTART:20261128T130000Z
-DTEND:20261128T150000Z
-SUMMARY:МАСМ. «Путешествия русского аванга
- рда»
-LOCATION:Зал органной и камерной музыки «Ро
- дина»\, Челябинск
-DESCRIPTION:Завершение уральско-сибирского т
- ура МАСМ — программа о музыке русского 
- авангарда.\nМосковский ансамбль совреме
- нной музыки\nhttps://m-c-m-e.ru/ru/events/2026/11/
-URL:https://doublebasskakov.github.io/radar/#e=chel-masm-avangard
+UID:tak-ne-byvaet-byvaet-ne-tak-chelyabinsk@afisha-art
+DTSTAMP:20261230T202506Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Последний день: Так не бывает. Бывае
+ т не так
+LOCATION:Челябинский музей изобразительных
+  искусств\, Челябинск
+DESCRIPTION:\n\nhttps://t.me/mythgallery/4923
+URL:https://doublebasskakov.github.io/radar/#e=tak-ne-byvaet-byvaet-ne-ta
+ k-chelyabinsk
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:МАСМ. «Путешествия русского аван
- гарда»
+DESCRIPTION:Последний день: Так не бывает. Быв
+ ает не так
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
