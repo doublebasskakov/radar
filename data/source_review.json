@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-30T21:40:15.511204+00:00",
- "total": 680,
+ "checked": "2026-12-30T21:56:18.905096+00:00",
+ "total": 654,
  "decisions": {
-  "unverified": 637,
-  "known_reference": 18,
-  "new": 13,
-  "existing": 12
+  "unverified": 624,
+  "known_reference": 17,
+  "new": 10,
+  "existing": 3
  },
  "outcomes": {
   "83aeaecec429e450617bd171": {
@@ -204,9 +204,39 @@
    "problem": "no_art_signal",
    "links": 1,
    "read": 1,
-   "state": "unverified",
+   "state": "new",
    "domains": [
     "novayaopera.ru"
+   ],
+   "evidence": [
+    "https://novayaopera.ru/plays/balet/svadebka/"
+   ],
+   "added": 2,
+   "cards": [
+    {
+     "title": "Свадебка",
+     "start": "2027-01-04",
+     "time": "18:00",
+     "city": "Москва"
+    },
+    {
+     "title": "Свадебка",
+     "start": "2027-01-05",
+     "time": "18:00",
+     "city": "Москва"
+    },
+    {
+     "title": "Свадебка",
+     "start": "2027-03-19",
+     "time": "19:00",
+     "city": "Москва"
+    },
+    {
+     "title": "Свадебка",
+     "start": "2027-03-20",
+     "time": "19:00",
+     "city": "Москва"
+    }
    ]
   },
   "a204eedee858e0ab6934c05e": {
@@ -565,10 +595,13 @@
    "problem": "no_art_signal",
    "links": 1,
    "read": 1,
-   "state": "unverified",
+   "state": "known_reference",
    "domains": [
     "gosuslugi.ru",
     "kuryokhin.net"
+   ],
+   "known": [
+    "sentimental-nyi-balet-na-muzyku-sergea-kure-hina-saint-peters"
    ]
   },
   "6c0922f5ad135c70033cc7db": {
@@ -720,8 +753,8 @@
   "9a99e27694ca5eac3be328e8": {
    "source": "https://t.me/multimediaartmuseum/7367",
    "problem": "unverified_fields",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "mamm.art"
@@ -864,34 +897,6 @@
    "state": "unverified",
    "domains": []
   },
-  "266c8104f9fa64c3d91b6d54": {
-   "source": "https://t.me/soundup_festival/2302",
-   "problem": "no_art_signal",
-   "links": 2,
-   "read": 2,
-   "state": "new",
-   "domains": [
-    "clck.ru"
-   ],
-   "evidence": [
-    "https://soundup.world/events/sense-of-senses/20270214"
-   ],
-   "added": 2,
-   "cards": [
-    {
-     "title": "SOUND UP sense of senses",
-     "start": "2027-02-14",
-     "time": "17:00",
-     "city": "Москва"
-    },
-    {
-     "title": "SOUND UP sense of senses",
-     "start": "2027-02-14",
-     "time": "20:00",
-     "city": "Москва"
-    }
-   ]
-  },
   "500ab316c1b82f82234c2cf9": {
    "source": "https://t.me/soundup_festival/2304",
    "problem": "no_confirmed_time",
@@ -923,8 +928,8 @@
   "466a5e114a585d1becadd0a1": {
    "source": "https://t.me/voznesenskycenter/4804",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "voznesenskycenter.ru"
@@ -949,19 +954,6 @@
    "state": "unverified",
    "domains": [
     "khodynka.vzmoscow.ru"
-   ]
-  },
-  "afbd03d43a03612cf1d04fed": {
-   "source": "https://t.me/kholmygallery/2015",
-   "problem": "unverified_fields",
-   "links": 0,
-   "read": 0,
-   "state": "existing",
-   "domains": [
-    "kholmy.vzmoscow.ru"
-   ],
-   "known": [
-    "exhibition-from-letter-to-digit-artist-s-book-moscow"
    ]
   },
   "a1120b8b2e83b800edef2c58": {
@@ -1202,14 +1194,6 @@
    "state": "unverified",
    "domains": []
   },
-  "faf325869ada3a236fd9e02b": {
-   "source": "artnews.com",
-   "problem": "no_art_signal",
-   "links": 1,
-   "read": 1,
-   "state": "unverified",
-   "domains": []
-  },
   "8e2d87e4ddbfb58d38727bdb": {
    "source": "artnews.com",
    "problem": "no_confirmed_start",
@@ -1271,32 +1255,20 @@
   "508d3fee1af50cab1db444c6": {
    "source": "https://t.me/nikolayevdokimovgallery/1493",
    "problem": "unverified_fields",
-   "links": 0,
-   "read": 0,
-   "state": "unverified",
+   "links": 1,
+   "read": 1,
+   "state": "new",
    "domains": [
     "evdokimovgallery.com"
-   ]
-  },
-  "beecd30b092858427d52b84b": {
-   "source": "https://t.me/anna_nova_gallery/5038",
-   "problem": "unverified_fields",
-   "links": 5,
-   "read": 5,
-   "state": "existing",
-   "domains": [
-    "anna-nova-gallery.timepad.ru",
-    "instagram.com",
-    "music.yandex.ru"
    ],
    "evidence": [
-    "https://www.annanova-gallery.ru/exhibitions/162/overview/"
+    "https://evdokimovgallery.com/superheroes_of_my_anti-childhood"
    ],
-   "added": 0,
+   "added": 1,
    "cards": [
     {
-     "title": "Озимандия",
-     "start": "2026-11-27",
+     "title": "Супергерои моего антидетства",
+     "start": "2026-12-30",
      "time": null,
      "city": "Санкт-Петербург"
     }
@@ -1333,7 +1305,7 @@
    "problem": "unverified_fields",
    "links": 2,
    "read": 2,
-   "state": "known_reference",
+   "state": "existing",
    "domains": [
     "bigbilet.ru",
     "ceam.space",
@@ -1346,6 +1318,18 @@
     "alessandro-perini-interplay-moscow",
     "utraty-i-utesenia-moscow",
     "biomechanika-6-vacuum"
+   ],
+   "evidence": [
+    "https://novayaopera.ru/plays/concert/utraty-i-utesheniya/"
+   ],
+   "added": 0,
+   "cards": [
+    {
+     "title": "Концерт Утраты и утешения",
+     "start": "2027-03-03",
+     "time": "19:00",
+     "city": "Москва"
+    }
    ]
   },
   "0576c0d12167863151851fd1": {
@@ -1488,7 +1472,7 @@
    "problem": "no_confirmed_time",
    "links": 3,
    "read": 3,
-   "state": "known_reference",
+   "state": "existing",
    "domains": [
     "bigbilet.ru",
     "ceam.space",
@@ -1501,6 +1485,18 @@
     "effekt-maatnika-zamedlenie-moscow",
     "alessandro-perini-interplay-moscow",
     "utraty-i-utesenia-moscow"
+   ],
+   "evidence": [
+    "https://novayaopera.ru/plays/concert/utraty-i-utesheniya/"
+   ],
+   "added": 0,
+   "cards": [
+    {
+     "title": "Концерт Утраты и утешения",
+     "start": "2027-03-03",
+     "time": "19:00",
+     "city": "Москва"
+    }
    ]
   },
   "7ad5e97365dd8c9e9a6d181e": {
@@ -1722,28 +1718,6 @@
     "mosconsv.ru"
    ]
   },
-  "e3982ddf3a961ee3d2a8ae8c": {
-   "source": "https://t.me/mosconsv/1495",
-   "problem": "no_confirmed_time",
-   "links": 5,
-   "read": 5,
-   "state": "new",
-   "domains": [
-    "mosconsv.ru"
-   ],
-   "evidence": [
-    "https://www.mosconsv.ru/ru/concert/205318"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Новогодний музыкальный сюрприз",
-     "start": "2026-12-31",
-     "time": "15:00",
-     "city": "Москва"
-    }
-   ]
-  },
   "9496e1f5cc0dd887681c6f8f": {
    "source": "https://t.me/gnesinafisha/363",
    "problem": "no_art_signal",
@@ -1765,9 +1739,21 @@
    "problem": "unverified_fields",
    "links": 0,
    "read": 0,
-   "state": "unverified",
+   "state": "new",
    "domains": [
     "instagram.com"
+   ],
+   "evidence": [
+    "https://t.me/gudelnaya/2440"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Ухушуху",
+     "start": "2027-01-09",
+     "time": "21:00",
+     "city": "Ереван"
+    }
    ]
   },
   "8439e9f137064dbc12518c3f": {
@@ -1837,8 +1823,20 @@
    "problem": "unverified_fields",
    "links": 2,
    "read": 2,
-   "state": "unverified",
-   "domains": []
+   "state": "new",
+   "domains": [],
+   "evidence": [
+    "https://t.me/zverevcenter/2651"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Презентация зина «Горичева Tribute. Часть 1: Крик» и вечер «О насекомых»",
+     "start": "2027-01-08",
+     "time": "16:00",
+     "city": "Москва"
+    }
+   ]
   },
   "ed9ff9ded983ba348482320a": {
    "source": "https://t.me/zaryadyehall/5867",
@@ -1888,19 +1886,6 @@
    "state": "unverified",
    "domains": [
     "manege.spb.ru"
-   ]
-  },
-  "0fb1a6e9773d36f1c0c27aa6": {
-   "source": "https://t.me/erarta_museum/3743",
-   "problem": "no_confirmed_start",
-   "links": 1,
-   "read": 1,
-   "state": "existing",
-   "domains": [
-    "erarta.com"
-   ],
-   "known": [
-    "intertwinings-textile-art-objects-saint-peters"
    ]
   },
   "b1b5d22e5ef9b8e50db6d598": {
@@ -1959,11 +1944,23 @@
    "problem": "unverified_fields",
    "links": 1,
    "read": 1,
-   "state": "unverified",
+   "state": "new",
    "domains": [
     "fortrecords.bandcamp.com",
     "sergeykostyrko.bandcamp.com",
     "widget.afisha.yandex.ru"
+   ],
+   "evidence": [
+    "https://t.me/experimentallaboratory/366"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Электричество. Концерт Лаборатории экспериментального звука",
+     "start": "2027-01-31",
+     "time": "19:00",
+     "city": "Санкт-Петербург"
+    }
    ]
   },
   "9511801b0a996a552a8cda20": {
@@ -2048,29 +2045,6 @@
    "state": "unverified",
    "domains": [
     "maps.app.goo.gl"
-   ]
-  },
-  "078fd29d8cd6679bfc6877d0": {
-   "source": "https://t.me/mapamagrus/17929",
-   "problem": "unverified_fields",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "app.bilet.rs",
-    "instagram.com"
-   ],
-   "evidence": [
-    "https://bilet.rs/events/454/xiu-xiu-presents-eraserhead"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "XIU XIU presents ERASERHEAD",
-     "start": "2027-01-29",
-     "time": "20:00",
-     "city": "Белград"
-    }
    ]
   },
   "d2dda20ff754ee2fc97acb0f": {
@@ -2194,19 +2168,6 @@
    "state": "unverified",
    "domains": []
   },
-  "c3bbf49ccc4efa21d1f06593": {
-   "source": "https://t.me/pennlab/2514",
-   "problem": "no_art_signal",
-   "links": 3,
-   "read": 3,
-   "state": "existing",
-   "domains": [
-    "artsfera.org"
-   ],
-   "known": [
-    "oblast-kontakta-moscow"
-   ]
-  },
   "66f755a63d1bbf914885fb7c": {
    "source": "https://t.me/mythgallery/4942",
    "problem": "unverified_fields",
@@ -2228,32 +2189,6 @@
    "read": 0,
    "state": "unverified",
    "domains": []
-  },
-  "ad4052a2552c2808a6521007": {
-   "source": "https://t.me/artsfera_org/5566",
-   "problem": "no_art_signal",
-   "links": 3,
-   "read": 3,
-   "state": "existing",
-   "domains": [
-    "artsfera.org"
-   ],
-   "known": [
-    "oblast-kontakta-moscow"
-   ]
-  },
-  "2a02b154f8bd574dd52796ef": {
-   "source": "https://t.me/artsfera_org/5575",
-   "problem": "no_confirmed_start",
-   "links": 2,
-   "read": 2,
-   "state": "existing",
-   "domains": [
-    "arttube.ru"
-   ],
-   "known": [
-    "oblast-kontakta-moscow"
-   ]
   },
   "959d73e5bb3f49210a82b5e3": {
    "source": "https://t.me/marinagisichgallery/5587",
@@ -2308,8 +2243,8 @@
   "fedc1a0524f62d8a2af54a1d": {
    "source": "https://t.me/ruartsfoundation/1592",
    "problem": "no_art_signal",
-   "links": 0,
-   "read": 0,
+   "links": 2,
+   "read": 2,
    "state": "unverified",
    "domains": [
     "ruarts.foundation"
@@ -2747,26 +2682,6 @@
    "state": "unverified",
    "domains": []
   },
-  "dbdadedeb6c316dda299b681": {
-   "source": "https://t.me/time_to_hear/264",
-   "problem": "no_event_signal",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [],
-   "evidence": [
-    "https://zaryadyehall.ru/events/new/8243/"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Интуитивная музыка Штокхаузена",
-     "start": "2027-01-18",
-     "time": "20:00",
-     "city": "Москва"
-    }
-   ]
-  },
   "be160fd590f0050fdeb93b65": {
    "source": "https://t.me/system108/14805",
    "problem": "no_art_signal",
@@ -2814,8 +2729,8 @@
   "008729e4140b740dfeac4f08": {
    "source": "https://t.me/multimediaartmuseum/7353",
    "problem": "no_art_signal",
-   "links": 0,
-   "read": 0,
+   "links": 9,
+   "read": 9,
    "state": "unverified",
    "domains": [
     "mamm.art"
@@ -3085,8 +3000,8 @@
   "ff62a3b1e52ef79fc06b02da": {
    "source": "https://t.me/voznesenskycenter/4802",
    "problem": "no_art_signal",
-   "links": 0,
-   "read": 0,
+   "links": 3,
+   "read": 3,
    "state": "unverified",
    "domains": [
     "voznesenskycenter.ru"
@@ -3125,8 +3040,8 @@
   "09b5c52961c7be4ab5aaa8d8": {
    "source": "https://t.me/CulturMoscow/6393",
    "problem": "unverified_fields",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "bilet.mos.ru",
@@ -3259,7 +3174,7 @@
   },
   "071f70becc6c8abcf890e331": {
    "source": "https://t.me/georgiaafisha/6587",
-   "problem": "unverified_fields",
+   "problem": "no_art_signal",
    "links": 0,
    "read": 0,
    "state": "unverified",
@@ -3333,28 +3248,6 @@
    "domains": [
     "chelmusart.ru",
     "third.place"
-   ]
-  },
-  "81db95ee231b43b42f39eed9": {
-   "source": "https://t.me/didiartgallery/3937",
-   "problem": "no_confirmed_start",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "didigallery.com"
-   ],
-   "evidence": [
-    "https://didigallery.com/ru/blog/articles/do-not-look"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Не смотреть",
-     "start": "2026-12-05",
-     "time": null,
-     "city": "Санкт-Петербург"
-    }
    ]
   },
   "b0c74acc44b80a2f0e8f68c8": {
@@ -3566,28 +3459,6 @@
    "read": 1,
    "state": "unverified",
    "domains": []
-  },
-  "b5b278a3e137863624ec92c8": {
-   "source": "https://t.me/im_SPIEGEL/504",
-   "problem": "no_art_signal",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "dkrassvet.space"
-   ],
-   "evidence": [
-    "https://dkrassvet.space/events/khabensky/"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Дебюсси, Метнер, Пессон, Брамс",
-     "start": "2027-01-12",
-     "time": "19:30",
-     "city": "Москва"
-    }
-   ]
   },
   "9dd40a9010f26e9ec52ff7b9": {
    "source": "https://t.me/TANR_official/4409",
@@ -3892,8 +3763,38 @@
    "problem": "no_art_signal",
    "links": 1,
    "read": 1,
-   "state": "unverified",
-   "domains": []
+   "state": "new",
+   "domains": [],
+   "evidence": [
+    "https://novayaopera.ru/plays/opera/portret/"
+   ],
+   "added": 4,
+   "cards": [
+    {
+     "title": "Портрет",
+     "start": "2027-01-19",
+     "time": "19:00",
+     "city": "Москва"
+    },
+    {
+     "title": "Портрет",
+     "start": "2027-01-20",
+     "time": "19:00",
+     "city": "Москва"
+    },
+    {
+     "title": "Портрет",
+     "start": "2027-02-20",
+     "time": "19:00",
+     "city": "Москва"
+    },
+    {
+     "title": "Портрет",
+     "start": "2027-02-21",
+     "time": "18:00",
+     "city": "Москва"
+    }
+   ]
   },
   "dc1935dd9a74e04f48d71a7d": {
    "source": "https://t.me/soundmuseumspb/2075",
@@ -3903,49 +3804,6 @@
    "state": "unverified",
    "domains": [
     "soundmuseumspb.ru"
-   ]
-  },
-  "51c7d4d5f6bf6146f306172c": {
-   "source": "https://t.me/zaryadyehall/5853",
-   "problem": "no_confirmed_start",
-   "links": 7,
-   "read": 7,
-   "state": "new",
-   "domains": [
-    "zaryadyehall.ru"
-   ],
-   "evidence": [
-    "https://zaryadyehall.ru/events/new/10552/",
-    "https://zaryadyehall.ru/events/new/10558/",
-    "https://zaryadyehall.ru/events/new/10559/",
-    "https://zaryadyehall.ru/events/new/8243/"
-   ],
-   "added": 3,
-   "cards": [
-    {
-     "title": "Неделя современной музыки «Пространство и движение» Immensa Musica",
-     "start": "2027-01-15",
-     "time": "20:00",
-     "city": "Москва"
-    },
-    {
-     "title": "Неделя современной музыки «Пейзажи воображения» Алина Ежакова, фортепиано Стефанида Ермолаева, фортепиано",
-     "start": "2027-01-16",
-     "time": "20:00",
-     "city": "Москва"
-    },
-    {
-     "title": "Неделя современной музыки «Карта голосов» NOĒSIS",
-     "start": "2027-01-17",
-     "time": "20:00",
-     "city": "Москва"
-    },
-    {
-     "title": "Интуитивная музыка Штокхаузена",
-     "start": "2027-01-18",
-     "time": "20:00",
-     "city": "Москва"
-    }
    ]
   },
   "03a28e3acb533c899c04bfb4": {
@@ -4052,19 +3910,6 @@
    "state": "unverified",
    "domains": []
   },
-  "8f34047e962a4b884e015fda": {
-   "source": "https://t.me/pennlab/2510",
-   "problem": "unverified_fields",
-   "links": 4,
-   "read": 4,
-   "state": "existing",
-   "domains": [
-    "artsfera.org"
-   ],
-   "known": [
-    "oblast-kontakta-moscow"
-   ]
-  },
   "4beeac71657718efe3c1941e": {
    "source": "https://t.me/bizongallery/5394",
    "problem": "no_event_signal",
@@ -4084,8 +3929,8 @@
   "281265e17dafcfe9b75a629f": {
    "source": "https://t.me/ruartsfoundation/1591",
    "problem": "no_art_signal",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "ruarts.foundation",
@@ -4526,8 +4371,8 @@
   "d4af9afe0c2ef5774dc90102": {
    "source": "https://t.me/sobogallery/2302",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "sobo.gallery"
@@ -4573,13 +4418,25 @@
   "2107e9df2c606d352046d085": {
    "source": "https://t.me/ruartsfoundation/1589",
    "problem": "unverified_fields",
-   "links": 0,
-   "read": 0,
-   "state": "unverified",
+   "links": 3,
+   "read": 3,
+   "state": "new",
    "domains": [
     "ruarts.foundation",
     "ruarts.timepad.ru",
     "tickets.ruarts.ru"
+   ],
+   "evidence": [
+    "https://t.me/ruartsfoundation/1589"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Сады забвения: когда время становится искусством",
+     "start": "2027-01-09",
+     "time": "16:00",
+     "city": "Москва"
+    }
    ]
   },
   "cb296d6ba70a6ea74a611440": {
@@ -4686,28 +4543,6 @@
     "jewish-museum.ru"
    ]
   },
-  "8444ff35e693484bb893b7af": {
-   "source": "https://t.me/kuryokhincenter/3592",
-   "problem": "no_art_signal",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "widget.afisha.yandex.ru"
-   ],
-   "evidence": [
-    "https://t.me/kuryokhincenter/3592"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Сентиментальный балет на музыку Сергея Курёхина",
-     "start": "2027-01-07",
-     "time": "19:00",
-     "city": "Санкт-Петербург"
-    }
-   ]
-  },
   "d31c0d06898733e723a3dc98": {
    "source": "https://t.me/dkrassvet/2511",
    "problem": "no_confirmed_start",
@@ -4764,8 +4599,8 @@
   "8c3bfeb95a62b4b3e5218934": {
    "source": "https://t.me/voznesenskycenter/4789",
    "problem": "no_art_signal",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "voznesenskycenter.ru"
@@ -4778,17 +4613,6 @@
    "read": 1,
    "state": "unverified",
    "domains": []
-  },
-  "e12217bd4f21c7eaf9143dd3": {
-   "source": "https://t.me/khodynkagallery/2652",
-   "problem": "no_confirmed_start",
-   "links": 1,
-   "read": 1,
-   "state": "existing",
-   "domains": [],
-   "known": [
-    "nestrasnye-skazki-moscow"
-   ]
   },
   "76bc3a0deb55392d3ae98867": {
    "source": "https://t.me/kholmygallery/2004",
@@ -4952,52 +4776,6 @@
     "postrigaygallery.ru"
    ]
   },
-  "ac9bdfd26a416245686ca0dd": {
-   "source": "https://t.me/triumphgallery/4523",
-   "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
-   "state": "existing",
-   "domains": [],
-   "known": [
-    "iz-materii-snovidenii-moscow"
-   ]
-  },
-  "b2a6dbd1c31a7c004fe5d01d": {
-   "source": "https://t.me/piranesilab/2433",
-   "problem": "no_art_signal",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "yandex.ru"
-   ],
-   "evidence": [
-    "https://t.me/piranesilab/2433"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Снега Афганистана",
-     "start": "2026-12-22",
-     "time": null,
-     "city": "Москва"
-    }
-   ]
-  },
-  "c8e060f7cc9ad1498b3c28fa": {
-   "source": "https://t.me/pennlab/2501",
-   "problem": "no_art_signal",
-   "links": 3,
-   "read": 3,
-   "state": "existing",
-   "domains": [
-    "artsfera.org"
-   ],
-   "known": [
-    "oblast-kontakta-moscow"
-   ]
-  },
   "d4381b6ff0e3de609ce95498": {
    "source": "https://t.me/vsgall/3433",
    "problem": "no_confirmed_start",
@@ -5009,40 +4787,12 @@
   "dfab6269298a7b09ca7d9252": {
    "source": "https://t.me/ruartsfoundation/1588",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 2,
+   "read": 2,
    "state": "unverified",
    "domains": [
     "ruarts.foundation",
     "ruarts.timepad.ru"
-   ]
-  },
-  "ae7afb6b17151e860930f2db": {
-   "source": "https://t.me/baletmoskva/4860",
-   "problem": "no_art_signal",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "novayaopera.ru"
-   ],
-   "evidence": [
-    "https://novayaopera.ru/plays/balet/svadebka/"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Свадебка",
-     "start": "2027-01-04",
-     "time": "18:00",
-     "city": "Москва"
-    },
-    {
-     "title": "Свадебка",
-     "start": "2027-01-05",
-     "time": "18:00",
-     "city": "Москва"
-    }
    ]
   },
   "ee41d055c19c72e8eba591ca": {
@@ -5116,35 +4866,6 @@
    "state": "unverified",
    "domains": [
     "jewish-museum.ru"
-   ]
-  },
-  "229024eac0aed0cb8e574ae7": {
-   "source": "https://t.me/ceam_artists/1191",
-   "problem": "no_confirmed_time",
-   "links": 3,
-   "read": 3,
-   "state": "existing",
-   "domains": [
-    "ceam.space",
-    "dkrassvet.space",
-    "novayaopera.ru"
-   ],
-   "known": [
-    "effekt-maatnika-zamedlenie-moscow",
-    "alessandro-perini-interplay-moscow",
-    "utraty-i-utesenia-moscow"
-   ],
-   "evidence": [
-    "https://dkrassvet.space/events/interplay/"
-   ],
-   "added": 0,
-   "cards": [
-    {
-     "title": "Алессандро Перини. Interplay",
-     "start": "2027-02-25",
-     "time": "19:30",
-     "city": "Москва"
-    }
    ]
   },
   "f3acd79e02ebd3001646f35a": {
@@ -5227,8 +4948,8 @@
   "0c65ca2d834733e82762e88a": {
    "source": "https://t.me/voznesenskycenter/4781",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "voznesenskycenter.ru"
@@ -5268,28 +4989,6 @@
     "ticket-am.com",
     "ticketsystem.am",
     "tkt.am"
-   ]
-  },
-  "bf428919de6f12d38e2d13ed": {
-   "source": "https://t.me/transmediale/1432",
-   "problem": "no_art_signal",
-   "links": 2,
-   "read": 2,
-   "state": "new",
-   "domains": [
-    "transmediale.de"
-   ],
-   "evidence": [
-    "https://transmediale.de/en/2027/event/open-range"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Open Range",
-     "start": "2027-01-29",
-     "time": "13:00",
-     "city": "Берлин"
-    }
    ]
   },
   "708ccea05fd350bc282c355d": {
@@ -5352,8 +5051,8 @@
   "de1c7d8e80cdbbb9e031d151": {
    "source": "https://t.me/ruartsfoundation/1586",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 2,
+   "read": 2,
    "state": "unverified",
    "domains": [
     "ruarts.foundation",
@@ -5364,8 +5063,8 @@
   "17a1188c7e88dcbb7836b79c": {
    "source": "https://t.me/ruartsfoundation/1587",
    "problem": "no_confirmed_start",
-   "links": 1,
-   "read": 1,
+   "links": 3,
+   "read": 3,
    "state": "unverified",
    "domains": [
     "forms.cloud.microsoft",
@@ -5557,8 +5256,20 @@
    "problem": "unverified_fields",
    "links": 1,
    "read": 1,
-   "state": "unverified",
-   "domains": []
+   "state": "new",
+   "domains": [],
+   "evidence": [
+    "https://t.me/rodchenkoartschool/2951"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Где твой дом?",
+     "start": "2026-12-19",
+     "time": null,
+     "city": "Суздаль"
+    }
+   ]
   },
   "aada05d9c504c96339f524ab": {
    "source": "https://t.me/uespb/5040",
@@ -5639,8 +5350,8 @@
   "2a543f8f426110d9af57db3f": {
    "source": "https://t.me/nikolayevdokimovgallery/1466",
    "problem": "no_art_signal",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "evdokimovgallery.com"
@@ -5657,8 +5368,8 @@
   "41c5b8c0413efb1cad9e0a8e": {
    "source": "https://t.me/ruartsfoundation/1585",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "ruarts.foundation"
@@ -5905,9 +5616,21 @@
    "problem": "unverified_fields",
    "links": 0,
    "read": 0,
-   "state": "unverified",
+   "state": "new",
    "domains": [
     "widget.afisha.yandex.ru"
+   ],
+   "evidence": [
+    "https://t.me/kuryokhincenter/3585"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Арт-медиация по выставке Андрея Бартенева «Песни эклéра»",
+     "start": "2027-01-09",
+     "time": "16:00",
+     "city": "Санкт-Петербург"
+    }
    ]
   },
   "d1a43177d5a33d478ad7809e": {
@@ -5945,8 +5668,20 @@
    "problem": "unverified_fields",
    "links": 3,
    "read": 3,
-   "state": "unverified",
-   "domains": []
+   "state": "existing",
+   "domains": [],
+   "evidence": [
+    "https://t.me/rodchenkoartschool/2933"
+   ],
+   "added": 0,
+   "cards": [
+    {
+     "title": "Глобальный город. Средоточия",
+     "start": "2026-12-18",
+     "time": null,
+     "city": "Москва"
+    }
+   ]
   },
   "7fb02f0a7c77ba8a79abd15d": {
    "source": "https://t.me/beriozkagallery/1415",
@@ -6031,8 +5766,8 @@
   "c03eb00351595ecb67cfc44d": {
    "source": "https://t.me/krokingallery/2643",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "mamm.art"
@@ -6104,19 +5839,6 @@
    "state": "unverified",
    "domains": [
     "kholmy.vzmoscow.ru"
-   ]
-  },
-  "03455ba693995491ed46a19f": {
-   "source": "https://t.me/na_shabolovke/2249",
-   "problem": "no_confirmed_start",
-   "links": 1,
-   "read": 1,
-   "state": "existing",
-   "domains": [
-    "kholmy.vzmoscow.ru"
-   ],
-   "known": [
-    "exhibition-from-letter-to-digit-artist-s-book-moscow"
    ]
   },
   "5bf847bb4ba5b704b3b691e2": {
@@ -6391,8 +6113,8 @@
   "b3bd27e84a47da8c8b009172": {
    "source": "https://t.me/ruartsfoundation/1583",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 2,
+   "read": 2,
    "state": "unverified",
    "domains": [
     "ruarts.foundation",
@@ -6413,8 +6135,8 @@
   "974e33f0085211ac0ec984c6": {
    "source": "https://t.me/wordswithmusic/2416",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 1,
+   "read": 1,
    "state": "unverified",
    "domains": [
     "voznesenskycenter.ru"
@@ -6560,8 +6282,8 @@
   "fb5a9a18f14ffc3c3a3a07fd": {
    "source": "https://t.me/ruartsfoundation/1582",
    "problem": "no_confirmed_start",
-   "links": 1,
-   "read": 1,
+   "links": 3,
+   "read": 3,
    "state": "unverified",
    "domains": [
     "forms.cloud.microsoft",
@@ -6672,8 +6394,8 @@
   "41ee4899b68c20ff409294b4": {
    "source": "https://t.me/ruartsfoundation/1576",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 2,
+   "read": 2,
    "state": "unverified",
    "domains": [
     "ruarts.foundation"
@@ -6771,30 +6493,6 @@
    "domains": [
     "max.ru",
     "vteatre.com"
-   ]
-  },
-  "78866b67929e9a661984de70": {
-   "source": "https://t.me/transmediale/1428",
-   "problem": "no_art_signal",
-   "links": 2,
-   "read": 2,
-   "state": "new",
-   "domains": [
-    "data.staging.transmediale.de",
-    "transmediale.de",
-    "transmediale.stager.co"
-   ],
-   "evidence": [
-    "https://transmediale.de/en/event/the-end-of-the-internet"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "The End of the Internet",
-     "start": "2027-01-29",
-     "time": "20:00",
-     "city": "Берлин"
-    }
    ]
   },
   "f5a852fda7ffe86e77b59a59": {
@@ -6924,8 +6622,8 @@
   "61e3feaaa4a714ff78563e2d": {
    "source": "https://t.me/ruartsfoundation/1574",
    "problem": "no_confirmed_start",
-   "links": 0,
-   "read": 0,
+   "links": 2,
+   "read": 2,
    "state": "unverified",
    "domains": [
     "ruarts.foundation",
@@ -7002,8 +6700,20 @@
    "problem": "unverified_fields",
    "links": 2,
    "read": 2,
-   "state": "unverified",
-   "domains": []
+   "state": "new",
+   "domains": [],
+   "evidence": [
+    "https://t.me/piranesilab/2419"
+   ],
+   "added": 1,
+   "cards": [
+    {
+     "title": "Вечные сюжеты",
+     "start": "2026-12-08",
+     "time": null,
+     "city": "Москва"
+    }
+   ]
   },
   "948fe12f14c9eb954128e3de": {
    "source": "https://t.me/ergosummsk/368",
@@ -7075,28 +6785,6 @@
    "read": 0,
    "state": "unverified",
    "domains": []
-  },
-  "5ac8cee1f133b20d621aee61": {
-   "source": "https://t.me/transmediale/1426",
-   "problem": "no_art_signal",
-   "links": 1,
-   "read": 1,
-   "state": "new",
-   "domains": [
-    "transmediale.de"
-   ],
-   "evidence": [
-    "https://transmediale.de/en/event/poetry-in-the-dark-forest"
-   ],
-   "added": 1,
-   "cards": [
-    {
-     "title": "Poetry in the dark forest",
-     "start": "2027-01-30",
-     "time": "17:00",
-     "city": "Берлин"
-    }
-   ]
   },
   "a29074b8e67146ac202ac262": {
    "source": "https://t.me/reforumspaceberlin/2197",

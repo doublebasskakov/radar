@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:svadebka-moscow-3@afisha-art
+DTSTAMP:20261230T215623Z
+DTSTART:20270319T160000Z
+DTEND:20270319T180000Z
+SUMMARY:Свадебка
+LOCATION:Новая Опера им. Колобова\, Москва
+DESCRIPTION:Современный танец. Хореография П
+ авла Глухова на музыку Стравинского.\nБа
+ лет Москва\nhttps://novayaopera.ru/plays/balet/svadebka/
+URL:https://doublebasskakov.github.io/radar/#e=svadebka-moscow-3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Свадебка
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:prizraki-proslogo-saint-peters@afisha-art
-DTSTAMP:20261230T215232Z
+DTSTAMP:20261230T215623Z
 DTSTART:20270109T140000Z
 DTEND:20270109T160000Z
 SUMMARY:Призраки прошлого
@@ -26,7 +26,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:retrofuturizm-i-vintajnyi-dizai-n-saint-peters@afisha-art
-DTSTAMP:20261230T215232Z
+DTSTAMP:20261230T215623Z
 DTSTART:20270116T140000Z
 DTEND:20270116T160000Z
 SUMMARY:Ретрофутуризм и винтажный дизайн
@@ -43,8 +43,68 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:art-mediacia-po-vystavke-andrea-barteneva-pesni-ekle-ra-saint-peters@
+ afisha-art
+DTSTAMP:20261230T215623Z
+DTSTART:20270109T130000Z
+DTEND:20270109T150000Z
+SUMMARY:Арт-медиация по выставке Андрея Бар
+ тенева «Песни эклéра»
+LOCATION:Центр имени Сергея Курёхина\, Санкт
+ -Петербург
+DESCRIPTION:Обсуждение работ художника и мас
+ терская коллажа.\n\nhttps://t.me/kuryokhincenter/3585
+URL:https://doublebasskakov.github.io/radar/#e=art-mediacia-po-vystavke-a
+ ndrea-barteneva-pesni-ekle-ra-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Арт-медиация по выставке Андрея Б
+ артенева «Песни эклéра»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sady-zabvenia-kogda-vrema-stanovitsa-iskusstvom-moscow@afisha-art
+DTSTAMP:20261230T215623Z
+DTSTART:20270109T130000Z
+DTEND:20270109T150000Z
+SUMMARY:Сады забвения: когда время становит
+ ся искусством
+LOCATION:Фонд Ruarts\, Москва
+DESCRIPTION:Лекция Елены Цихон.\n\nhttps://t.me/ruartsfou
+ ndation/1589
+URL:https://doublebasskakov.github.io/radar/#e=sady-zabvenia-kogda-vrema-
+ stanovitsa-iskusstvom-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Сады забвения: когда время станов
+ ится искусством
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:prezentacia-zina-goriceva-tribute-cast-1-krik-i-vecer-o-nase-moscow@a
+ fisha-art
+DTSTAMP:20261230T215623Z
+DTSTART:20270108T130000Z
+DTEND:20270108T150000Z
+SUMMARY:Презентация зина «Горичева Tribute. Ча
+ сть 1: Крик» и вечер «О насекомых»
+LOCATION:Зверевский центр современного иск
+ усства\, Москва
+DESCRIPTION:\n\nhttps://t.me/zverevcenter/2651
+URL:https://doublebasskakov.github.io/radar/#e=prezentacia-zina-goriceva-
+ tribute-cast-1-krik-i-vecer-o-nase-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Презентация зина «Горичева Tribute. 
+ Часть 1: Крик» и вечер «О насекомых»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:lecture-rodchenko-sargent-terborch-novosibirsk@afisha-art
-DTSTAMP:20261230T215232Z
+DTSTAMP:20261230T215623Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Лекторий: Родченко\, Сарджент\, Терб
@@ -67,7 +127,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:podcast-contemporary-art-instructions-for-use-online@afisha-art
-DTSTAMP:20261230T215232Z
+DTSTAMP:20261230T215623Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Последний день: Подкаст «Современн
@@ -91,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:night-excursion-at-the-krasnoyarsk-museum-center-krasnoyarsk@afisha-a
  rt
-DTSTAMP:20261230T215232Z
+DTSTAMP:20261230T215623Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Последний день: Ночная экскурсия по
@@ -114,7 +174,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:the-language-of-music-melody-moscow@afisha-art
-DTSTAMP:20261230T215232Z
+DTSTAMP:20261230T215623Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:Язык музыки. Мелодия
