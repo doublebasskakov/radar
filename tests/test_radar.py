@@ -7,6 +7,8 @@ from scraper import robot
 
 @pytest.fixture(autouse=True)
 def fixed_today(monkeypatch):
+    # Искусственные HTTP 429 и счётчики тестовых пакетов не относятся к рабочей афише.
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     monkeypatch.setattr(robot, "TODAY", dt.date(2026, 11, 26))
 
 
