@@ -62,23 +62,34 @@ jobs:
           node --check site/app.js
           node --check site/sw.js
 
+      - name: Восстановить очередь открытых анонсов
+        if: inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: .radar-queue.json
+          key: public-announcements-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-announcements-v1-
+
       - name: Собрать новые события (Telegram, сайты, RSS)
         if: github.event_name != 'push' && inputs.mode != 'publish'
         env:
           RADAR_AI_PROVIDER: cloudflare
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RADAR_PENDING: .radar-queue.json
           UPDATE_MODE: ${{ inputs.mode }}
           UPDATE_SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "$UPDATE_MODE" = "fast" ] || [ "$UPDATE_SCHEDULE" = "11 1,4,7,10,13,16,19,22 * * *" ]; then
             python scraper/robot.py fast
             echo "AFISHA_IMAGES=0" >> "$GITHUB_ENV"
-          elif [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::warning::Workers AI не настроен. Обновляем прямые источники."
-            python scraper/robot.py fast
           elif [ "$UPDATE_MODE" = "times" ] || [ "$UPDATE_SCHEDULE" = "43 9 * * *" ]; then
-            python scraper/robot.py times
+            if [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+              python scraper/robot.py times
+            else
+              python scraper/robot.py fast
+            fi
           else
             python scraper/robot.py collect
           fi
