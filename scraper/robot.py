@@ -359,6 +359,24 @@ def note_mentions(w, text, discovered):
             discovered[u] = discovered.get(u, 0) + 1
 
 
+def public_links(node, base):
+    links = []
+    for tag in node.select('a[href]') if node else []:
+        try:
+            u = urllib.parse.urlsplit(urllib.parse.urljoin(base, tag["href"]))
+        except (ValueError, TypeError):
+            continue
+        if u.scheme != "https" or not re.fullmatch(r"[A-Za-z0-9.-]+", u.netloc) or u.hostname in {"t.me", "telegram.me"}:
+            continue
+        if u.path and u.path != "/" and len(u.path) <= 400:
+            links.append("https://" + u.netloc.lower() + u.path)
+    return list(dict.fromkeys(links))[:16]
+
+
+def linked_program(item):
+    return item.get("refs") and re.search(r"выставк|перформанс|концерт|показ|спектакл|инсталляц|саунд.арт|exhibition|concert|performance|screening|installation", item["text"], re.I)
+
+
 def fetch_telegram(username, seen, discovered=None, versions=None, scanned=None):
     """Посты публичного канала с t.me/s/<username> (последние ~20)."""
     url = f"https://t.me/s/{username}"
@@ -381,10 +399,12 @@ def fetch_telegram(username, seen, discovered=None, versions=None, scanned=None)
         txt_el = w.select_one(".tgme_widget_message_text")
         text = txt_el.get_text("\n", strip=True) if txt_el else ""
         # Номер Telegram сохраняется при редактировании. Сравниваем и текст.
-        digest = hashlib.sha256(text.encode()).hexdigest()[:24]
+        refs = public_links(txt_el, url)
+        content_hash = hashlib.sha256(text.encode()).hexdigest()[:24]
+        digest = content_hash + (":" + hashlib.sha256("\n".join(refs).encode()).hexdigest()[:16] if refs else ":-")
         if scanned is not None:
             scanned[key] = digest
-        if key in seen and (versions or {}).get(key, digest) == digest:
+        if key in seen and (versions or {}).get(key, digest) in (content_hash, digest):
             continue
         if discovered is not None:
             note_mentions(w, text, discovered)
@@ -396,7 +416,7 @@ def fetch_telegram(username, seen, discovered=None, versions=None, scanned=None)
             m = re.search(r"url\('([^']+)'\)", ph["style"])
             photo = m.group(1) if m else None
         posts.append({"key": key, "text": text[:2500], "date": when.date().isoformat() if when else None,
-                      "url": f"https://t.me/{pid}", "img": photo,
+                      "url": f"https://t.me/{pid}", "img": photo, "refs": refs,
                       "srcName": "Telegram @" + username})
     return posts
 
@@ -511,11 +531,12 @@ def fetch_rss(src, seen):
         if published and published < TODAY - dt.timedelta(days=LOOKBACK_DAYS):
             continue
         body = max([e.get("summary") or ""] + [c.get("value") or "" for c in e.get("content", [])], key=len)
-        summ = BeautifulSoup(body, "html.parser").get_text(" ", strip=True)
+        markup = BeautifulSoup(body, "html.parser")
+        summ = markup.get_text(" ", strip=True)
         if len(summ) > 2250:
             summ = summ[:1350] + " … " + summ[-900:]
         out.append({"key": key, "text": (e.get("title", "") + "\n" + summ)[:2500], "date": published.isoformat() if published else None,
-                    "url": e.get("link"), "img": None,
+                    "url": e.get("link"), "img": None, "refs": public_links(markup, e["link"]),
                     "srcName": urllib.parse.urlparse(src["url"]).netloc.replace("www.", "")})
     return out
 
@@ -1024,9 +1045,9 @@ def save_pending(pool, seen, path):
         for group in groups:
             for item in group:
                 if (item.get("long") or item["key"] in seen or not pdate(item.get("date"))
-                        or not _DATE_HINT.search(item["text"])):
+                        or not (_DATE_HINT.search(item["text"]) or linked_program(item))):
                     continue
-                rows[item["key"]] = dict(region=region, **{k: item[k] for k in ("key", "date", "url", "text", "srcName")})
+                rows[item["key"]] = dict(region=region, **{k: item[k] for k in ("key", "date", "url", "text", "srcName", "refs") if k in item})
     recent = sorted(rows.values(), key=lambda it: it["date"], reverse=True)[:6000]
     save_json(path, recent)
     return len(recent)
@@ -1089,7 +1110,7 @@ def collect(fast=False):
         if src.get("_via"):
             row["via"] = src["_via"]
         for item in items:
-            row["queued"] += int(not item.get("unchanged") and bool(item.get("long") or _DATE_HINT.search(item.get("text", ""))))
+            row["queued"] += int(not item.get("unchanged") and bool(item.get("long") or _DATE_HINT.search(item.get("text", "")) or linked_program(item)))
             row["structured"] += len(item.get("structured", []))
             machine_readable.extend(item.pop("structured", []))
             item["audit"] = row
