@@ -883,7 +883,7 @@ def process_queue(pool, state, master):
                 upcoming = any((int(m[3]) if m[3] else TODAY.year + int(TODAY.month >= 11 and _MONTHS_RU.index(m[2].lower()) < 2),
                                 _MONTHS_RU.index(m[2].lower()) + 1, int(m[1])) >= (TODAY.year, TODAY.month, TODAY.day)
                                for m in dates)
-                return (it["key"] in old_failures, not (_ART_FOCUS.search(text) or _METHOD.search(text)),
+                return (it["key"] in old_failures, it.get("rank", (1, 0.0)), not (_ART_FOCUS.search(text) or _METHOD.search(text)),
                         not upcoming, not _DATE_HINT.search(text), bool(it.get("long")))
             items.sort(key=priority)
         queues[region] = list(batches(items[:MAX_POSTS_PER_RUN]))
@@ -999,7 +999,7 @@ def restore_pending(pool, seen, known, path):
         posted = pdate(item.get("date"))
         if not posted or not TODAY - dt.timedelta(days=LOOKBACK_DAYS) <= posted <= TODAY:
             continue
-        if not isinstance(item.get("text"), str) or not item.get("srcName") or not str(item.get("url")).startswith("https://"):
+        if not isinstance(item.get("text"), str) or not item.get("srcName") or not str(item.get("url")).startswith(("https://", "http://")):
             continue
         if key.startswith("tg:v2:"):
             if key[6:].split("/")[0].lower() not in known:
@@ -1118,7 +1118,19 @@ def collect(fast=False):
         group[:] = needs_model
     structured = merge(master, machine_readable)
     report(f"Из разметки сайтов и точных анонсов добавлено {structured}")
-    total = direct + structured + process_queue(pool, state, master)
+    local, local_added = {}, 0
+    if os.getenv("RADAR_LOCAL") == "1" and not _quick:
+        try:
+            if __package__:
+                from . import announcements
+            else:
+                import announcements
+            local, local_added = announcements.apply(sys.modules[__name__], pool, state, master)
+            if local:
+                save_json(DATA / "analysis.json", local)
+        except (OSError, ImportError, RuntimeError, TypeError, ValueError, KeyError, requests.RequestException) as exc:
+            log(f"::warning::Сбой локального API ({type(exc).__name__}). Оставляем входные данные в очереди.")
+    total = direct + structured + local_added + process_queue(pool, state, master)
     remaining = save_pending(pool, set(state["seen"]), pending) if pending else 0
     if not _quick:
         previous = load_json(DATA / "collection.json", {}).get("sources", {})
@@ -1126,6 +1138,7 @@ def collect(fast=False):
             row["failures"] = 0 if row["status"] == "ok" else previous.get(name, {}).get("failures", 0) + 1
         save_json(DATA / "collection.json", {"checked": dt.datetime.now(dt.timezone.utc).isoformat(),
                   "new": total, "direct": direct, "structured": structured, "pending": remaining,
+                  "local_api": {k: v for k, v in local.items() if k != "outcomes"},
                   "ai_paused": _paused, "fallbacks": sum("via" in row for row in audit.values()), "sources": audit})
         unavailable = len(audit) - tg_ok - web_ok
         report(f"Источников {len(audit)}, недоступны или без читаемой страницы {unavailable}. Подробности в data/collection.json.")
