@@ -5,6 +5,7 @@
 # region: ru — вкладка «Россия», world — вкладка «Мир». Можно смело добавлять и удалять строки.
 
 telegram:
+  - {u: permmmuseum, region: ru, city: Пермь}
   # --- галереи и институции ---
   - {u: artzip_gallery, region: ru}
   - {u: pagallery_official, region: ru}
@@ -448,6 +449,8 @@ telegram:
   - {u: fieldrecordinglibrary, region: ru}
 
 pages:
+  - {url: "https://www.e-flux.com/archive", region: world}
+  - {url: "https://www.macba.cat/en/activities/", region: world, city: Барселона}
   # Дополнительные действующие адреса площадок из исходного списка
   - {url: "https://ceam.space/events/", region: ru, city: Москва}
   - {url: "https://www.kuryokhin.net/", region: ru, city: Санкт-Петербург}
@@ -522,29 +525,29 @@ pages:
   - {url: "https://theblueprint.ru/culture/music", region: ru}
   - {url: "https://theblueprint.ru/culture/theatre", region: ru}
   - {url: "https://garagemca.org/events", region: ru, city: Москва}
-  - {url: "https://ges-2.org/events", region: ru, city: Москва}
-  - {url: "https://mmoma.ru/exhibitions/", region: ru, city: Москва}
+  - {url: "https://ges-2.org/events", fallback: "https://ges-2.org/", region: ru, city: Москва}
+  - {url: "https://mmoma.ru/exhibitions/", fallback: "https://mmoma.ru/", region: ru, city: Москва}
   - {url: "https://mamm-mdf.ru/exhibitions/", region: ru, city: Москва}
   - {url: "https://www.winzavod.ru/calendar/", region: ru, city: Москва}
   - {url: "https://centrezotov.ru/events/", region: ru, city: Москва}
   - {url: "https://electrotheatre.ru/playbill", region: ru, city: Москва}
-  - {url: "https://praktikatheatre.ru/afisha", region: ru, city: Москва}
+  - {url: "https://praktikatheatre.ru/afisha", fallback: "https://praktikatheatre.ru/", region: ru, city: Москва}
   - {url: "https://www.erarta.com/ru/calendar/", region: ru, city: Санкт-Петербург}
   - {url: "https://kuryokhin.center/events", region: ru, city: Санкт-Петербург}
   - {url: "https://www.newhollandsp.ru/events/", region: ru, city: Санкт-Петербург}
   - {url: "https://sevcableport.ru/ru/events", region: ru, city: Санкт-Петербург}
   - {url: "https://arsenal-museum.ru/events/", region: ru, city: Нижний Новгород}
-  - {url: "https://yeltsin.ru/affair/", region: ru, city: Екатеринбург}
+  - {url: "https://yeltsin.ru/affair/", fallback: "https://yeltsin.ru/affairs/?cid=2", region: ru, city: Екатеринбург}
   - {url: "https://sinaracenter.ru/events/", region: ru, city: Екатеринбург}
   - {url: "https://s-m-e-n-a.org/events", region: ru, city: Казань}
-  - {url: "https://permm.ru/menu/vyistavki/", region: ru, city: Пермь}
+  - {url: "https://permm.ru/menu/vyistavki/", fallback: "https://permm.ru/~/afisha", region: ru, city: Пермь}
   - {url: "https://kudago.com/msk/exhibitions/", region: ru, city: Москва}
   - {url: "https://kudago.com/spb/exhibitions/", region: ru, city: Санкт-Петербург}
   - {url: "https://kudago.com/ekb/exhibitions/", region: ru, city: Екатеринбург}
   - {url: "https://kudago.com/kzn/exhibitions/", region: ru, city: Казань}
   - {url: "https://kudago.com/nnv/exhibitions/", region: ru, city: Нижний Новгород}
   - {url: "https://kudago.com/nsk/exhibitions/", region: ru, city: Новосибирск}
-  - {url: "https://kudago.com/vlv/exhibitions/", region: ru, city: Владивосток}
+  - {url: "https://kudago.com/vlv/exhibitions/", fallback: "https://www.vl.ru/afisha/vladivostok/events/by-category-exhibition", region: ru, city: Владивосток}
   # --- Мир ---
   - {url: "https://www.e-flux.com/announcements/", region: world}
   - {url: "https://www.biennialfoundation.org/biennial-map/", region: world}
@@ -631,8 +634,8 @@ pages:
   - {url: "https://www.tselinny.org/en", region: world, city: Алматы}
   - {url: "https://korkut.tselinny.org", region: world, city: Алматы}
   - {url: "https://yarat.az/en/", region: world, city: Баку}
-  - {url: "https://msub.org.rs/en/", region: world, city: Белград}
-  - {url: "https://www.bitef.rs/en/", region: world, city: Белград}
+  - {url: "https://msub.org.rs/en/", fallback: "https://msub.org.rs/exhibition/", region: world, city: Белград}
+  - {url: "https://www.bitef.rs/en/", fallback: "https://teatar.bitef.rs/rs", region: world, city: Белград}
   - {url: "https://www.artrabbit.com/organisations/ucca-center-of-contemporary-art?view=cur", region: world, city: Пекин}
   - {url: "https://www.artrabbit.com/organisations/tokyo-opera-city-art-gallery", region: world, city: Токио}
   - {url: "https://www.artrabbit.com/organisations/salt-galata", region: world, city: Стамбул}
@@ -644,16 +647,16 @@ pages:
   - {url: "https://ocula.com/institutions/sema-seoul-museum-of-art/exhibitions/", region: world, city: Сеул}
   - {url: "https://ocula.com/institutions/serpentine-gallery-london/exhibitions/", region: world, city: Лондон}
   - {url: "https://myartguides.com/exhibitions/", region: world}
-  - {url: "https://k-artnow.com/exhibitions/", region: world, city: Сеул}
+  - {url: "https://k-artnow.com/exhibitions/", fallback: "https://k-artnow.com/MustSee.php", region: world, city: Сеул}
   - {url: "https://artdogistanbul.com/en/", region: world, city: Стамбул}
-  - {url: "https://www.museenbasel.ch/museen/en/agenda/", region: world, city: Базель}
+  - {url: "https://www.museenbasel.ch/museen/en/agenda/", fallback: "https://www.museenbasel.ch/en/agenda", region: world, city: Базель}
   - {url: "https://www.thenationalnews.com/arts-culture/art/", region: world, city: Абу-Даби}
   - {url: "https://www.indexberlin.de/", region: world, city: Берлин}
   - {url: "https://www.artatberlin.com/", region: world, city: Берлин}
   - {url: "https://slash-paris.com/en/lieux/lafayette-anticipations/programme", region: world, city: Париж}
   - {url: "https://www.serpentinegalleries.org/whats-on", region: world, city: Лондон}
   - {url: "https://www.barbican.org.uk/whats-on/art-design", region: world, city: Лондон}
-  - {url: "https://www.ica.art/whats-on", region: world, city: Лондон}
+  - {url: "https://www.ica.art/whats-on", fallback: "https://www.ica.art/exhibitions", region: world, city: Лондон}
   - {url: "https://www.whitechapelgallery.org/exhibitions/", region: world, city: Лондон}
   - {url: "https://www.southbankcentre.co.uk/whats-on", region: world, city: Лондон}
   - {url: "https://transmediale.de/en", region: world, city: Берлин}
@@ -672,7 +675,7 @@ pages:
   - {url: "https://www.lafayetteanticipations.com/en", region: world, city: Париж}
   - {url: "https://www.centrepompidou.fr/en/program/calendar", region: world, city: Париж}
   - {url: "https://jeudepaume.org/en/", region: world, city: Париж}
-  - {url: "https://www.fondationcartier.com/en/exhibitions", region: world, city: Париж}
+  - {url: "https://www.fondationcartier.com/en/exhibitions", fallback: "https://www.fondationcartier.com/en/whats-on", region: world, city: Париж}
   - {url: "https://www.ircam.fr/agenda", region: world, city: Париж}
   - {url: "https://www.festival-automne.com/en", region: world, city: Париж}
   - {url: "https://pirellihangarbicocca.org/en/exhibitions/", region: world, city: Милан}
@@ -680,11 +683,11 @@ pages:
   - {url: "https://www.triennale.org/en/events", region: world, city: Милан}
   - {url: "https://www.labiennale.org/en", region: world, city: Венеция}
   - {url: "https://www.maxxi.art/en/events/", region: world, city: Рим}
-  - {url: "https://www.macba.cat/en/exhibitions-activities/", region: world, city: Барселона}
-  - {url: "https://www.cccb.org/en/activities", region: world, city: Барселона}
+  - {url: "https://www.macba.cat/en/exhibitions-activities/", fallback: "https://www.macba.cat/en/exhibitions/", region: world, city: Барселона}
+  - {url: "https://www.cccb.org/en/activities", fallback: "https://www.cccb.org/en/calendar", region: world, city: Барселона}
   - {url: "https://sonar.es/en", region: world, city: Барселона}
   - {url: "https://www.museoreinasofia.es/en/exhibitions", region: world, city: Мадрид}
-  - {url: "https://www.mataderomadrid.org/en/programming", region: world, city: Мадрид}
+  - {url: "https://www.mataderomadrid.org/en/programming", fallback: "https://www.mataderomadrid.org/en/schedule", region: world, city: Мадрид}
   - {url: "https://montreal.mutek.org/en/news", region: world, city: Монреаль}
   - {url: "https://ucca.org.cn/en/exhibitions/", region: world, city: Пекин}
   - {url: "https://www.powerstationofart.com/en/exhibitions", region: world, city: Шанхай}
@@ -694,17 +697,17 @@ pages:
   - {url: "https://artsonje.org/en/", region: world, city: Сеул}
   - {url: "https://www.taikwun.hk/en/programme", region: world, city: Гонконг}
   - {url: "https://www.louvreabudhabi.ae/en/whats-on", region: world, city: Абу-Даби}
-  - {url: "https://alserkal.online/whats-on", region: world, city: Дубай}
+  - {url: "https://alserkal.online/whats-on", fallback: "https://alserkal.online/events", region: world, city: Дубай}
   - {url: "https://qm.org.qa/en/calendar/", region: world, city: Доха}
   - {url: "https://istanbulmodern.org/en/exhibitions", region: world, city: Стамбул}
-  - {url: "https://www.arter.org.tr/en", region: world, city: Стамбул}
+  - {url: "https://www.arter.org.tr/en", fallback: "https://www.arter.org.tr/EN/exhibitions/1", region: world, city: Стамбул}
 
 rss:
   - {url: "https://www.e-flux.com/rss/announcements/", region: world}
   - {url: "https://www.artforum.com/feed/", region: world}
   - {url: "https://www.theartnewspaper.com/rss.xml", region: world}
-  - {url: "https://hyperallergic.com/feed/", region: world}
-  - {url: "https://artreview.com/feed/", region: world}
+  - {url: "https://hyperallergic.com/feed/", fallback: "https://hyperallergic.com/latest/rss/", region: world}
+  - {url: "https://artreview.com/feed/", fallback: "https://artreview.com/rss.xml", region: world}
   - {url: "https://www.artnews.com/feed/", region: world}
   - {url: "https://news.artnet.com/feed", region: world}
   - {url: "https://www.theguardian.com/artanddesign/rss", region: world}
