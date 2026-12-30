@@ -473,6 +473,53 @@ def ceam(get):
                    _art_evidence="Центр электроакустической музыки")
 
 
+BIOMECHANICS = "https://ceam.space/biomechanic/"
+
+
+def festival_program(text):
+    """В расписании ЦЭАМ год указан один раз в заголовке программы."""
+    months = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+    text = " ".join(text.split())
+    span = re.search(r"\bС (\d{1,2}) (\w+) по (\d{1,2}) (\w+) (20\d\d) года в Москве", text, re.I)
+    if not span or not re.search(r"фестиваль электроакустической", text, re.I):
+        return
+    try:
+        start = dt.date(int(span[5]), months.index(span[2].lower()) + 1, int(span[1]))
+        end = dt.date(int(span[5]), months.index(span[4].lower()) + 1, int(span[3]))
+    except ValueError:
+        return
+    schedule = re.search(r"\bПрограмма\s+(?=→|\d{1,2} )(.+?)(?:Партн[её]ры|Информационные партн[её]ры|$)", text)
+    if not schedule:
+        return
+    data = schedule[1]
+    lines = list(re.finditer(r"\b(\d{1,2}) (" + "|".join(months) + r")(?:\s*·\s*((?:[01]?\d|2[0-3]):[0-5]\d))?\s+", data))
+    for i, stamp in enumerate(lines):
+        try:
+            day = dt.date(start.year, months.index(stamp[2]) + 1, int(stamp[1]))
+        except ValueError:
+            continue
+        if not start <= day <= end:
+            continue
+        line = data[stamp.end():lines[i+1].start() if i+1 < len(lines) else len(data)].strip(" →")
+        location = re.search(r" (Рахманиновский зал Московской консерватории|Арт-пространство «Артемьев»|ДК Рассвет|Московский театр «Новая опера».*|Московская филармония)$", line, re.I)
+        if not location or re.search(r"отмен|перенос", line, re.I):
+            continue
+        title, venue = line[:location.start()].strip(), location[1]
+        if not title or len(title) > 160:
+            continue
+        if venue == "Московская филармония" and "Камерном зале Филармонии" in text:
+            venue = "Камерный зал Московской филармонии"
+        yield dict(MOSCOW, title=title, cat="music", festival="Биомеханика", venue=venue,
+                   src=BIOMECHANICS, srcName="ЦЭАМ", start=day.isoformat(), time=stamp[3], end=None,
+                   desc="Концерт фестиваля электроакустической и мультимедийной музыки «Биомеханика».",
+                   _art_evidence="Фестиваль электроакустической и мультимедийной музыки")
+
+
+def biomechanics(get):
+    page = BeautifulSoup(get(BIOMECHANICS).content, "html.parser")
+    yield from festival_program(page.get_text(" ", strip=True))
+
+
 def philharmonic(get):
     today = dt.datetime.now(ZoneInfo("Europe/Moscow")).date()
     for offset in range(5):
@@ -657,6 +704,6 @@ def read_feeds(headers, report):
 
     # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm, eflux)):
+        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm, eflux, biomechanics)):
             yield from rows
     yield from read(digest)  # Используем уже прочитанные страницы консерватории.
