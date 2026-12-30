@@ -26,7 +26,7 @@ DATES = re.compile(
     r"(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?![\d.])|"
     r"\b(сегодня|завтра|tonight|today|tomorrow)\b)".replace("Word", "(" + M + ")").replace("Eng", r"\b(" + M + ")"), re.I)
 CLOCK = re.compile(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)")
-NO_SHOW = re.compile(r"отмен[её]н|переносит|перенес[её]н|переносим|перенесли|не состоится|cancelled|canceled|postponed", re.I)
+NO_SHOW = re.compile(r"отмен[её]н|переносит|перенес[её]н|переносим|перенесли(?!\s+(?:гоголевский\s+)?(?:сюжет|действие|геро))|не состоится|cancelled|canceled|postponed", re.I)
 CALL = re.compile(r"open[ -]?call|при[её]м заявок|объявляем набор|дедлайн|дата подачи заявок|ваканси[яи]|apply now|call for applications", re.I)
 PROGRAM = re.compile(r"выставк|открыти[ея]|вернисаж|концерт|фестивал|показ|лекци|перформанс|инсталляц|спектакл|дискусси|экспозиц|биеннале|exhibition|concert|performance|opening|screening|festival|installation|bienni?al|public talk", re.I)
 DETAIL = re.compile(r"билет|вход|регистраци|приглашаем|приходите|состоится|откроет|пройд[её]т|премьера|будет работать|ticket|register|admission|join us|on view|opens on", re.I)
@@ -154,6 +154,8 @@ def assess(r, item, prediction, by_day):
         return "change" if possible and PROGRAM.search(text) else "cancelled", None
     if CALL.search(text) and not (PROGRAM.search(text) and DETAIL.search(text)):
         return "applications", None
+    if not facts and r.linked_program(item):
+        return "date_check", None
     if not possible:
         # Не отбрасываем неоднозначную дату, диапазон месяцев и дни недели как архив.
         residual = DATES.sub(" ", text)
@@ -228,7 +230,7 @@ def apply(r, pool, state, master, required=False):
     for region, groups in pool.items():
         for group in groups:
             for row in group:
-                if not row.get("long") and (required or r._DATE_HINT.search(row["text"])):
+                if not row.get("long") and (required or r._DATE_HINT.search(row["text"]) or r.linked_program(row)):
                     row["region"] = region
                     unique.setdefault(row["key"], row)
     if not unique:
