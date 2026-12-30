@@ -1,5 +1,6 @@
 """Проверяемые расписания. Работают и при недоступности модели."""
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 from urllib.parse import urljoin
@@ -142,6 +143,110 @@ def digest(get):
         yield from studio_program(post, get)
 
 
+PETERSBURG = dict(MOSCOW, city="Санкт-Петербург", city_en="Saint Petersburg")
+SOUND = "https://soundmuseumspb.ru/events"
+BDT = "https://www.bdt.spb.ru/afisha/"
+MYTH = "https://t.me/s/mythgallery"
+
+
+def sound_museum(get):
+    soup = BeautifulSoup(get(SOUND).content, "html.parser")
+    for card in soup.select('[itemprop="blogPost"]'):
+        link = card.select_one("h2 a[href]")
+        info = card.select_one(".item-intro")
+        if not link or not info:
+            continue
+        year = re.match(r"^/events/(20\d\d)/", link["href"])
+        title = link.get_text(" ", strip=True)
+        text = info.get_text(" ", strip=True)
+        when = re.match(r"(\d{1,2})\s+([а-я]+),?\s*([а-я]+)?,?\s*(\d{1,2}:\d{2})", text.lower())
+        if not year or not when or when[2] not in MONTHS:
+            continue
+        if not re.search(r"improv sessions|electroacoustic|электроакуст|экспериментальн|свободн\w* импровизац|саунд[- ]арт|гранулярн\w* синтез", text, re.I):
+            continue
+        try:
+            date = dt.date(int(year[1]), MONTHS.index(when[2])+1, int(when[1]))
+            stamp = dt.datetime.strptime(when[4], "%H:%M").strftime("%H:%M")
+        except ValueError:
+            continue
+        weekdays = "понедельник вторник среда четверг пятница суббота воскресенье".split()
+        if when[3] in weekdays and weekdays[date.weekday()] != when[3]:
+            continue
+        program = info.select_one("p:nth-of-type(2)")
+        who = program.get_text(" ", strip=True).removeprefix(title).strip() if program else ""
+        yield dict(PETERSBURG, title=title, cat="soundart", who=who[:220], venue="Музей звука",
+                   start=date.isoformat(), time=stamp, end=None, src=urljoin(SOUND, link["href"]),
+                   srcName="Музей звука", desc="Программа экспериментальной музыки в Музее звука.",
+                   _art_evidence=text[:230])
+
+
+def bdt(get):
+    today = dt.datetime.now(ZoneInfo("Europe/Moscow")).date()
+    for offset in range(3):
+        month = (today.month - 1 + offset) % 12 + 1
+        try:
+            soup = BeautifulSoup(get(BDT + f"?month={month}").content, "html.parser")
+        except requests.RequestException:
+            continue
+        for title in soup.select('.cell-name a.h5[href^="/spektakli/"]'):
+            row = title.find_parent(class_="cell-name")
+            program = row.get_text(" ", strip=True)
+            method = re.search(r"экспериментальн\w* проект|постдраматическ\w*|спектакль[- ]инсталляция|саунд[- ]арт|сайт[- ]специфик", program, re.I)
+            if not method:
+                continue
+            place = row.parent.select_one(".cell-place")
+            ticket = row.parent.select_one('.cell-ticket a[href*="/t_"]')
+            stamp = ticket and re.search(r"/t_(\d{8})_(\d{4})_", ticket["href"])
+            if not place or not stamp or re.search(r"отмена|перенес[её]н", program, re.I):
+                continue
+            try:
+                when = dt.datetime.strptime(stamp[1] + stamp[2], "%Y%m%d%H%M")
+            except ValueError:
+                continue
+            clock = when.strftime("%H:%M")
+            if when.month != month or clock not in program or when.date() < today:
+                continue
+            venue = list(place.stripped_strings)
+            if not venue:
+                continue
+            yield dict(PETERSBURG, title=title.get_text(" ", strip=True), cat="theatre", venue=venue[0],
+                       address=", ".join(venue[1:]), srcName="БДТ имени Г. А. Товстоногова", src=urljoin(BDT, title["href"]),
+                       start=when.date().isoformat(), end=None, time=clock, _art_evidence=method[0],
+                       desc=method[0].capitalize() + " Большого драматического театра имени Г. А. Товстоногова.")
+
+
+def myth(get):
+    soup = BeautifulSoup(get(MYTH).content, "html.parser")
+    for post in soup.select('.tgme_widget_message[data-post^="mythgallery/"]'):
+        body = post.select_one(".tgme_widget_message_text")
+        if not body:
+            continue
+        intro = body.get_text(" ", strip=True).split(".", 1)[0]
+        if not re.search(r"в галерее MYTH", intro, re.I) or "выставки" not in intro:
+            continue
+        heading = None
+        for block in body.select("blockquote"):
+            label = block.select_one("b")
+            if label:
+                heading = label.get_text(" ", strip=True).strip("«» ")
+            text = block.get_text(" ", strip=True)
+            stamp = re.search(r"(\d{1,2})\s+([а-я]+)\s+(20\d\d),?\s+(\d{2}:\d{2})$", text)
+            if not heading or heading not in intro or not stamp or stamp[2] not in MONTHS:
+                continue
+            if not re.search(r"интермедиальн|ретрофутуризм|медиаарт|концептуальн|экспериментальн", heading + " " + text, re.I) and not re.search(
+                    r"интермедиальная встреча\s+«\s*" + re.escape(heading), intro, re.I):
+                continue
+            try:
+                date = dt.date(int(stamp[3]), MONTHS.index(stamp[2])+1, int(stamp[1]))
+                clock = dt.datetime.strptime(stamp[4], "%H:%M").strftime("%H:%M")
+            except ValueError:
+                continue
+            yield dict(PETERSBURG, title=heading, cat="lecture", venue="Галерея MYTH", srcName="Telegram @mythgallery",
+                       tg=True, src="https://t.me/" + post["data-post"], start=date.isoformat(), end=None, time=clock,
+                       desc="Встреча в рамках параллельной программы выставки в галерее MYTH.", _art_evidence=intro[:340])
+            heading = None
+
+
 def read_feeds(headers, report):
     cache = {}
 
@@ -152,12 +257,17 @@ def read_feeds(headers, report):
             cache[url] = response
         return cache[url]
 
-    for source in (exhibitions, conservatory, digest):
-        count = 0
+    def read(source):
+        events = []
         try:
-            for event in source(get):
-                yield event
-                count += 1
+            events.extend(source(get))
         except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as exc:
             report(f"⚠ {source.__name__} — сбой источника ({type(exc).__name__})")
-        report(f"{source.__name__} — получено {count}")
+        report(f"{source.__name__} — получено {len(events)}")
+        return events
+
+    # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for rows in pool.map(read, (exhibitions, conservatory, sound_museum, bdt, myth)):
+            yield from rows
+    yield from read(digest)  # Используем уже прочитанные страницы консерватории.
