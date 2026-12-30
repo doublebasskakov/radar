@@ -10,6 +10,7 @@
 """
 import atexit
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from itertools import zip_longest
 import datetime as dt
 import hashlib
@@ -156,6 +157,9 @@ def same_event(a, b):
     ta, tb = a.get("time"), b.get("time")
     if ta and tb and ta != tb:
         return False
+    if a.get("cat") == b.get("cat") == "theatre" and a.get("venue") and b.get("venue"):
+        if a["venue"] != b["venue"] and norm_title(a.get("title")) != norm_title(b.get("title")):
+            return False
     if a.get("festival") and b.get("festival") and a.get("venue") and b.get("venue") and a["venue"] != b["venue"]:
         return False
     if _quoted(a) & _quoted(b) and not (_CHILD.search(a.get("title") or "") or _CHILD.search(b.get("title") or "")):
@@ -236,6 +240,7 @@ _ART_FOCUS = re.compile(
 
 
 _METHOD = re.compile(
+    r"improv sessions|интермедиальн|ретрофутуризм|новые медиа|современный танец|современная хореография|документальн\w* театр|"
     r"инсталляц|видеоарт|перформанс|саунд[ -]?арт|нейросетев|медиахудож|партитур|"
     r"междисциплин|эксперимент|цифровое искусство|новой музыки|(?:Кейдж|Лахенман|Ксенакис|Булез)\b|"
     r"installation|performance art|experimental|new music|sound art|video art", re.I)
@@ -804,44 +809,60 @@ def process_queue(pool, state, master):
     return sum(totals.values())
 
 
-def collect():
+def collect(fast=False):
     cfg = yaml.safe_load((ROOT / "scraper" / "sources.yaml").read_text(encoding="utf-8"))
     state = load_json(STATE_FILE, {"seen": [], "pages": {}})
     seen = set(state["seen"])
     master = load_json(EVENTS_FILE, [])
     direct = merge(master, read_feeds(UA, report))
     report(f"Из прямых источников добавлено {direct}")
+    if fast:
+        save_json(EVENTS_FILE, master)
+        return
     pool = {"ru": [], "world": []}
     discovered = {}
     known = {c["u"].lower() for c in cfg.get("telegram", [])}
-    for ch in cfg.get("telegram", []):
-        if _quick and ch["u"].lower() not in {"studionewmusic", "mythgallery", "triumphgallery", "ceammc", "newstageprojects"}:
-            continue
+    channels = [ch for ch in cfg.get("telegram", []) if not _quick or
+                ch["u"].lower() in {"studionewmusic", "mythgallery", "triumphgallery", "ceammc", "newstageprojects"}]
+    sites = [] if _quick else [(kind, src) for kind in ("pages", "rss") for src in cfg.get(kind, [])]
+
+    def read_channel(ch):
+        names = {}
         try:
-            posts = fetch_telegram(ch["u"], seen, discovered)
-            if ch.get("city"):
-                for p in posts:
-                    p["text"] = f"(Площадка из города {ch['city']})\n" + p["text"]
-            pool[ch.get("region", "ru")].append(posts)
-            log(f"tg @{ch['u']}: {len(posts)}")
-        except Exception as e:
-            log(f"tg @{ch['u']}: ошибка {e}")
-        time.sleep(1.2)
-    for src in ([] if _quick else cfg.get("pages", [])):
+            time.sleep(1.2)
+            return fetch_telegram(ch["u"], seen, names), names
+        except Exception as exc:
+            log(f"tg @{ch['u']}: ошибка {type(exc).__name__}")
+            return None, {}
+
+    def read_site(pair):
+        kind, src = pair
         try:
-            items = fetch_page(src, state)
+            return fetch_page(src, state) if kind == "pages" else fetch_rss(src, seen)
+        except Exception as exc:
+            log(f"{kind} {src['url']}: ошибка {type(exc).__name__}")
+            return None
+
+    def enqueue(src, items, default):
+        if items is None:
+            return 0
+        for item in items:
             if src.get("city"):
-                for p in items:
-                    p["text"] = f"(Город площадки: {src['city']})\n" + p["text"]
-            pool[src.get("region", "ru")].append(items)
-            log(f"page {src['url']}: {'изменилась' if items else 'без изменений'}")
-        except Exception as e:
-            log(f"page {src['url']}: ошибка {e}")
-    for src in ([] if _quick else cfg.get("rss", [])):
-        try:
-            pool[src.get("region", "world")].append(fetch_rss(src, seen))
-        except Exception as e:
-            log(f"rss {src['url']}: ошибка {e}")
+                item["text"] = f"(Город площадки: {src['city']})\n" + item["text"]
+        pool[src.get("region", default)].append(items)
+        return 1
+
+    # Ограничиваем число соединений. Состояние очереди меняет только основной поток.
+    tg_ok = web_ok = 0
+    with ThreadPoolExecutor(max_workers=3) as tg, ThreadPoolExecutor(max_workers=8) as web:
+        results = web.map(read_site, sites)
+        for channel, (posts, names) in zip(channels, tg.map(read_channel, channels)):
+            tg_ok += enqueue(channel, posts, "ru")
+            for handle, count in names.items():
+                discovered[handle] = discovered.get(handle, 0) + count
+        for (kind, src), rows in zip(sites, results):
+            web_ok += enqueue(src, rows, "world" if kind == "rss" else "ru")
+    report(f"Прочитано каналов {tg_ok}/{len(channels)}, страниц и лент {web_ok}/{len(sites)}")
     total = direct + process_queue(pool, state, master)
     cand = state.setdefault("candidates", {})
     rejected = set(x.lower() for x in state.setdefault("rejected", []))
@@ -879,32 +900,34 @@ def fetch_images(events):
     from PIL import Image
     out_dir = SITE / "img"
     out_dir.mkdir(parents=True, exist_ok=True)
-    budget = 80
-    for ev in events:
+    def fetch(ev):
         target = out_dir / f"{ev['id']}.jpg"
-        if target.exists():
-            ev["img"] = f"img/{ev['id']}.jpg"
-            continue
-        if ev.get("noimg") or budget <= 0:
-            continue
-        url = ev.get("_img") or og_image(ev["src"])
-        budget -= 1
-        if not url:
-            ev["noimg"] = True
-            continue
         try:
-            r = requests.get(url, headers=UA, timeout=30)
+            url = ev.get("_img") or og_image(ev["src"])
+            if not url:
+                ev["noimg"] = True
+                return
+            r = requests.get(url, headers=UA, timeout=(5, 10))
             r.raise_for_status()
             im = Image.open(io.BytesIO(r.content)).convert("RGB")
             if im.width < 300:
                 ev["noimg"] = True
-                continue
-            im.thumbnail((900, 900))
-            im.save(target, "JPEG", quality=78, optimize=True, progressive=True)
+                return
+            im.thumbnail((720, 720))
+            im.save(target, "JPEG", quality=76, optimize=True, progressive=True)
             ev["img"] = f"img/{ev['id']}.jpg"
             ev["imgCredit"] = ev.get("srcName")
         except Exception:
             ev["noimg"] = True
+
+    missing = []
+    for ev in events:
+        if (out_dir / f"{ev['id']}.jpg").exists():
+            ev["img"] = f"img/{ev['id']}.jpg"
+        elif not ev.get("noimg"):
+            missing.append(ev)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(fetch, missing[:40]))
 
 
 # ---------------------------------------------------------------- calendars
@@ -1202,7 +1225,13 @@ def build():
     dedupe(live, exhibitions=True)
     if os.environ.get("AFISHA_IMAGES", "1") == "1":
         fetch_images(live)
-    save_json(EVENTS_FILE, master)  # запоминаем noimg/img
+    image_state = {e["id"]: e for e in live}
+    for ev in master:
+        if ev["id"] in image_state:
+            for field in ("img", "imgCredit", "noimg"):
+                if field in image_state[ev["id"]]:
+                    ev[field] = image_state[ev["id"]][field]
+    save_json(EVENTS_FILE, master)
 
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     (SITE / "ics").mkdir(parents=True, exist_ok=True)
@@ -1256,11 +1285,25 @@ def build():
     save_json(SITE / "data" / "events.json",
               {"updated": TODAY.isoformat(), "generated": stamp, "count": len(public), "feeds": sorted(feeds),
                "events": public})
+    # Совместимость с ботом и старыми клиентами сохраняет events.json.
+    # Для приложения вместо длинной ссылки календаря передаём только интервал.
+    compact = []
+    for event in public:
+        row = {k: v for k, v in event.items() if k != "gcal" and v is not None}
+        if event.get("gcal"):
+            query = urllib.parse.urlsplit(event["gcal"]).query
+            row["calDates"] = urllib.parse.parse_qs(query)["dates"][0]
+        compact.append(row)
+    summary = {"updated": TODAY.isoformat(), "generated": stamp, "count": len(public), "feeds": sorted(feeds)}
+    (SITE / "data" / "listings.json").write_text(json.dumps({**summary, "events": compact},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"build: {len(public)} событий, {len(feeds)} календарных лент")
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if cmd == "fast":
+        collect(fast=True)
     if cmd in ("collect", "all"):
         collect()
     if cmd in ("times", "collect", "all") and not _quick and not _paused:
