@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:msk-ges2-posle-zhanra@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20261015T080000Z
 DTEND:20261015T100000Z
 SUMMARY:Открытие: «Натюрморт. Портрет. Пейз
@@ -32,7 +32,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:erarta-prize-2027-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20270205T080000Z
 DTEND:20270205T100000Z
 SUMMARY:Открытие: Эрарта Премия — 2027
@@ -53,7 +53,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tatiana-mavrina-solo-exhibition-the-talent-to-live-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Последний день: Персональная выста
@@ -76,7 +76,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-russian-avant-garde-transformation-kazan@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20260930T080000Z
 DTEND:20260930T100000Z
 SUMMARY:Открытие: Выставка «Русский аванга
@@ -98,7 +98,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-garden-of-scents-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20261126T070000Z
 DTEND:20261126T090000Z
 SUMMARY:Открытие: Выставка «Сад ароматов / Ga
@@ -120,7 +120,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:intertwinings-textile-art-objects-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20260904T080000Z
 DTEND:20260904T100000Z
 SUMMARY:Открытие: Переплетения. Арт-объекты
@@ -145,7 +145,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:petr-zaytsev-life-forms-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20261107T080000Z
 DTEND:20261107T100000Z
 SUMMARY:Открытие: Петр Зайцев. Формы жизни
@@ -168,7 +168,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:by-the-highest-orders-nizhny-novgo@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Последний день: Выставка «По Высоча
@@ -190,7 +190,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:the-art-of-being-authentic-nizhny-novgo@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Выставка «Искусств
@@ -212,7 +212,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:novogodnii-bazar-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Последний день: Новогодний базар
@@ -230,7 +230,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-vest-2-0-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Последний день: Выставка «Весть 2.0»
@@ -253,8 +253,31 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:zotov-constructivism@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Последний день: Конструктивизм. Инс
+ трукция
+LOCATION:Центр «Зотов»\, Ходынская ул.\, 2\, ст
+ р. 1\, Москва
+DESCRIPTION:Открытие первой в России постоян
+ ной экспозиции об истории конструктиви
+ зма — от экспериментов художников до ре
+ альной среды.\nОколо ста реконструкций и
+  оригиналы из крупных музеев\nhttps://t.me/centre
+ zotov
+URL:https://doublebasskakov.github.io/radar/#e=zotov-constructivism
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Конструктивизм. И
+ нструкция
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:exhibition-styles-and-directions-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Последний день: Выставка «Стили и н
@@ -277,7 +300,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:art-of-the-20th-century-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Последний день: Искусство ХХ века
@@ -298,7 +321,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:imaginary-cosmos-samara@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Последний день: Воображаемый космо
@@ -322,7 +345,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:malevich-simple-figures-zvenigorod@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Малевич. Простые фи
@@ -344,9 +367,55 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:global-city-fragmentation-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Последний день: Глобальный город. Ф
+ рагментация
+LOCATION:Галерея Школы дизайна в ЦСИ Винзав
+ од\, ЦСИ Винзавод\, 4-й Сыромятнический пе
+ р.\, 1/8\, Москва
+DESCRIPTION:Экспозиционная часть проекта «Гл
+ обальный город»\, размышляющая о мозаич
+ ной и фрагментарной природе урбанистич
+ еской среды.\nСтуденты и преподаватели Ш
+ колы дизайна НИУ ВШЭ\nhttps://t.me/hseartgallery/4911
+URL:https://doublebasskakov.github.io/radar/#e=global-city-fragmentation-
+ moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Глобальный город.
+  Фрагментация
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:global-city-limits-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Последний день: Глобальный город. П
+ ределы
+LOCATION:ММОМА\, Ермолаевский пер.\, 17\, Москв
+ а
+DESCRIPTION:Первая площадка масштабной выста
+ вки Школы дизайна НИУ ВШЭ\, исследующая 
+ границы и пределы современного мегапол
+ иса.\nСтуденты и преподаватели Школы диз
+ айна НИУ ВШЭ\nhttps://t.me/hseartgallery/4911
+URL:https://doublebasskakov.github.io/radar/#e=global-city-limits-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Глобальный город.
+  Пределы
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:exhibition-discovering-the-names-of-the-avant-garde-savely-s-st-peter
  sbur@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Последний день: Выставка «Открывая 
@@ -369,7 +438,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-melting-diary-ivan-novikov-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Выставка «Тающий дн
@@ -392,7 +461,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harley-davidson-the-spirit-of-freedom-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Harley-Davidson. Дух свобод
@@ -416,7 +485,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:inexpressible-notes-on-loneliness-exhibition-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка «Невырази
@@ -439,7 +508,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-dot-and-line-kaliningrad@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Последний день: Выставка «Точка и л
@@ -461,7 +530,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-the-estate-speaks-winter-stories-ivanovo@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:Последний день: Выставка «Усадьба г
@@ -485,7 +554,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cosmos-exhibition-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Выставка «Космос»
@@ -505,7 +574,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:undress-fears-dress-light-yaroslavl@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Последний день: Раздень страхи — од
@@ -529,7 +598,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-from-letter-to-digit-artist-s-book-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Выставка «От буквы 
@@ -553,7 +622,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:stitched-and-embroidered-traditional-folk-embroidery-and-con-moscow@a
  fisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка «Шито-выши
@@ -578,8 +647,30 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:msk-maslovka-zhenskie-strasti@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Последний день: «Женские страсти»
+LOCATION:Городок художников на Масловке\, Мо
+ сква\, ул. Верхняя Масловка\, 3\, Москва
+DESCRIPTION:Искусство женщин-художниц разных
+  поколений — от Мавриной до перформанси
+ стки Елены Ковылиной.\nМаврина\, Назарен
+ ко\, Нестерова\, Ковылина\, Подкорытова и 
+ др.\nhttps://theblueprint.ru/culture/art/october-2026-exhibitions
+URL:https://doublebasskakov.github.io/radar/#e=msk-maslovka-zhenskie-stra
+ sti
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: «Женские страсти
+ »
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:cultural-code-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Последний день: Культурный код
@@ -597,7 +688,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:museum-about-love-kazan@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Последний день: Музей «Про любовь»
@@ -617,7 +708,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:time-laboratory-function-of-images-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Последний день: Лаборатория времен
@@ -638,7 +729,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:where-the-flowers-are-st-petersbur@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Где цветы
@@ -658,7 +749,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:erarta-robino@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Массимилиано Робин
@@ -679,7 +770,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vld-zarya-na-nozhkakh@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Последний день: «На ножках»
@@ -696,6 +787,180 @@ URL:https://doublebasskakov.github.io/radar/#e=vld-zarya-na-nozhkakh
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Последний день: «На ножках»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nestrasnye-skazki-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Последний день: НеСтрашные сказки
+LOCATION:Галерея Ходынка\, ул. Ирины Левченк
+ о\, д. 2\, Москва\, Москва
+DESCRIPTION:Лариса Зеневич\, Сергей Судаков\, 
+ Валентин Ольшванг\, Вероника Гаранина\, 
+ Кирилл Клоков. Графика\, Керамика\, Объек
+ ты\, Живопись\, Скульптура\, Видеоарт.\nЛа
+ риса Зеневич\, Сергей Судаков\, Валентин 
+ Ольшванг\, Вероника Гаранина\, Кирилл Кл
+ оков\nhttps://ewert.ru/exhibition/nestrashnye-skazki/
+URL:https://doublebasskakov.github.io/radar/#e=nestrasnye-skazki-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: НеСтрашные сказк
+ и
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kosmos-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Последний день: Космос
+LOCATION:Галерея ЛУЧ\, Москва\, ул. Тверская\, 
+ д. 3\, Москва
+DESCRIPTION:Сергей Вэ\, Андрей Помулев\, Верон
+ ика Козачёнок\, Кирилл Кипятков\, Андрей 
+ Крисанов. Графика\, Объекты\, Живопись\, С
+ кульптура\, Видеоарт.\nСергей Вэ\, Андрей 
+ Помулев\, Вероника Козачёнок\, Кирилл Ки
+ пятков\, Андрей Крисанов\nhttps://ewert.ru/exhibition
+ /kosmos/
+URL:https://doublebasskakov.github.io/radar/#e=kosmos-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Космос
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nezrimoe-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Последний день: Незримое
+LOCATION:Арт-бюро «Тайнинка»\, Москва\, ул. Ма
+ лая Бронная\, д. 31/13\, Москва
+DESCRIPTION:Ульяна Подкорытова\, Катя Исаева\,
+  Анна Лапшинова\, Ариадна Арендт\, Юля Бе
+ лоусова. Графика\, Керамика\, Объекты\, Жи
+ вопись\, Видеоарт.\nУльяна Подкорытова\, 
+ Катя Исаева\, Анна Лапшинова\, Ариадна Ар
+ ендт\, Юля Белоусова\nhttps://ewert.ru/exhibition/nezrimo
+ e/
+URL:https://doublebasskakov.github.io/radar/#e=nezrimoe-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Незримое
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zima-v-ajure-krujevo-zolotnoe-sit-e-i-sovremennoe-iskusstvo-moscow@af
+ isha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Последний день: Зима в ажуре. Кружев
+ о\, золотное шитьё и современное искусст
+ во
+LOCATION:Всероссийский музей декоративного
+  искусства\, Москва\, ул. Делегатская\, 3\, 
+ стр. 1\, Москва
+DESCRIPTION:Ольга Сикорская\, Ольга Берг\, Алё
+ на Федоткина\, Аня Гросицкая\, Анна Быстр
+ ова. Инсталляция\, Объекты\, Саунд-арт\, Т
+ екстиль.\nОльга Сикорская\, Ольга Берг\, А
+ лёна Федоткина\, Аня Гросицкая\, Анна Быс
+ трова\nhttps://ewert.ru/exhibition/zima-v-azhure-kruzhevo-zolotnoe-s
+ hityo-i-sovremennoe-iskusstvo/
+URL:https://doublebasskakov.github.io/radar/#e=zima-v-ajure-krujevo-zolot
+ noe-sit-e-i-sovremennoe-iskusstvo-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Зима в ажуре. Круж
+ ево\, золотное шитьё и современное искус
+ ство
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vagon-idet-v-park-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Последний день: Вагон идет в парк
+LOCATION:Дом культуры «ГЭС-2»\, Москва\, Болот
+ ная набережная\, 15\, Москва
+DESCRIPTION:Егор Ефремов\, Мария Плаксина. Инс
+ талляция\, Керамика\, Скульптура\, Саунд-
+ арт.\nЕгор Ефремов\, Мария Плаксина\nhttps://e
+ wert.ru/exhibition/vagon-idet-v-park/
+URL:https://doublebasskakov.github.io/radar/#e=vagon-idet-v-park-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Вагон идет в парк
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vypusk-26-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Последний день: ВЫПУСК’26
+LOCATION:Арт-пространство «Паркинг Галерея
+ »\, Москва\, ул. Варварка\, 6\, стр. 1 (парк «З
+ арядье»)\, Москва
+DESCRIPTION:Графика\, Керамика\, Живопись\, Фот
+ ография\, Скульптура\, Видеоарт.\n\nhttps://ewer
+ t.ru/exhibition/vypusk26/
+URL:https://doublebasskakov.github.io/radar/#e=vypusk-26-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: ВЫПУСК’26
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:invarianty-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Последний день: Инварианты
+LOCATION:Галерея ARTZIP\, Москва\, 4-й Сыромятнич
+ еский переулок\, д. 1/8\, Бродильный цех\, в
+ ход H8.\, Москва
+DESCRIPTION:Платон Инфанте. Цифровое искусст
+ во\, Объекты\, Видеоарт.\nПлатон Инфанте\nh
+ ttps://ewert.ru/exhibition/invarianty/
+URL:https://doublebasskakov.github.io/radar/#e=invarianty-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Инварианты
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nikolai-onisenko-obsie-nebesa-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Последний день: Николай Онищенко. О
+ бщие небеса
+LOCATION:ММОМА (Гоголевский)\, Москва\, Гогол
+ евский бул.\, 10\, стр. 1–2\, Москва
+DESCRIPTION:Николай Онищенко. Графика\, Фотог
+ рафия\, Видеоарт.\nНиколай Онищенко\nhttps://
+ ewert.ru/exhibition/nikolaj-onishhenko-obshhie-nebesa/
+URL:https://doublebasskakov.github.io/radar/#e=nikolai-onisenko-obsie-neb
+ esa-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Николай Онищенко.
+  Общие небеса
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

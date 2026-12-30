@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:komorebi-multimedia-concert-saint-peters@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
 SUMMARY:Мультимедийный концерт «Коморэби»
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:biomechanika-6-electric-dreams@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20270203T160000Z
 DTEND:20270203T180000Z
 SUMMARY:«Биомеханика» VI: «Электрические сн
@@ -53,7 +53,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hodi-la-i-zba-acoustic-concert-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART:20270115T163000Z
 DTEND:20270115T183000Z
 SUMMARY:hodíla ízba. Акустический концерт
@@ -72,8 +72,117 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kitai-instrukcia-k-garmonii-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART:20270129T163000Z
+DTEND:20270129T183000Z
+SUMMARY:Китай: инструкция к гармонии
+LOCATION:Центр «Зотов»\, Москва
+DESCRIPTION:Ансамбль солистов «Студия новой 
+ музыки». классические пьесы на гуцине (и
+ сп. Нонна Липаптелиани)\, музыка китайск
+ их композиторов XX–XXI веков.\nАнсамбль со
+ листов «Студия новой музыки»\nhttps://centrezoto
+ v.ru/events/vzglyad-nashego-sluha-2/konczert-kitaj-instrukcziya-k-garmoni
+ i/
+URL:https://doublebasskakov.github.io/radar/#e=kitai-instrukcia-k-garmoni
+ i-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Китай: инструкция к гармонии
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:prekrasnoe-zdanie-i-predcuvstvia-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART:20270127T160000Z
+DTEND:20270127T180000Z
+SUMMARY:Прекрасное здание и предчувствия
+LOCATION:Камерный зал Московской филармони
+ и\, Москва
+DESCRIPTION:Ансамбль солистов «Студия новой 
+ музыки». Я. Ксенакис\, Ф. Донатони\, П. Бул
+ ез.\nАнсамбль солистов «Студия новой муз
+ ыки»\nhttps://meloman.ru/concert/kzf-2027-01-27/
+URL:https://doublebasskakov.github.io/radar/#e=prekrasnoe-zdanie-i-predcu
+ vstvia-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Прекрасное здание и предчувствия
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ansambl-solistov-studia-novoi-muzyki-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART:20270121T160000Z
+DTEND:20270121T180000Z
+SUMMARY:Ансамбль солистов «Студия новой му
+ зыки»
+LOCATION:Рахманиновский зал консерватории\,
+  125009\, Москва\, ул. Большая Никитская 11\, М
+ осква
+DESCRIPTION:Шуберт после Шуберта. К 230-летию с
+ о дня рождения Франца Шуберта\nАнсамбль 
+ солистов «Студия новой музыки»\nhttps://www.mo
+ sconsv.ru/ru/concert/205654
+URL:https://doublebasskakov.github.io/radar/#e=ansambl-solistov-studia-no
+ voi-muzyki-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ансамбль солистов «Студия новой 
+ музыки»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:festival-novyi-god-v-konservatorii-happy-new-music-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART:20270113T160000Z
+DTEND:20270113T180000Z
+SUMMARY:Фестиваль «Новый год в консерватор
+ ии». Happy New Music!
+LOCATION:Рахманиновский зал консерватории\,
+  125009\, Москва\, ул. Большая Никитская 11\, М
+ осква
+DESCRIPTION:«Танцуют все!» Ансамбль солистов 
+ «Студия новой музыки»\nАнсамбль солисто
+ в «Студия новой музыки»\nhttps://www.mosconsv.ru/ru/c
+ oncert/205647
+URL:https://doublebasskakov.github.io/radar/#e=festival-novyi-god-v-konse
+ rvatorii-happy-new-music-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Фестиваль «Новый год в консерват
+ ории». Happy New Music!
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ansambl-solistov-studia-novoi-muzyki-moscow-2@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART:20270211T160000Z
+DTEND:20270211T180000Z
+SUMMARY:Ансамбль солистов «Студия новой му
+ зыки»
+LOCATION:Рахманиновский зал консерватории\,
+  125009\, Москва\, ул. Большая Никитская 11\, М
+ осква
+DESCRIPTION:   \nАнсамбль солистов «Студия нов
+ ой музыки»\nhttps://www.mosconsv.ru/ru/concert/206049
+URL:https://doublebasskakov.github.io/radar/#e=ansambl-solistov-studia-no
+ voi-muzyki-moscow-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ансамбль солистов «Студия новой 
+ музыки»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:sixth-multimedia-festival-biomechanics-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Открытие: Шестой мультимедийный фе
@@ -96,7 +205,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:musica-sacra-nova-i-le-the-le-me-ensemble-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Musica sacra nova: Île Thélème Ensemble
@@ -117,7 +226,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:stravinsky-the-rake-s-progress-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
 SUMMARY:Стравинский. «Похождения повесы»
@@ -140,7 +249,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sveshnikov-chorus-90th-anniversary-knaifel-smirnov-falik-moscow@afish
  a-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:К 90-летию Госхора имени Свешникова: 
@@ -165,7 +274,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sveshnikov-chorus-90th-anniversary-schnittke-shchedrin-shost-moscow@a
  fisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 SUMMARY:К 90-летию Госхора: Шнитке\, Щедрин\, Ш
@@ -189,7 +298,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:musica-sacra-nova-berlinsky-quartet-moscow@afisha-art
-DTSTAMP:20261230T143325Z
+DTSTAMP:20261230T143502Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Musica sacra nova: Квартет имени В. А. Берлин

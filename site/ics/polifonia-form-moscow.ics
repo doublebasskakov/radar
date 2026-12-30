@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:polifonia-form-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Последний день: Полифония форм
+LOCATION:Галерея pop/off/art\, Москва\, 4-й Сыромят
+ нический переулок\, 1/8\, Москва
+DESCRIPTION:Алексей Григорьев. Графика\, Скул
+ ьптура\, Саунд-арт.\nАлексей Григорьев\nhtt
+ ps://ewert.ru/exhibition/polifoniya-form/
+URL:https://doublebasskakov.github.io/radar/#e=polifonia-form-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Полифония форм
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

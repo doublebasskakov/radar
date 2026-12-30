@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kosmos-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Последний день: Космос
+LOCATION:Галерея ЛУЧ\, Москва\, ул. Тверская\, 
+ д. 3\, Москва
+DESCRIPTION:Сергей Вэ\, Андрей Помулев\, Верон
+ ика Козачёнок\, Кирилл Кипятков\, Андрей 
+ Крисанов. Графика\, Объекты\, Живопись\, С
+ кульптура\, Видеоарт.\nСергей Вэ\, Андрей 
+ Помулев\, Вероника Козачёнок\, Кирилл Ки
+ пятков\, Андрей Крисанов\nhttps://ewert.ru/exhibition
+ /kosmos/
+URL:https://doublebasskakov.github.io/radar/#e=kosmos-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Космос
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

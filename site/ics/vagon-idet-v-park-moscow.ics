@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vagon-idet-v-park-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Последний день: Вагон идет в парк
+LOCATION:Дом культуры «ГЭС-2»\, Москва\, Болот
+ ная набережная\, 15\, Москва
+DESCRIPTION:Егор Ефремов\, Мария Плаксина. Инс
+ талляция\, Керамика\, Скульптура\, Саунд-
+ арт.\nЕгор Ефремов\, Мария Плаксина\nhttps://e
+ wert.ru/exhibition/vagon-idet-v-park/
+URL:https://doublebasskakov.github.io/radar/#e=vagon-idet-v-park-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Вагон идет в парк
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

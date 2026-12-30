@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:invarianty-moscow@afisha-art
+DTSTAMP:20261230T143502Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Последний день: Инварианты
+LOCATION:Галерея ARTZIP\, Москва\, 4-й Сыромятнич
+ еский переулок\, д. 1/8\, Бродильный цех\, в
+ ход H8.\, Москва
+DESCRIPTION:Платон Инфанте. Цифровое искусст
+ во\, Объекты\, Видеоарт.\nПлатон Инфанте\nh
+ ttps://ewert.ru/exhibition/invarianty/
+URL:https://doublebasskakov.github.io/radar/#e=invarianty-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Инварианты
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
