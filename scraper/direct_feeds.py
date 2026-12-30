@@ -182,7 +182,7 @@ def sound_museum(get):
 
 def bdt(get):
     today = dt.datetime.now(ZoneInfo("Europe/Moscow")).date()
-    for offset in range(3):
+    for offset in range(4):
         month = (today.month - 1 + offset) % 12 + 1
         try:
             soup = BeautifulSoup(get(BDT + f"?month={month}").content, "html.parser")
@@ -247,6 +247,109 @@ def myth(get):
             heading = None
 
 
+AFISHA = "https://www.afisha.ru"
+SECTIONS = ("exhibition/modern_art", "exhibition/new_media", "exhibition/installations", "exhibition/video",
+            "theatre/experimental", "theatre/contemp_dance", "theatre/performance")
+
+
+def schedule_event(row, city):
+    if row.get("IsItemFromAnotherCity") or city not in ("msk", "spb"):
+        return
+    location = (row.get("Notice") or {}).get("Place") or {}
+    path = (row.get("Url") or "").split("#")[0].split("?")[0]
+    if (not (location.get("Url") or "").startswith(f"/{city}/") or not location.get("Name")
+            or not path.startswith(("/performance/", "/exhibition/"))):
+        return
+    info = row["ScheduleInfo"]
+    if info.get("TimeZoneOffset") != "+03:00":
+        return
+    start = dt.datetime.fromisoformat(info["MinScheduleDate"])
+    title = row["Name"].strip()
+    genres = {g["ShortName"]: g["Name"] for g in row["Genres"]["Links"]}
+    if genres.keys() & {"trade_exhibition", "natural-science_exhibitions", "for_kids", "kids", "master-classes",
+                         "musicals", "comedies", "circus", "musical_plays", "childrens_plays", "lectures"}:
+        return
+    if re.search(r"детск|для детей|шоу|йог[аиеу]|кабаре|медитаци|новогодн|самоцвет|магические камни|мюзикл|квест|мастер-класс|экскурси", title, re.I):
+        return
+    end = clock = None
+    if row["Type"] == "Exhibition":
+        end = dt.datetime.fromisoformat(info["MaxScheduleDate"]).date().isoformat()
+        if "new_media" in genres or ("video" in genres and "installations" in genres):
+            cat = "media"
+        elif "modern_art" in genres and genres.keys() & {"installations", "performance", "video", "mixed_technique"}:
+            cat = "gallery"
+        else:
+            return
+    elif row["Type"] == "Performance":
+        # MaxScheduleDate у спектаклей обозначает последний показ, а не непрерывный период.
+        if not (genres.keys() & {"experimental", "contemp_dance"} or set(genres) == {"performance"}):
+            return
+        cat = "performance" if set(genres) == {"performance"} else "theatre"
+        if start.hour or start.minute:
+            clock = start.strftime("%H:%M")
+    else:
+        return
+    genres_text = ", ".join(genres.values())
+    return dict(MOSCOW if city == "msk" else PETERSBURG, title=title, cat=cat, venue=location["Name"],
+                address=location.get("Address") or "", start=start.date().isoformat(), end=end, time=clock,
+                src=AFISHA + path, srcName="Афиша", desc=genres_text + ".", _art_evidence=genres_text)
+
+
+def afisha(get):
+    seen = set()
+    failures = 0
+    for section in SECTIONS:
+        for city in ("msk", "spb"):
+            try:
+                html = get(f"{AFISHA}/{city}/schedule_{section}/").content.decode("utf-8")
+                # Читаем только сериализованные данные расписания. Скрипты сайта не выполняются.
+                data, _ = json.JSONDecoder().raw_decode(html.split("['root'] = ", 1)[1].lstrip())
+                items = data["model"]["ScheduleWidget"]["Items"]
+            except (requests.RequestException, ValueError, IndexError, KeyError, TypeError) as exc:
+                failures += 1
+                print("Расписание Афиши", city, section, type(exc).__name__)
+                if failures >= 3:
+                    break
+                continue
+            for item in items:
+                try:
+                    ev = schedule_event(item["Tile"], city)
+                    if not ev:
+                        continue
+                    key = (city, ev["src"], ev["start"], ev["time"])
+                    if key not in seen:
+                        seen.add(key)
+                        yield ev
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue
+        if failures >= 3:
+            raise ValueError("Не удалось прочитать три страницы расписания")
+
+
+IRCAM = "https://www.ircam.fr/en/events"
+
+
+def ircam(get):
+    soup = BeautifulSoup(get(IRCAM).content, "html.parser")
+    for link in soup.select('a[href^="/en/events/"]'):
+        title = link.select_one("h3")
+        lines = [p.get_text(" ", strip=True) for p in link.select("p")]
+        if not title or len(lines) < 2 or not link.get_text(" ", strip=True).startswith("Concert "):
+            continue
+        try:
+            date = dt.datetime.strptime(lines[-2], "%b %d, %Y, %I:%M %p")
+        except ValueError:
+            continue
+        if not re.search(r"Paris|Ircam|Pompidou|Maison de la Radio", lines[-1], re.I):
+            continue
+        name = title.get_text(" ", strip=True)
+        yield dict(title=name, title_en=name, city="Париж", city_en="Paris", country="Франция", country_en="France",
+                   cat="music", importance=4, region="world", tz="Europe/Paris", tba=False, press=False, tg=False,
+                   desc="Концерт в программе парижского института новой музыки IRCAM.", desc_en="IRCAM concert program.",
+                   start=date.date().isoformat(), time=date.strftime("%H:%M"), end=None, venue=lines[-1],
+                   src=urljoin(IRCAM, link["href"]), srcName="IRCAM", _art_evidence="IRCAM — concert")
+
+
 def read_feeds(headers, report):
     cache = {}
 
@@ -254,7 +357,10 @@ def read_feeds(headers, report):
         if url not in cache:
             response = requests.get(url, headers=headers, timeout=(6, 14))
             response.raise_for_status()
-            cache[url] = response
+            if not url.startswith(AFISHA):
+                cache[url] = response
+            else:
+                return response
         return cache[url]
 
     def read(source):
@@ -268,6 +374,6 @@ def read_feeds(headers, report):
 
     # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for rows in pool.map(read, (exhibitions, conservatory, sound_museum, bdt, myth)):
+        for rows in pool.map(read, (afisha, exhibitions, conservatory, sound_museum, bdt, myth, ircam)):
             yield from rows
     yield from read(digest)  # Используем уже прочитанные страницы консерватории.
