@@ -347,3 +347,28 @@ def test_world_announcement_needs_real_location():
     assert not announcement(dict(row, eventStatus="EventCancelled"), url)
     row["location"]["address"]["addressCountry"] = "France"
     assert not announcement(row, url)
+
+
+def test_festival_program_and_opening_stay_separate():
+    from scraper.direct_feeds import festival_program
+    page = ("С 15 февраля по 15 марта 2027 года в Москве состоится фестиваль электроакустической музыки. "
+            "Программа → 15 февраля · 20:00 Открытие фестиваля «Биомеханика» Рахманиновский зал Московской консерватории "
+            "→ 3 марта · 19:00 Утраты и утешения Московский театр «Новая опера» им. Е. В. Колобова "
+            "15 марта Закрытие фестиваля «Биомеханика» Рахманиновский зал Московской консерватории "
+            "→ 19 марта Архив ДК Рассвет Партнёры")
+    concerts = list(festival_program(page + page))
+    assert [(e["start"], e["time"]) for e in concerts] == [
+        ("2027-02-15", "20:00"), ("2027-03-03", "19:00"), ("2027-03-15", None)]
+    parent = dict(id="festival", city="Москва", title="Фестиваль «Биомеханика»", cat="music",
+                  start="2027-02-15", end="2027-03-15")
+    master = [parent]
+    assert robot.merge(master, concerts) == 3
+    assert robot.merge(master, list(festival_program(page))) == 0
+    assert robot.dedupe(master) == 0
+    assert not list(festival_program(page.replace("2027 года", "")))
+
+
+def test_museum_name_is_not_enough():
+    card = dict(title="История мотоциклов", who="Музей современного искусства Эрарта")
+    assert not robot.fits_art_focus(card)
+    assert robot.fits_art_focus(dict(card, desc="Звуковая инсталляция"))
