@@ -5,20 +5,49 @@ const SHELL = ["./", "index.html", "app.css", "app.js", "config.js", "manifest.w
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
 });
-self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  const networkFirst = url.pathname.endsWith(".json") || url.pathname.endsWith(".ics") || url.pathname.endsWith("/") || url.pathname.endsWith(".html") || url.pathname.endsWith(".js");
-  if (networkFirst) {
-    e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return r; })
-      .catch(() => caches.match(e.request)));
-  } else {
-    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
-      if (r.ok && url.pathname.includes("/img/")) { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
-      return r;
-    })));
+
+async function networkFirst(request, url) {
+  const cache = await caches.open(VERSION);
+  const key = request.mode === "navigate" && (url.pathname === new URL(self.registration.scope).pathname || url.pathname.endsWith("/index.html")) ? new URL("./", self.registration.scope).href : request;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  let response;
+  try {
+    response = await fetch(request, { signal: controller.signal });
+    if (!response.ok) return (await cache.match(key)) || response;
+    if (url.pathname.endsWith("/data/events.json")) {
+      const data = await response.clone().json();
+      if (!Array.isArray(data.events)) throw new Error("Invalid event list");
+    }
+    try { await cache.put(key, response.clone()); } catch (_) { /* Storage may be full. */ }
+    return response;
+  } catch (_) {
+    return (await cache.match(key)) || Response.error();
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
+  const asset = /\.(json|ics|html|js|css)$/.test(url.pathname);
+  if (request.mode === "navigate" || asset) {
+    event.respondWith(networkFirst(request, url));
+    return;
+  }
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const hit = await cache.match(request);
+    if (hit) return hit;
+    const response = await fetch(request);
+    if (response.ok && url.pathname.includes("/img/")) {
+      try { await cache.put(request, response.clone()); } catch (_) {}
+    }
+    return response;
+  })());
 });
