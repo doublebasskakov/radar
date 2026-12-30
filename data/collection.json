@@ -3,7 +3,7 @@
  "new": 7,
  "direct": 7,
  "structured": 0,
- "pending": 1562,
+ "pending": 721,
  "ai_paused": true,
  "fallbacks": 19,
  "sources": {
@@ -5198,5 +5198,49 @@
    "structured": 0,
    "failures": 0
   }
+ },
+ "local_api": {
+  "checked": "2026-12-30T20:02:57.988313+00:00",
+  "model": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "snapshot": "e2d3f9f0ae2c8b7f34ca4b210cbb981d6baa4d4ba69b2b4de5aae1fbfcb0825d",
+  "received": 1562,
+  "analyzed": 1562,
+  "elapsed_seconds": 78.2,
+  "decisions": {
+   "no_art_evidence": 111,
+   "event_check": 506,
+   "unrelated": 92,
+   "no_announcement": 166,
+   "expired": 358,
+   "no_date": 48,
+   "date_check": 213,
+   "cancelled": 11,
+   "applications": 36,
+   "wellness": 16,
+   "existing": 3,
+   "change": 2
+  },
+  "topics": {
+   "lecture": 293,
+   "media": 71,
+   "other": 538,
+   "gallery": 54,
+   "soundart": 82,
+   "theatre": 225,
+   "music": 141,
+   "club": 68,
+   "performance": 29,
+   "biennial": 31,
+   "fair": 10,
+   "cinema": 20
+  },
+  "sources": {
+   "ru": 1174,
+   "world": 388
+  },
+  "review": 721,
+  "added": 0,
+  "resolved": 841
  }
 }
