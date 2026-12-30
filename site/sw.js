@@ -1,6 +1,6 @@
 // Офлайн-режим: оболочка приложения из кэша, данные — сначала из сети.
 const VERSION = "afisha-v9";
-const SHELL = ["./", "index.html", "app.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const SHELL = ["./", "index.html", "app.css", "app.js?v=20261230", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ async function networkFirst(request, url) {
   const timer = setTimeout(() => controller.abort(), 12000);
   let response;
   try {
-    response = await fetch(request, { signal: controller.signal });
+    response = await fetch(request, { signal: controller.signal, cache: "no-cache" });
     if (!response.ok) return (await cache.match(key)) || response;
     if (url.pathname.endsWith("/data/events.json")) {
       const data = await response.clone().json();
