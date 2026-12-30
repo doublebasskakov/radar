@@ -409,3 +409,54 @@ def test_e5_dates_and_replay(monkeypatch):
         a.analyze(robot, rows, [], lambda batch: [])
     with pytest.raises(ValueError):
         a.analyze(robot, [rows[0], rows[0]], [], fake)
+
+
+def announcement_sample(text, idx=1):
+    return dict(region="ru", srcName="Telegram", url=f"https://t.me/venue/{idx}", key=f"tg:v2:venue/{idx}",
+                date="2026-11-25", text=text)
+
+
+def test_calendar_and_concert_blocks():
+    from scraper import inference as inf
+    assert inf.options(announcement_sample("S. Janashia 22-26 https://example.org/03.01.27")) == []
+    assert inf.options(announcement_sample("до 22 января")) == []
+    assert inf.options(announcement_sample("3 и 9 марта")) == ["2027-03-03", "2027-03-09"]
+    assert inf.start_times("Время: 18:00 - 00:00") == {"18:00"}
+    agenda = announcement_sample("Зима в ТОН-ЦЕНТРЕ ➖ До 27 декабря экскурсия ➖ 22 и 23 января — Концерт "
+                                 "«Музыка перемен». Препарированный рояль. Начало в 20:00. ➖ 14 февраля балет")
+    shows = inf.structured(agenda)
+    assert [(ev["city"], ev["start"], ev["time"]) for ev in shows] == [
+        ("Москва", "2027-01-22", "20:00"), ("Москва", "2027-01-23", "20:00")]
+    text = "«Так не бывает. Бывает не так» В Челябинском музее изобразительных искусств выставка, инсталляция. 16.12.26 — 14.02.27"
+    exhibition, = inf.structured(announcement_sample(text))
+    assert (exhibition["city"], exhibition["start"], exhibition["end"]) == ("Челябинск", "2026-12-16", "2027-02-14")
+
+
+def test_reject_unverified_model_fields():
+    from scraper import inference as inf
+    row = announcement_sample("8 января, 19:30–21:30 в Музее звука состоится концерт электроакустической музыки «Другая волна»")
+    fields = ["Другая волна", "music", "Музей звука", "Санкт-Петербург", "2027-01-08", "19:30", "электроакустической музыки"]
+    assert inf.verify(row, fields)["city"] == "Санкт-Петербург"
+    for index, value in [(0, "Чужое событие"), (3, "Москва"), (4, "2028-01-08"), (5, "21:30")]:
+        wrong = fields.copy()
+        wrong[index] = value
+        assert not inf.verify(row, wrong)
+
+
+def test_combine_keeps_missing_and_unsupported_rows(monkeypatch, tmp_path):
+    from scraper import inference as inf, local_api
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(robot, "DATA", tmp_path)
+    monkeypatch.setattr(robot, "STATE_FILE", tmp_path / "state.json")
+    monkeypatch.setattr(robot, "EVENTS_FILE", tmp_path / "events.json")
+    rows = [announcement_sample("Всем привет", i) for i in range(3)]
+    robot.save_json(inf.QUEUE, rows)
+    robot.save_json(robot.STATE_FILE, {"seen": []})
+    robot.save_json(robot.EVENTS_FILE, [])
+    keys = [local_api.identity(row["key"]) for row in rows]
+    robot.save_json(".answers/results-0.json", dict(snapshot=local_api.snapshot(rows), results={keys[0]: [], keys[1]: [[""]*7]}))
+    inf.combine()
+    assert robot.load_json(inf.QUEUE, None) == rows[1:]
+    assert robot.load_json(robot.STATE_FILE, None)["seen"] == [rows[0]["key"]]
+    report = robot.load_json(tmp_path / "inference.json", None)
+    assert report["decisions"] == {"no_event": 1, "insufficient_evidence": 1, "retry": 1}
