@@ -15,9 +15,12 @@
 <meta property="og:title" content="Радар — современное искусство">
 <meta property="og:description" content="Новая музыка, медиа-арт, выставки, перформанс и театр — в России и мире.">
 <meta property="og:image" content="icons/og.png">
+<link rel="preload" href="data/listings.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="app.css">
+<script defer src="config.js"></script>
+<script defer src="app.js?v=20261230-2"></script>
 </head>
 <body>
 <header class="top">
@@ -85,7 +88,5 @@
   <p><a id="suggest" target="_blank" rel="noopener" data-i18n="suggest">Предложить событие или источник</a></p>
 </footer>
 
-<script src="config.js"></script>
-<script src="app.js?v=20261230"></script>
 </body>
 </html>
