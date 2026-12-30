@@ -359,7 +359,7 @@ def note_mentions(w, text, discovered):
             discovered[u] = discovered.get(u, 0) + 1
 
 
-def fetch_telegram(username, seen, discovered=None):
+def fetch_telegram(username, seen, discovered=None, versions=None, scanned=None):
     """Посты публичного канала с t.me/s/<username> (последние ~20)."""
     url = f"https://t.me/s/{username}"
     r = requests.get(url, headers=UA, timeout=(6, 14))
@@ -373,16 +373,19 @@ def fetch_telegram(username, seen, discovered=None):
         pid = w.get("data-post")  # "username/123"
         if not pid:
             continue
-        # Перечитываем доступные за 21 день анонсы старого парсера один раз.
         key = "tg:v2:" + pid
-        if key in seen:
-            continue
         t = w.select_one(".tgme_widget_message_date time")
         when = dt.datetime.fromisoformat(t["datetime"]) if t and t.get("datetime") else None
         if when and when < since:
             continue
         txt_el = w.select_one(".tgme_widget_message_text")
         text = txt_el.get_text("\n", strip=True) if txt_el else ""
+        # Номер Telegram сохраняется при редактировании. Сравниваем и текст.
+        digest = hashlib.sha256(text.encode()).hexdigest()[:24]
+        if scanned is not None:
+            scanned[key] = digest
+        if key in seen and (versions or {}).get(key, digest) == digest:
+            continue
         if discovered is not None:
             note_mentions(w, text, discovered)
         if len(text) < 60:
@@ -1053,14 +1056,18 @@ def collect(fast=False):
         http = getattr(getattr(exc, "response", None), "status_code", None)
         return "HTTP " + str(http) if http else type(exc).__name__
 
+    versions = state.get("telegram_versions", {})
+    scanned = {}
+    changed_posts = set()
+
     def read_channel(ch):
-        names = {}
+        names, hashes = {}, {}
         try:
             time.sleep(1.2)
-            return fetch_telegram(ch["u"], seen, names), names
+            return fetch_telegram(ch["u"], seen, names, versions, hashes), names, hashes
         except Exception as exc:
             log(f"tg @{ch['u']}: ошибка {type(exc).__name__}")
-            return reason(exc), {}
+            return reason(exc), {}, {}
 
     def read_site(pair):
         kind, src = pair
@@ -1095,13 +1102,23 @@ def collect(fast=False):
     tg_ok = web_ok = 0
     with ThreadPoolExecutor(max_workers=3) as tg, ThreadPoolExecutor(max_workers=8) as web:
         results = web.map(read_site, sites)
-        for channel, (posts, names) in zip(channels, tg.map(read_channel, channels)):
+        for channel, (posts, names, hashes) in zip(channels, tg.map(read_channel, channels)):
+            scanned.update(hashes)
+            if isinstance(posts, list):
+                changed_posts.update(item["key"] for item in posts if item["key"] in seen)
             tg_ok += enqueue(channel, posts, "ru")
             for handle, count in names.items():
                 discovered[handle] = discovered.get(handle, 0) + count
         for (kind, src), rows in zip(sites, results):
             web_ok += enqueue(src, rows, "world" if kind == "rss" else "ru")
     report(f"Прочитано каналов {tg_ok}/{len(channels)}, страниц и лент {web_ok}/{len(sites)}")
+    if changed_posts:
+        seen.difference_update(changed_posts)
+        state["seen"] = [key for key in state["seen"] if key not in changed_posts]
+        report(f"Изменённых публикаций Telegram — {len(changed_posts)}")
+    # При временной недоступности канала сохраняем предыдущую контрольную сумму.
+    recent = {k: v for k, v in versions.items() if k not in scanned and k in seen}
+    state["telegram_versions"] = dict(list((recent | scanned).items())[-20000:])
     pending = os.getenv("RADAR_PENDING") if not _quick else None
     if pending:
         restored = restore_pending(pool, seen, known, pending)
