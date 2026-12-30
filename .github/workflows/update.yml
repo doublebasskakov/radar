@@ -9,7 +9,7 @@ on:
   workflow_dispatch:          # кнопка «Run workflow» для ручного запуска
     inputs:
       mode:
-        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — проверить подключение к моделям"
+        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — Workers AI, measure — проверка E5 на первой очереди"
         default: all
   push:
     branches: [main]
@@ -23,10 +23,35 @@ permissions:
 
 concurrency:
   # Сайт, бот и календари публикуются из одной версии базы. Параллельное слияние JSON недопустимо.
-  group: afisha-${{ inputs.mode == 'api' && 'api' || 'update' }}
+  group: afisha-${{ inputs.mode == 'measure' && 'measure' || inputs.mode == 'api' && 'api' || 'update' }}
   cancel-in-progress: false
 
 jobs:
+  measure:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'measure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/cache/restore@v4
+        with:
+          path: .radar-queue.json
+          key: public-announcements-v1-52824457528-1
+          fail-on-cache-miss: true
+      - uses: actions/cache@v4
+        with:
+          path: .radar-e5
+          key: radar-e5-761b726d
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install onnxruntime==1.22.1 tokenizers==0.21.4 numpy==2.2.6
+      - name: Проверить локальный API на очереди без публикации
+        env: {OPENBLAS_NUM_THREADS: '1', RAYON_NUM_THREADS: '2'}
+        run: python -u -m scraper.local_api
+
   api-check:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'api'
     runs-on: ubuntu-latest
@@ -45,7 +70,7 @@ jobs:
           python -c 'from scraper.robot import llm_text; llm_text("Reply with OK."); print("Workers AI ответил через Cloudflare")'
 
   update:
-    if: inputs.mode != 'api'
+    if: inputs.mode != 'api' && inputs.mode != 'measure'
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.package.outputs.name }}
