@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sound-always-alive-seoul@afisha-art
+DTSTAMP:20261230T193906Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Последний день: Sound Always Alive
+LOCATION:SeMA\, Buk-Seoul Museum of Art\, Сеул\, Южная Коре
+ я
+DESCRIPTION:\n\nhttps://www.e-flux.com/announcements/6785865/sound-always
+ -alive
+URL:https://doublebasskakov.github.io/radar/#e=sound-always-alive-seoul
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Sound Always Alive
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
