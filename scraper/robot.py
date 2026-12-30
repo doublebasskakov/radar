@@ -2,7 +2,7 @@
 """
 Робот «Афиши современного искусства».
 
-  python scraper/robot.py collect   # читает Telegram-каналы, сайты, RSS → новые события (нужен OPENROUTER_API_KEY)
+  python scraper/robot.py collect   # читает Telegram-каналы, сайты, RSS → новые события (ИИ по возможности)
   python scraper/robot.py build     # собирает сайт: site/data/*.json, календари .ics, картинки
   python scraper/robot.py all       # collect + build
 
@@ -454,17 +454,30 @@ def structured_events(html, src):
                 continue
 
 
+def read_endpoint(kind, src, state, seen):
+    def fetch(target):
+        return fetch_page(target, state) if kind == "pages" else fetch_rss(target, seen)
+    try:
+        return fetch(src), None
+    except (requests.RequestException, ValueError):
+        if not src.get("fallback"):
+            raise
+        return fetch(dict(src, url=src["fallback"])), src["fallback"]
+
+
 def fetch_page(src, state):
     r = requests.get(src["url"], headers=UA, timeout=(6, 18))
     r.raise_for_status()
     txt = page_text(r.text, src["url"])
-    if len(txt.strip()) < 35 or re.search(r"Вы не робот|Just a moment\.\.\.|Проверка браузера|Access Denied", txt[:260], re.I):
+    structured = list(structured_events(r.text, src))
+    if (len(txt.strip()) < 35 and not structured) or re.search(r"Вы не робот|Just a moment\.\.\.|Проверка браузера|Access Denied", txt[:260], re.I):
         raise ValueError("нет доступной афиши")
-    h = "validated:" + hashlib.sha1(txt.encode()).hexdigest()
+    fingerprint = txt + json.dumps(structured, sort_keys=True)
+    h = "validated:" + hashlib.sha1(fingerprint.encode()).hexdigest()
     key = "page:" + src["url"]
-    if state["pages"].get(key) == h:
+    if state["pages"].get(key) == h and not structured:
         return []
-    return [{"key": key, "hash": h, "structured": list(structured_events(r.text, src)), "text": txt, "date": None, "url": src["url"], "img": None,
+    return [{"key": key, "hash": h, "structured": structured, "text": txt, "unchanged": state["pages"].get(key) == h, "date": None, "url": src["url"], "img": None,
              "srcName": urllib.parse.urlparse(src["url"]).netloc.replace("www.", ""), "long": True}]
 
 
@@ -486,7 +499,10 @@ def fetch_rss(src, seen):
         published = dt.date(*timestamp[:3]) if timestamp else None
         if published and published < TODAY - dt.timedelta(days=LOOKBACK_DAYS):
             continue
-        summ = BeautifulSoup(e.get("summary", ""), "html.parser").get_text(" ", strip=True)
+        body = max([e.get("summary") or ""] + [c.get("value") or "" for c in e.get("content", [])], key=len)
+        summ = BeautifulSoup(body, "html.parser").get_text(" ", strip=True)
+        if len(summ) > 2250:
+            summ = summ[:1350] + " … " + summ[-900:]
         out.append({"key": key, "text": (e.get("title", "") + "\n" + summ)[:2500], "date": published.isoformat() if published else None,
                     "url": e.get("link"), "img": None,
                     "srcName": urllib.parse.urlparse(src["url"]).netloc.replace("www.", "")})
@@ -498,7 +514,7 @@ PROMPT = """Сегодня {today}. Регион: {region_hint}. Извлеки 
 Только современное концептуальное, новое или экспериментальное искусство. Нужен конкретный художественный метод, произведение или программа. Премьера или известная площадка сами по себе недостаточны. Исключи йогу, медитации и другие оздоровительные практики, рекламу, курсы, детские шоу, open call, поп, обычную классику и ночные вечеринки.
 Рубрики: music — композиторская новая музыка, акусматика, электроакустика, ансамбли. soundart — звуковое искусство, полевые записи, нойз, свободная импровизация. club — экспериментальная клубная электроника. media — медиаарт, световые инсталляции, видеоарт. gallery — выставки. performance — перформанс. fair — ярмарки. theatre — экспериментальный театр и современный танец. biennial — биеннале. cinema — авторское кино и спецпоказы. lecture — лекции и дискуссии об искусстве.
 Используй город проведения, не город издателя. Города, страны и описания по-русски. Не выдумывай. Сохрани год события, для ноября-декабря допустим ближайший январь-февраль. Не переноси архив в будущее. Разные показы и концерты программы запиши отдельно. Неизвестные end и time запиши как null. Если известен только месяц, start YYYY-MM и tba true. В date_quote скопируй точную дату события из источника, с годом и концом, если указаны. В art_evidence скопируй 8–160 символов из этого же источника с художественным основанием.
-Верни один JSON-массив, если ничего нет — []. Без пояснений. Формат элемента:
+Верни один JSON-массив. Для каждого источника без подходящих анонсов включи {{"src_index":0,"title":"","skip":true}} с его индексом. Не пропускай индексы. Без пояснений. Формат элемента:
 {{"src_index":0,"title":"","cat":"music","city":"","country":"Россия","venue":"","start":"YYYY-MM-DD","end":null,"time":null,"tz":"Europe/Moscow","tba":false,"who":"","desc":"","date_quote":"","art_evidence":""}}
 {chunks}"""
 
@@ -581,7 +597,7 @@ def cloudflare_text(prompt):
 
 
 def llm_text(prompt):
-    if os.environ.get("RADAR_AI_PROVIDER") == "cloudflare":
+    if os.environ.get("RADAR_AI_PROVIDER") == "cloudflare" or not os.environ.get("OPENROUTER_API_KEY"):
         return cloudflare_text(prompt)
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
@@ -683,7 +699,7 @@ def extract(items, region, done=None, stats=None):
             stats["ошибки ответа"] += 1
             log("  ! LLM:", type(exc).__name__, getattr(getattr(exc, "response", None), "status_code", ""))
             continue
-        retry = set()
+        retry, answered = set(), set()
         for raw in res:
             ev = clean_event(raw)
             idx = raw.get("src_index", 0 if len(batch) == 1 else None)
@@ -694,6 +710,9 @@ def extract(items, region, done=None, stats=None):
                 stats["нет источника"] += 1
                 continue
             src = batch[idx]
+            if raw.get("skip") is True and not ev.get("title"):
+                answered.add(idx)
+                continue
             if not source_confirms_date(ev, src):
                 retry.add(idx)
                 stats["не подтверждена дата"] += 1
@@ -726,8 +745,9 @@ def extract(items, region, done=None, stats=None):
                 stats["вне срока или темы"] += 1
                 continue
             events.append(ev)
+            answered.add(idx)
         if done is not None:
-            done.update(it["key"] for i, it in enumerate(batch) if i not in retry)
+            done.update(batch[i]["key"] for i in answered - retry)
     return events
 
 
@@ -852,7 +872,7 @@ def process_queue(pool, state, master):
     totals = Counter()
     accepted = {region: set() for region in queues}
     stats = Counter()
-    retry = set()
+    retry = set(old_failures)
     for pair in zip_longest(*queues.values()):
         for region, batch in zip(queues, pair):
             if not batch or _paused or time.time() > LLM_DEADLINE:
@@ -871,12 +891,121 @@ def process_queue(pool, state, master):
                     state["pages"][key] = item["hash"]
                 else:
                     state["seen"].append(key)
-    state["retry"] = sorted(retry)
+    retry.difference_update(*accepted.values())
+    state["retry"] = sorted(retry)[-6000:]
     for region, queue in queues.items():
         report(f"{region} — разобрано {len(accepted[region])} из {sum(map(len, queue))}, новых {totals[region]}")
     if stats:
         report("Проверки — " + ", ".join(f"{k} {v}" for k, v in stats.items()))
     return sum(totals.values())
+
+
+_MONTHS_RU = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+_POST_DATE = re.compile(r"(?<![\d.])(\d{1,2})\s+(" + "|".join(_MONTHS_RU) + r")\b(?:[ ,]+(20\d\d)\b)?", re.I)
+_POST_KINDS = ((r"лекци[яию]|дискусси[яию]|встреч[аиу] с", "lecture"),
+               (r"кинопоказ|показ фильм", "cinema"), (r"спектакл|современн\w* (танец|танца)", "theatre"),
+               (r"перформанс", "performance"), (r"концерт|выступлени", "music"),
+               (r"открытие выставки|вернисаж", "gallery"))
+# Принимаем площадку только при явном упоминании. Город издателя сам по себе недостаточен.
+_POST_VENUES = (
+    (r"нов\w+ сцен\w+.{0,25}александрин", "Новая сцена Александринского театра", "Санкт-Петербург"),
+    (r"музе[йея] звука", "Музей звука", "Санкт-Петербург"),
+    (r"левашовск\w+ хлебозавод", "Левашовский хлебозавод", "Санкт-Петербург"),
+    (r"севкабель порт", "Севкабель Порт", "Санкт-Петербург"),
+    (r"гэс[-– ]2\b", "ГЭС-2", "Москва"), (r"музе[йея] (?:современного искусства )?«?гараж", "Музей «Гараж»", "Москва"),
+    (r"электротеатр\w* станиславского", "Электротеатр Станиславский", "Москва"),
+    (r"камерн\w+ зал\w* московской филармонии", "Камерный зал Московской филармонии", "Москва"),
+    (r"тон[- ]центр|ton center moscow", "Тон-центр", "Москва"),
+    (r"музе[йея] (?:современного искусства )?permm\b", "Музей PERMM", "Пермь"),
+    (r"ельцин[- ]центр", "Ельцин Центр", "Екатеринбург"),
+    (r"цси [«\"]?арсенал", "Арсенал", "Нижний Новгород"),
+)
+
+
+def plain_event(item):
+    """Один анонс с одной датой, временем, названием и площадкой. Дайджесты оставляем модели."""
+    posted = pdate(item.get("date"))
+    text = " ".join(item["text"].split())
+    signal = _ART_FOCUS.search(text) or _METHOD.search(text)
+    if (not posted or not signal or _WELLNESS.search(text) or re.search(
+            r"отмен|перенос|перенес|прош[её]л|состоял[аи]?с[ья]|дедлайн|подач[аи] заявок|отч[её]т|онлайн|детск|медитац|расписание|мастер-класс|экскурси|гастроли", text, re.I)):
+        return
+    dates = list(_POST_DATE.finditer(text))
+    clocks = set(re.findall(r"(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)", text))
+    if len(dates) != 1 or len(clocks) != 1 or re.search(r"\d\s*[-–—]\s*\d|\bдо\s+\d{1,2} |\d{1,2}[./]\d{1,2}\b", text):
+        return
+    match = dates[0]
+    month = _MONTHS_RU.index(match[2].lower()) + 1
+    year = int(match[3]) if match[3] else posted.year + int(posted.month >= 11 and month <= 2)
+    try:
+        day = dt.date(year, month, int(match[1]))
+    except ValueError:
+        return
+    if day < max(posted, TODAY) or day > TODAY + dt.timedelta(days=400):
+        return
+    places = [(v, c) for pattern, v, c in _POST_VENUES if re.search(pattern, text, re.I)]
+    if len(places) != 1:
+        return
+    venue, city = places[0]
+    if ((city != "Москва" and re.search(r"\bв Москв[еу]", text, re.I)) or
+            (city != "Санкт-Петербург" and re.search(r"\bв (Санкт-)?Петербург", text, re.I))):
+        return
+    titles = {s.strip() for s in re.findall(r"«([^«»]{3,110})»", text) if s.casefold() not in venue.casefold()}
+    cat = next((kind for pattern, kind in _POST_KINDS if re.search(pattern, text, re.I)), None)
+    if len(titles) != 1 or not cat:
+        return
+    title = titles.pop()
+    if cat == "gallery":
+        title = f"Вернисаж «{title}»"
+    zone = "Asia/Yekaterinburg" if city in {"Пермь", "Екатеринбург"} else "Europe/Moscow"
+    evidence = text[max(0, signal.start()-35):signal.end()+65]
+    return dict(title=title, cat=cat, city=city, country="Россия", country_en="Russia", region="ru", tz=zone,
+                venue=venue, start=day.isoformat(), time=clocks.pop().zfill(5), end=None, src=item["url"],
+                srcName=item["srcName"], tg=item["key"].startswith("tg:"), importance=3, desc="",
+                _img=item.get("img"), _art_evidence=evidence)
+
+
+def restore_pending(pool, seen, known, path):
+    """Только публичные короткие посты. Свежая версия всегда заменяет отложенную."""
+    current = {item["key"] for groups in pool.values() for group in groups for item in group}
+    restored = 0
+    rows = load_json(path, [])
+    if not isinstance(rows, list):
+        return 0
+    for item in rows:
+        if not isinstance(item, dict):
+            continue
+        key, region = item.get("key"), item.get("region")
+        if not isinstance(key, str) or region not in pool or key in current or key in seen:
+            continue
+        posted = pdate(item.get("date"))
+        if not posted or not TODAY - dt.timedelta(days=LOOKBACK_DAYS) <= posted <= TODAY:
+            continue
+        if not isinstance(item.get("text"), str) or not item.get("srcName") or not str(item.get("url")).startswith("https://"):
+            continue
+        if key.startswith("tg:v2:"):
+            if key[6:].split("/")[0].lower() not in known:
+                continue
+        elif not key.startswith("rss:"):
+            continue
+        current.add(key)
+        pool[region].append([item])
+        restored += 1
+    return restored
+
+
+def save_pending(pool, seen, path):
+    rows = {}
+    for region, groups in pool.items():
+        for group in groups:
+            for item in group:
+                if (item.get("long") or item["key"] in seen or not pdate(item.get("date"))
+                        or not _DATE_HINT.search(item["text"])):
+                    continue
+                rows[item["key"]] = dict(region=region, **{k: item[k] for k in ("key", "date", "url", "text", "srcName")})
+    recent = sorted(rows.values(), key=lambda it: it["date"], reverse=True)[:6000]
+    save_json(path, recent)
+    return len(recent)
 
 
 def collect(fast=False):
@@ -915,7 +1044,10 @@ def collect(fast=False):
     def read_site(pair):
         kind, src = pair
         try:
-            return fetch_page(src, state) if kind == "pages" else fetch_rss(src, seen)
+            items, via = read_endpoint(kind, src, state, seen)
+            if via:
+                src["_via"] = via
+            return items
         except Exception as exc:
             log(f"{kind} {src['url']}: ошибка {type(exc).__name__}")
             return reason(exc)
@@ -926,14 +1058,16 @@ def collect(fast=False):
             audit[address] = {"status": items}
             return 0
         row = audit[address] = {"status": "ok", "received": len(items), "queued": 0, "parsed": 0, "structured": 0}
+        if src.get("_via"):
+            row["via"] = src["_via"]
         for item in items:
-            row["queued"] += int(bool(item.get("long") or _DATE_HINT.search(item.get("text", ""))))
+            row["queued"] += int(not item.get("unchanged") and bool(item.get("long") or _DATE_HINT.search(item.get("text", ""))))
             row["structured"] += len(item.get("structured", []))
             machine_readable.extend(item.pop("structured", []))
             item["audit"] = row
             if src.get("city"):
                 item["text"] = f"(Город площадки: {src['city']})\n" + item["text"]
-        pool[src.get("region", default)].append(items)
+        pool[src.get("region", default)].append([it for it in items if not it.get("unchanged")])
         return 1
 
     # Ограничиваем число соединений. Состояние очереди меняет только основной поток.
@@ -947,17 +1081,37 @@ def collect(fast=False):
         for (kind, src), rows in zip(sites, results):
             web_ok += enqueue(src, rows, "world" if kind == "rss" else "ru")
     report(f"Прочитано каналов {tg_ok}/{len(channels)}, страниц и лент {web_ok}/{len(sites)}")
+    pending = os.getenv("RADAR_PENDING") if not _quick else None
+    if pending:
+        restored = restore_pending(pool, seen, known, pending)
+        report(f"Из очереди восстановлено {restored} анонсов за {LOOKBACK_DAYS} день")
+    # Разбираем понятные анонсы до первого запроса к модели, включая восстановленные записи.
+    for group in pool["ru"]:
+        needs_model = []
+        for item in group:
+            event = plain_event(item) if not item.get("long") else None
+            if event and valid(event):
+                machine_readable.append(event)
+                state["seen"].append(item["key"])
+                if "audit" in item:
+                    item["audit"]["structured"] += 1
+            else:
+                needs_model.append(item)
+        group[:] = needs_model
     structured = merge(master, machine_readable)
-    report(f"Из разметки сайтов добавлено {structured}")
+    report(f"Из разметки сайтов и точных анонсов добавлено {structured}")
     total = direct + structured + process_queue(pool, state, master)
+    remaining = save_pending(pool, set(state["seen"]), pending) if pending else 0
     if not _quick:
         previous = load_json(DATA / "collection.json", {}).get("sources", {})
         for name, row in audit.items():
             row["failures"] = 0 if row["status"] == "ok" else previous.get(name, {}).get("failures", 0) + 1
         save_json(DATA / "collection.json", {"checked": dt.datetime.now(dt.timezone.utc).isoformat(),
-                  "new": total, "sources": audit})
+                  "new": total, "direct": direct, "structured": structured, "pending": remaining,
+                  "ai_paused": _paused, "fallbacks": sum("via" in row for row in audit.values()), "sources": audit})
         unavailable = len(audit) - tg_ok - web_ok
         report(f"Источников {len(audit)}, недоступны или без читаемой страницы {unavailable}. Подробности в data/collection.json.")
+        report(f"Резервных адресов с ответом {sum('via' in row for row in audit.values())}, отложенных постов {remaining}")
         if not tg_ok or not web_ok:
             log("::warning::Целая группа источников не ответила")
     cand = state.setdefault("candidates", {})
@@ -1281,7 +1435,7 @@ def build():
             ev["time"] = None
         if ev.get("srcName") == "Московская консерватория" and ev.get("title") == ev.get("who"):
             description = (ev.get("desc") or "").strip()
-            if description and len(description) <= 135:
+            if description and description != "Программа концерта уточняется." and len(description) <= 135:
                 ev["title"] = description
             elif not description:
                 ev["desc"] = "Программа концерта уточняется."
