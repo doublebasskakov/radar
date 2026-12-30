@@ -7,22 +7,19 @@ X-WR-CALNAME:Радар — Мир / World · cat-cinema
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:film-program-asie-du-sud-est-formes-vives-paris@afisha-art
-DTSTAMP:20261216T193846Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Последний день: Кинопрограмма «Asie du
-  Sud-Est\, formes vives»
-LOCATION:mk2 bibliothèque\, Париж\, Франция
-DESCRIPTION:Показы современного кинематогра
- фа и видеоарта Юго-Восточной Азии.\n\nhttps:/
- /www.centrepompidou.fr/en/program/calendar/event/or734nq
-URL:https://doublebasskakov.github.io/radar/#e=film-program-asie-du-sud-e
- st-formes-vives-paris
+UID:the-end-of-the-internet-berlin@afisha-art
+DTSTAMP:20261230T214019Z
+DTSTART:20270129T190000Z
+DTEND:20270129T210000Z
+SUMMARY:The End of the Internet
+LOCATION:Arsenal Kino\, Берлин\, Германия
+DESCRIPTION:Программа фестиваля transmediale.\n\nhttps:
+ //transmediale.de/en/event/the-end-of-the-internet
+URL:https://doublebasskakov.github.io/radar/#e=the-end-of-the-internet-be
+ rlin
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Последний день: Кинопрограмма «Asi
- e du Sud-Est\, formes vives»
+DESCRIPTION:The End of the Internet
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

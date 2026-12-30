@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:svadebka-moscow-2@afisha-art
+DTSTAMP:20261230T214019Z
+DTSTART:20270105T150000Z
+DTEND:20270105T170000Z
+SUMMARY:Свадебка
+LOCATION:Новая Опера им. Колобова\, Москва
+DESCRIPTION:\nБалет Москва\nhttps://novayaopera.ru/plays/balet
+ /svadebka/
+URL:https://doublebasskakov.github.io/radar/#e=svadebka-moscow-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Свадебка
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

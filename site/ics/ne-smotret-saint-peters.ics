@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ne-smotret-saint-peters@afisha-art
+DTSTAMP:20261230T214019Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Последний день: Не смотреть
+LOCATION:DiDi Gallery\, Санкт-Петербург
+DESCRIPTION:\n\nhttps://didigallery.com/ru/blog/articles/do-not-look
+URL:https://doublebasskakov.github.io/radar/#e=ne-smotret-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Не смотреть
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

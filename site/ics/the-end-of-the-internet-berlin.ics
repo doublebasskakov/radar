@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:the-end-of-the-internet-berlin@afisha-art
+DTSTAMP:20261230T214019Z
+DTSTART:20270129T190000Z
+DTEND:20270129T210000Z
+SUMMARY:The End of the Internet
+LOCATION:Arsenal Kino\, Берлин\, Германия
+DESCRIPTION:Программа фестиваля transmediale.\n\nhttps:
+ //transmediale.de/en/event/the-end-of-the-internet
+URL:https://doublebasskakov.github.io/radar/#e=the-end-of-the-internet-be
+ rlin
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The End of the Internet
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

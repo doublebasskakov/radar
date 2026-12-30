@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:open-range-berlin@afisha-art
+DTSTAMP:20261230T214019Z
+DTSTART:20270129T120000Z
+DTEND:20270129T140000Z
+SUMMARY:Open Range
+LOCATION:silent green Kulturquartier / Cinema Room\, Берлин\, Ге
+ рмания
+DESCRIPTION:Программа фестиваля transmediale.\n\nhttps:
+ //transmediale.de/en/2027/event/open-range
+URL:https://doublebasskakov.github.io/radar/#e=open-range-berlin
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Open Range
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
