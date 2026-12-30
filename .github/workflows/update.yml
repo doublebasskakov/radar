@@ -9,7 +9,7 @@ on:
   workflow_dispatch:          # кнопка «Run workflow» для ручного запуска
     inputs:
       mode:
-        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — Workers AI, measure — проверка E5 на первой очереди"
+        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — Workers AI, measure — замер E5, backlog — разобрать очередь"
         default: all
   push:
     branches: [main]
@@ -88,7 +88,7 @@ jobs:
           node --check site/sw.js
 
       - name: Восстановить очередь открытых анонсов
-        if: inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
+        if: inputs.mode == 'backlog' || inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
         uses: actions/cache@v4
         continue-on-error: true
         with:
@@ -96,12 +96,35 @@ jobs:
           key: public-announcements-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: public-announcements-v1-
 
+      - uses: actions/cache@v4
+        if: inputs.mode == 'backlog' || inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
+        continue-on-error: true
+        with:
+          path: .radar-e5
+          key: radar-e5-761b726d
+      - name: Подготовить локальную модель E5
+        if: inputs.mode == 'backlog' || inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
+        run: |
+          if python -m pip install onnxruntime==1.22.1 tokenizers==0.21.4 numpy==2.2.6; then
+            echo "RADAR_LOCAL=1" >> "$GITHUB_ENV"
+          else
+            echo "::warning::E5 недоступна, сохраняем очередь для повтора"
+          fi
+      - name: Разобрать сохранённый пакет без внешнего API
+        if: inputs.mode == 'backlog'
+        env: {OPENBLAS_NUM_THREADS: '1', RAYON_NUM_THREADS: '2'}
+        run: |
+          python -u -m scraper.announcements
+          echo "AFISHA_IMAGES=0" >> "$GITHUB_ENV"
+
       - name: Собрать новые события (Telegram, сайты, RSS)
-        if: github.event_name != 'push' && inputs.mode != 'publish'
+        if: github.event_name != 'push' && inputs.mode != 'publish' && inputs.mode != 'backlog'
         env:
           RADAR_AI_PROVIDER: cloudflare
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          OPENBLAS_NUM_THREADS: 1
+          RAYON_NUM_THREADS: 2
           RADAR_PENDING: .radar-queue.json
           UPDATE_MODE: ${{ inputs.mode }}
           UPDATE_SCHEDULE: ${{ github.event.schedule }}
