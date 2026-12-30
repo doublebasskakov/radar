@@ -40,6 +40,7 @@ hide:   # джаз, эстрада, блюз и не-события — не н�
   - performance-set-to-music-by-ilya-demutsky-moscow
   - vest-2
   - ryuichi-sakamoto-exhibition-seeing-sound-hearing-time-berlin
+  - harley-davidson-the-spirit-of-freedom-saint-peters
   - harley-davidson-spirit-of-freedom-exhibition-saint-peters
   - multimedia-exhibition-savitsky-s-diaries-old-and-new-tashkent
   - hikmah-exhibition-at-cca-tashkent-tashkent
@@ -88,6 +89,10 @@ hide:   # джаз, эстрада, блюз и не-события — не н�
   - atelier-jolie-art-residency-opening-tba
 
 corrections:
+  # Концерт 3 февраля входит в абонемент филармонии. Фестиваль начинается 15 февраля.
+  biomechanika-6-electric-dreams: {title: "Электрические сны", title_en: "Electric Dreams", festival: null, who: "CEAM Artists", venue: "Камерный зал Московской филармонии", src: "https://meloman.ru/concert/kzf-2027-02-03/", srcName: "Московская филармония", desc: "CEAM Artists исполняют сочинения для инструментов, электроники, видео и света.", desc_en: "CEAM Artists perform works for instruments, electronics, video and light."}
+  # Для 9 марта используем обновлённую программу организатора.
+  biomechanika-6-vacuum: {title: "Концерт-презентация Игната Красикова. Пьесы для кларнетов, саксофонов и электроники", title_en: "Ignat Krasikov. Works for clarinets, saxophones and electronics", who: "Игнат Красиков", festival: "Биомеханика", venue: "Камерный зал Московской филармонии", src: "https://ceam.space/biomechanic/", srcName: "ЦЭАМ", desc: "Концерт для кларнетов, саксофонов и электроники. После концерта состоится открытое интервью с музыкантом.", desc_en: "A concert for clarinets, saxophones and electronics followed by an open interview."}
   # Срок работы выставки по афише музея, отдельно от периода продажи билетов.
   mecta-prostranstvo-vozmojnogo-moscow: {city: "Горки Ленинские", city_en: "Gorki Leninskiye", end: "2027-03-15", src: "https://mgorki.ru/", srcName: "Музей-заповедник Горки Ленинские"}
   ansambl-solistov-studia-novoi-muzyki-moscow-2: {title: "Ансамбль солистов «Студия новой музыки»", title_en: "Studio for New Music Ensemble"}
@@ -140,6 +145,8 @@ corrections:
 
 # Проверенные редакцией события и их основная рубрика
 reviewed:
+  intertwinings-textile-art-objects-saint-peters: gallery
+  petr-zaytsev-life-forms-saint-peters: gallery
   grm-focus-2027: music
   akov-protazanov-pikovaa-dama-1916-moscow: cinema
   index-fest-2026-vladimir-martynov-index-iii-psaruman-moscow: soundart
