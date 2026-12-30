@@ -460,3 +460,49 @@ def test_combine_keeps_missing_and_unsupported_rows(monkeypatch, tmp_path):
     assert robot.load_json(robot.STATE_FILE, None)["seen"] == [rows[0]["key"]]
     report = robot.load_json(tmp_path / "inference.json", None)
     assert report["decisions"] == {"no_event": 1, "insufficient_evidence": 1, "retry": 1}
+    assert inf.previous_decision(rows[1], report) == "insufficient_evidence"
+    assert inf.previous_decision(dict(rows[1], text="Новое время"), report) is None
+    assert inf.previous_decision(rows[2], report) is None
+    assert report["pending_reasons"]["model_error"] == 1
+    assert inf.content_digest(rows) != inf.content_digest([rows[0], dict(rows[1], date="2026-11-21"), rows[2]])
+
+
+def test_day_and_genre_belong_to_event():
+    from scraper import inference as inf
+    row = announcement_sample("22 декабря в 19:00 открытие выставки. Для посетителей со 2 января 2027 года.")
+    assert not inf.same_session(row, row["text"], "2027-01-02", "19:00")
+    assert inf.same_session(row, row["text"], "2026-12-22", "19:00")
+    assert inf.event_kind("performance", "Стили", "На концерте «Стили»") == "music"
+    assert inf.event_kind("performance", "Alpha", "Импровизация и DJ-сет") == "club"
+
+
+def test_compact_response_retry():
+    from scraper import inference as inf
+    class Response:
+        ok = True
+        def __init__(self, value):
+            self.value = value
+        def json(self):
+            return {"content": self.value}
+    class Model:
+        calls = []
+        def post(self, url, json, timeout):
+            self.calls.append(json["grammar"])
+            return Response("[[" if len(self.calls) == 1 else "[]")
+    client = Model()
+    assert inf.infer(client, announcement_sample("Вечер 8 января, 19:00")) == []
+    assert len(client.calls) == 2 and "{0,55}" in client.calls[1]
+
+
+def test_winzavod_requires_matching_dates():
+    from bs4 import BeautifulSoup
+    from scraper.direct_feeds import winzavod_event
+    row = {"title": "[СБССВН]", "dates": {"start": "2026-12-09", "end": "2027-01-22"}}
+    page = BeautifulSoup('<h2 class="exhibition-type__name">Сергей Колосов [СБССВН]</h2>'
+                         '<div class="exhibition-type__date">09 декабря — 22 января 2027</div>'
+                         '<div class="exhibition-type__point">FUTURO</div>'
+                         '<p>Зеркала и дихроичная плёнка</p>', "html.parser")
+    event = winzavod_event(row, page, "https://winzavod.ru/calendar/exhibitions/sbssvn/")
+    assert event["start"] == "2026-12-09" and robot.valid(event)
+    row["dates"]["end"] = "2027-01-23"
+    assert not winzavod_event(row, page, "https://winzavod.ru/calendar/exhibitions/sbssvn/")
