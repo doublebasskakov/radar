@@ -6,10 +6,11 @@ on:
     - cron: "17 3 * * *"     # каждый день в 06:17 по Москве
     - cron: "43 9 * * *"     # 12:43 по Москве — только уточнить время
     - cron: "17 15 * * *"    # 18:17 по Москве — второй сбор за день
+    - cron: "49 4,16 * * *"  # дополнительный разбор очереди после полных обходов
   workflow_dispatch:          # кнопка «Run workflow» для ручного запуска
     inputs:
       mode:
-        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — Workers AI, measure — замер E5, backlog — разобрать очередь"
+        description: "fast — расписания без ИИ, quick — расписания и 5 каналов, all — полный сбор, times — уточнить время, publish — опубликовать текущую базу, api — Workers AI, measure — замер E5, backlog — E5, deep — Qwen"
         default: all
   push:
     branches: [main]
@@ -69,8 +70,85 @@ jobs:
         run: |
           python -c 'from scraper.robot import llm_text; llm_text("Reply with OK."); print("Workers AI ответил через Cloudflare")'
 
+  prepare:
+    if: inputs.mode == 'deep' || github.event.schedule == '49 4,16 * * *'
+    permissions: {contents: read, actions: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      queue: ${{ steps.restore.outputs.cache-matched-key }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: .radar-queue.json
+          key: public-announcements-v1-${{ github.run_id }}
+          restore-keys: public-announcements-v1-
+      - id: plan
+        run: |
+          if [ -f .radar-queue.json ]; then
+            python -c 'import json, math; n = len(json.load(open(".radar-queue.json"))); print("shards=" + json.dumps(list(range(min(12,math.ceil(n/65))))))' >> "$GITHUB_OUTPUT"
+          else
+            echo "shards=[]" >> "$GITHUB_OUTPUT"
+            echo "::warning::Нет кэша очереди, следующий полный обход прочтёт источники заново"
+          fi
+      - uses: actions/setup-python@v6
+        if: steps.plan.outputs.shards != '[]'
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/cache@v4
+        if: steps.plan.outputs.shards != '[]'
+        with:
+          path: qwen2.5-1.5b-instruct-q4_k_m.gguf
+          key: radar-qwen-6a1a2eb6
+      - if: steps.plan.outputs.shards != '[]'
+        run: |
+          python -m pip install -r requirements.txt
+          python -m scraper.inference prepare
+
+  infer:
+    needs: prepare
+    if: needs.prepare.outputs.shards != '[]'
+    permissions: {contents: read, actions: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.prepare.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - uses: actions/cache/restore@v4
+        with:
+          path: .radar-queue.json
+          key: ${{ needs.prepare.outputs.queue }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: qwen2.5-1.5b-instruct-q4_k_m.gguf
+          key: radar-qwen-6a1a2eb6
+          fail-on-cache-miss: true
+      - run: python -m pip install -r requirements.txt
+      - name: Извлечь факты из анонсов через llama.cpp
+        run: python -u -m scraper.inference worker ${{ matrix.part }} ${{ strategy.job-total }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extraction-${{ matrix.part }}
+          path: results-${{ matrix.part }}.json
+          retention-days: 1
+          if-no-files-found: error
+
   update:
-    if: inputs.mode != 'api' && inputs.mode != 'measure'
+    needs: [prepare, infer]
+    if: >-
+      !cancelled() && inputs.mode != 'api' && inputs.mode != 'measure' &&
+      ((inputs.mode != 'deep' && github.event.schedule != '49 4,16 * * *') ||
+       (needs.prepare.result == 'success' && needs.infer.result == 'success' && needs.prepare.outputs.shards != '[]'))
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.package.outputs.name }}
@@ -83,12 +161,13 @@ jobs:
       - run: python -m pip install -r requirements.txt pytest==8.4.2
       - name: Проверить даты и тематику
         run: |
+          python -m compileall -q scraper
           python -m pytest -q
           node --check site/app.js
           node --check site/sw.js
 
       - name: Восстановить очередь открытых анонсов
-        if: inputs.mode == 'backlog' || inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
+        if: inputs.mode == 'deep' || github.event.schedule == '49 4,16 * * *' || inputs.mode == 'backlog' || inputs.mode == 'all' || (github.event_name == 'schedule' && startsWith(github.event.schedule, '17 '))
         uses: actions/cache@v4
         continue-on-error: true
         with:
@@ -117,8 +196,20 @@ jobs:
           python -u -m scraper.announcements
           echo "AFISHA_IMAGES=0" >> "$GITHUB_ENV"
 
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'deep' || github.event.schedule == '49 4,16 * * *'
+        with:
+          pattern: extraction-*
+          merge-multiple: true
+          path: .answers
+      - name: Проверить ответы Qwen по оригиналам и объединить результаты
+        if: inputs.mode == 'deep' || github.event.schedule == '49 4,16 * * *'
+        run: |
+          python -m scraper.inference merge
+          echo "AFISHA_IMAGES=0" >> "$GITHUB_ENV"
+
       - name: Собрать новые события (Telegram, сайты, RSS)
-        if: github.event_name != 'push' && inputs.mode != 'publish' && inputs.mode != 'backlog'
+        if: github.event_name != 'push' && inputs.mode != 'publish' && inputs.mode != 'backlog' && inputs.mode != 'deep' && github.event.schedule != '49 4,16 * * *'
         env:
           RADAR_AI_PROVIDER: cloudflare
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -185,6 +276,7 @@ jobs:
 
   publish:
     needs: update
+    if: ${{ !cancelled() && needs.update.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
