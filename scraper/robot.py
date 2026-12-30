@@ -354,9 +354,11 @@ def note_mentions(w, text, discovered):
 def fetch_telegram(username, seen, discovered=None):
     """Посты публичного канала с t.me/s/<username> (последние ~20)."""
     url = f"https://t.me/s/{username}"
-    r = requests.get(url, headers=UA, timeout=30)
+    r = requests.get(url, headers=UA, timeout=(6, 14))
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
+    if not soup.select_one(".tgme_widget_message[data-post]"):
+        raise ValueError("нет публичных постов")
     posts = []
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=LOOKBACK_DAYS)
     for w in soup.select(".tgme_widget_message"):
@@ -402,24 +404,82 @@ def page_text(html, base):
     return (text[:14000] + "\n\nСсылки:\n" + "\n".join(links[:150]))[:20000]
 
 
+def structured_events(html, src):
+    """Структурированные анонсы на сайтах из sources.yaml, без расхода квоты."""
+    soup = BeautifulSoup(html, "html.parser")
+    types = {"MusicEvent": "music", "ExhibitionEvent": "gallery", "TheaterEvent": "theatre",
+             "DanceEvent": "theatre", "ScreeningEvent": "cinema", "VisualArtsEvent": "gallery"}
+    for tag in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(tag.get_text())
+        except (ValueError, TypeError):
+            continue
+        rows = data if isinstance(data, list) else [data]
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            for key in ("@graph", "itemListElement"):
+                if isinstance(row.get(key), list):
+                    rows.extend(row[key])
+            if isinstance(row.get("item"), dict):
+                rows.append(row["item"])
+            kind = row.get("@type")
+            if not isinstance(kind, str) or kind not in types or not src.get("city"):
+                continue
+            try:
+                venue = row["location"]["name"].strip()
+                city = row["location"]["address"]["addressLocality"].strip()
+                if city.casefold() != src["city"].casefold() or src.get("region") != "ru" or not venue:
+                    continue
+                if row.get("eventStatus") and not str(row["eventStatus"]).endswith("EventScheduled"):
+                    continue
+                title = row["name"].strip()
+                text = title + " " + BeautifulSoup(row.get("description") or "", "html.parser").get_text(" ", strip=True)
+                match = _ART_FOCUS.search(text)
+                url = urllib.parse.urljoin(src["url"], row["url"])
+                if not match or urllib.parse.urlsplit(url).netloc != urllib.parse.urlsplit(src["url"]).netloc:
+                    continue
+                when = dt.datetime.fromisoformat(row["startDate"])
+                clock = when.strftime("%H:%M") if (when.hour or when.minute) else None
+                end = None
+                if types[kind] == "gallery" and row.get("endDate"):
+                    end = dt.datetime.fromisoformat(row["endDate"]).date().isoformat()
+                if clock and city not in {"Москва", "Санкт-Петербург", "Нижний Новгород", "Казань", "Ростов-на-Дону", "Воронеж", "Ярославль"}:
+                    continue
+                yield dict(title=title, cat=types[kind], region="ru", country="Россия", country_en="Russia",
+                           city=city, venue=venue, start=when.date().isoformat(), end=end, time=clock,
+                           tz="Europe/Moscow", src=url, srcName=urllib.parse.urlsplit(url).netloc,
+                           desc="", importance=3, _art_evidence=text[max(0, match.start()-35):match.end()+45])
+            except (TypeError, KeyError, ValueError, AttributeError):
+                continue
+
+
 def fetch_page(src, state):
-    r = requests.get(src["url"], headers=UA, timeout=40)
+    r = requests.get(src["url"], headers=UA, timeout=(6, 18))
     r.raise_for_status()
     txt = page_text(r.text, src["url"])
+    if len(txt.strip()) < 35 or re.search(r"Вы не робот|Just a moment\.\.\.|Проверка браузера|Access Denied", txt[:260], re.I):
+        raise ValueError("нет доступной афиши")
     h = "validated:" + hashlib.sha1(txt.encode()).hexdigest()
     key = "page:" + src["url"]
     if state["pages"].get(key) == h:
         return []
-    return [{"key": key, "hash": h, "text": txt, "date": None, "url": src["url"], "img": None,
+    return [{"key": key, "hash": h, "structured": list(structured_events(r.text, src)), "text": txt, "date": None, "url": src["url"], "img": None,
              "srcName": urllib.parse.urlparse(src["url"]).netloc.replace("www.", ""), "long": True}]
 
 
 def fetch_rss(src, seen):
     import feedparser
-    feed = feedparser.parse(requests.get(src["url"], headers=UA, timeout=40).content)
+    response = requests.get(src["url"], headers=UA, timeout=(6, 18))
+    response.raise_for_status()
+    feed = feedparser.parse(response.content)
+    if not feed.entries and not feed.version:
+        raise ValueError("нет доступной RSS-ленты")
     out = []
     for e in feed.entries[:30]:
-        key = "rss:" + (e.get("id") or e.get("link"))
+        if not e.get("link"):
+            continue
+        key = "rss:" + (e.get("id") or e["link"])
         if key in seen:
             continue
         timestamp = e.get("published_parsed") or e.get("updated_parsed")
@@ -778,11 +838,16 @@ def process_queue(pool, state, master):
     # Перемежаем регионы. При повторном запуске пропускаем уже принятые материалы,
     # неудачные пакеты уходят после свежих, но не теряются.
     old_failures = set(state.get("retry", []))
+    # Смещаем начало очереди при каждом полном запуске, в том числе при исчерпании лимита.
+    turn = state.get("round", 0)
+    if not _quick:
+        state["round"] = turn + 1
     queues = {}
     for region, groups in pool.items():
-        items = fair_queue(groups)
-        items.sort(key=lambda it: (it["key"] in old_failures,
-                                   not (_ART_FOCUS.search(it["text"]) and not it.get("long"))))
+        offset = (turn * 59) % max(1, len(groups))
+        items = fair_queue(groups[offset:] + groups[:offset])
+        if turn % 3 != 2:
+            items.sort(key=lambda it: (it["key"] in old_failures, not _ART_FOCUS.search(it["text"])))
         queues[region] = list(batches(items[:MAX_POSTS_PER_RUN]))
     totals = Counter()
     accepted = {region: set() for region in queues}
@@ -795,6 +860,9 @@ def process_queue(pool, state, master):
             done = accepted[region]
             found = extract(batch, region, done, stats)
             totals[region] += merge(master, found)
+            for item in batch:
+                if item["key"] in done and "audit" in item:
+                    item["audit"]["parsed"] += 1
             for item in batch:
                 key = item["key"]
                 if key not in done:
@@ -828,6 +896,13 @@ def collect(fast=False):
                 ch["u"].lower() in {"studionewmusic", "mythgallery", "triumphgallery", "ceammc", "newstageprojects"}]
     sites = [] if _quick else [(kind, src) for kind in ("pages", "rss") for src in cfg.get(kind, [])]
 
+    audit = {}
+    machine_readable = []
+
+    def reason(exc):
+        http = getattr(getattr(exc, "response", None), "status_code", None)
+        return "HTTP " + str(http) if http else type(exc).__name__
+
     def read_channel(ch):
         names = {}
         try:
@@ -835,7 +910,7 @@ def collect(fast=False):
             return fetch_telegram(ch["u"], seen, names), names
         except Exception as exc:
             log(f"tg @{ch['u']}: ошибка {type(exc).__name__}")
-            return None, {}
+            return reason(exc), {}
 
     def read_site(pair):
         kind, src = pair
@@ -843,12 +918,19 @@ def collect(fast=False):
             return fetch_page(src, state) if kind == "pages" else fetch_rss(src, seen)
         except Exception as exc:
             log(f"{kind} {src['url']}: ошибка {type(exc).__name__}")
-            return None
+            return reason(exc)
 
     def enqueue(src, items, default):
-        if items is None:
+        address = "https://t.me/s/" + src["u"] if "u" in src else src["url"]
+        if isinstance(items, str):
+            audit[address] = {"status": items}
             return 0
+        row = audit[address] = {"status": "ok", "received": len(items), "queued": 0, "parsed": 0, "structured": 0}
         for item in items:
+            row["queued"] += int(bool(item.get("long") or _DATE_HINT.search(item.get("text", ""))))
+            row["structured"] += len(item.get("structured", []))
+            machine_readable.extend(item.pop("structured", []))
+            item["audit"] = row
             if src.get("city"):
                 item["text"] = f"(Город площадки: {src['city']})\n" + item["text"]
         pool[src.get("region", default)].append(items)
@@ -865,7 +947,19 @@ def collect(fast=False):
         for (kind, src), rows in zip(sites, results):
             web_ok += enqueue(src, rows, "world" if kind == "rss" else "ru")
     report(f"Прочитано каналов {tg_ok}/{len(channels)}, страниц и лент {web_ok}/{len(sites)}")
-    total = direct + process_queue(pool, state, master)
+    structured = merge(master, machine_readable)
+    report(f"Из разметки сайтов добавлено {structured}")
+    total = direct + structured + process_queue(pool, state, master)
+    if not _quick:
+        previous = load_json(DATA / "collection.json", {}).get("sources", {})
+        for name, row in audit.items():
+            row["failures"] = 0 if row["status"] == "ok" else previous.get(name, {}).get("failures", 0) + 1
+        save_json(DATA / "collection.json", {"checked": dt.datetime.now(dt.timezone.utc).isoformat(),
+                  "new": total, "sources": audit})
+        unavailable = len(audit) - tg_ok - web_ok
+        report(f"Источников {len(audit)}, недоступны или без читаемой страницы {unavailable}. Подробности в data/collection.json.")
+        if not tg_ok or not web_ok:
+            log("::warning::Целая группа источников не ответила")
     cand = state.setdefault("candidates", {})
     rejected = set(x.lower() for x in state.setdefault("rejected", []))
     for u, n in discovered.items():
