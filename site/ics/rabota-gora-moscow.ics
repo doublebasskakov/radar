@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rabota-gora-moscow@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20270122T170000Z
+DTEND:20270122T190000Z
+SUMMARY:Работа горя
+LOCATION:Док индастриал\, 1-я ул. Энтузиастов\
+ , д. 3\, стр. 2\, Москва
+DESCRIPTION:Показ из репертуара независимого
+  документального театра Театр.doc.\n\nhttps://w
+ ww.teatrdoc.ru/schedule/1334/
+URL:https://doublebasskakov.github.io/radar/#e=rabota-gora-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Работа горя
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

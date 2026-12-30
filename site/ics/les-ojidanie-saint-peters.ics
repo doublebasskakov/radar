@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:les-ojidanie-saint-peters@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20270217T163000Z
+DTEND:20270217T183000Z
+SUMMARY:Лес. Ожидание
+LOCATION:Театр Поколений\, Курляндская\, 49\, С
+ анкт-Петербург
+DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/le
+ s-ozhidanie-248778/
+URL:https://doublebasskakov.github.io/radar/#e=les-ojidanie-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Лес. Ожидание
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

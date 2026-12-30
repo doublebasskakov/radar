@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tacki-moscow@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20270117T160000Z
+DTEND:20270117T180000Z
+SUMMARY:Тачки
+LOCATION:Док индастриал\, 1-я ул. Энтузиастов\
+ , д. 3\, стр. 2\, Москва
+DESCRIPTION:Показ из репертуара независимого
+  документального театра Театр.doc.\n\nhttps://w
+ ww.teatrdoc.ru/schedule/1444/
+URL:https://doublebasskakov.github.io/radar/#e=tacki-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Тачки
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

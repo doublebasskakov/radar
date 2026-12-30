@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:zahodit-android-v-bar-moscow@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20270108T160000Z
+DTEND:20270108T180000Z
+SUMMARY:Заходит андроид в бар
+LOCATION:Док индастриал\, 1-я ул. Энтузиастов\
+ , д. 3\, стр. 2\, Москва
+DESCRIPTION:Показ из репертуара независимого
+  документального театра Театр.doc.\n\nhttps://w
+ ww.teatrdoc.ru/schedule/1284/
+URL:https://doublebasskakov.github.io/radar/#e=zahodit-android-v-bar-mosc
+ ow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Заходит андроид в бар
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

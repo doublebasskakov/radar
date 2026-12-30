@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:poh-v-ojidanii-cuda-moscow@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20261230T170000Z
+DTEND:20261230T190000Z
+SUMMARY:ПОХ. В ОЖИДАНИИ ЧУДА
+LOCATION:Док на Лесной\, ул. Лесная\, д. 59\, стр.
+  1\, Москва
+DESCRIPTION:Показ из репертуара независимого
+  документального театра Театр.doc.\n\nhttps://w
+ ww.teatrdoc.ru/schedule/1465/
+URL:https://doublebasskakov.github.io/radar/#e=poh-v-ojidanii-cuda-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ПОХ. В ОЖИДАНИИ ЧУДА
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

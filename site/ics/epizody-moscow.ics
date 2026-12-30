@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:epizody-moscow@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20270123T160000Z
+DTEND:20270123T180000Z
+SUMMARY:Эпизоды
+LOCATION:Док индастриал\, 1-я ул. Энтузиастов\
+ , д. 3\, стр. 2\, Москва
+DESCRIPTION:Показ из репертуара независимого
+  документального театра Театр.doc.\n\nhttps://w
+ ww.teatrdoc.ru/schedule/1421/
+URL:https://doublebasskakov.github.io/radar/#e=epizody-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Эпизоды
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vyhod-moscow@afisha-art
+DTSTAMP:20261230T150235Z
+DTSTART:20270105T170000Z
+DTEND:20270105T190000Z
+SUMMARY:Выход
+LOCATION:Док на Лесной\, ул. Лесная\, д. 59\, стр.
+  1\, Москва
+DESCRIPTION:Показ из репертуара независимого
+  документального театра Театр.doc.\n\nhttps://w
+ ww.teatrdoc.ru/schedule/1441/
+URL:https://doublebasskakov.github.io/radar/#e=vyhod-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Выход
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
