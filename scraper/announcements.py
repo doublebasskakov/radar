@@ -14,7 +14,11 @@ else:
 
 MONTHS = ("янв фев мар апр мая июн июл авг сен окт ноя дек".split(),
           "jan feb mar apr may jun jul aug sep oct nov dec".split())
-M = "(?:" + "|".join(MONTHS[0]+MONTHS[1]) + r")\w*\.?"
+M = (r"(?:янв(?:ар[ьяе])?|фев(?:рал[ьяе])?|мар(?:т[ае]?)?|апр(?:ел[ьяе])?|ма[йяе]|июн[ьяе]?|июл[ьяе]?|"
+     r"авг(?:уст[ае]?)?|сен(?:т(?:ябр[ьяе])?)?|окт(?:ябр[ьяе])?|ноя(?:бр[ьяе])?|дек(?:абр[ьяе])?|"
+     r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|"
+     r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b\.?")
+DATE_PREFIX = re.compile(r"(?<![\d:./])(?:\d{1,2}\s*(?:,|и\b|and\b|[-–—])\s*){1,8}$", re.I)
 DATES = re.compile(
     r"(?<!\d)(?:(20\d\d)-(\d\d)-(\d\d)\b|"
     r"(\d{1,2})\s+Word(?:\s*,?\s*(20\d\d)\b)?|"
@@ -31,13 +35,19 @@ TEMPORAL = re.compile(r"до конца|до середины|сегодня|з�
 
 def month_number(s):
     prefix = s[:3].lower()
+    if prefix in {"май", "мае"}:
+        return 5
     return next(row.index(prefix)+1 for row in MONTHS if prefix in row)
 
 
 def dates(text, posted):
     """Дата публикации служит точкой отсчёта для относительных дат и рубежа года."""
     result = []
+    # Сохраняем координаты совпадений, но не принимаем часть URL за дату события.
+    text = re.sub(r"https?://\S+", lambda m: " " * len(m[0]), text, flags=re.I)
+    prev_end = 0
     for match in DATES.finditer(text):
+        previous, prev_end = prev_end, match.end()
         y, m, d, rd, rm, ry, em, ed, ey, nd, nm, ny, relative = match.groups()
         try:
             if relative:
@@ -53,10 +63,17 @@ def dates(text, posted):
             if not year:
                 if not posted:
                     continue
-                year = posted.year + int(posted.month >= 11 and month <= 2)
+                year = posted.year + int(posted.month >= 11 and month <= 3)
             elif len(year) == 2:
                 year = 2000 + int(year)
-            result.append((dt.date(int(year), month, day), match))
+            date = dt.date(int(year), month, day)
+            if rd and (prefix := DATE_PREFIX.search(text, previous, match.start())):
+                for token in re.compile(r"\d{1,2}").finditer(text, prefix.start(), prefix.end()):
+                    try:
+                        result.append((date.replace(day=int(token[0])), token))
+                    except ValueError:
+                        continue
+            result.append((date, match))
         except (ValueError, StopIteration):
             continue
     return result
