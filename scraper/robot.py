@@ -178,11 +178,11 @@ def _quality(e):
             e.get("importance", 3), len(e.get("desc") or ""))
 
 
-def dedupe(master):
+def dedupe(master, *, exhibitions=False):
     """Сливает дубликаты: оставляет лучшую карточку, дописывает в неё недостающие поля."""
     out, removed = [], 0
     for e in sorted(master, key=_quality, reverse=True):
-        twin = next((k for k in out if same_event(k, e)), None)
+        twin = next((k for k in out if same_event(k, e) or (exhibitions and same_exhibition(k, e))), None)
         if twin is None:
             out.append(e)
             continue
@@ -235,8 +235,15 @@ _ART_FOCUS = re.compile(
     r"new music|field recording|live electronics|postdramatic|expanded cinema", re.I)
 
 
+_METHOD = re.compile(
+    r"инсталляц|видеоарт|перформанс|саунд[ -]?арт|нейросетев|медиахудож|партитур|"
+    r"междисциплин|эксперимент|цифровое искусство|новой музыки|(?:Кейдж|Лахенман|Ксенакис|Булез)\b|"
+    r"installation|performance art|experimental|new music|sound art|video art", re.I)
+
+
 def fits_art_focus(ev):
-    if ev.get("_art_evidence"):
+    evidence = ev.get("_art_evidence") or ""
+    if isinstance(evidence, str) and (_ART_FOCUS.search(evidence) or _METHOD.search(evidence)):
         return True
     text = " ".join(str(ev.get(k) or "") for k in ("title", "title_en", "desc", "desc_en", "who", "festival"))
     return bool(_ART_FOCUS.search(text))
@@ -244,7 +251,9 @@ def fits_art_focus(ev):
 
 def outside_scope(ev):
     titles = [str(ev.get(k) or "") for k in ("title", "title_en")]
-    return any(_WELLNESS.search(title) or _MEDITATION_TITLE.search(title) for title in titles)
+    return any(_WELLNESS.search(title) or _MEDITATION_TITLE.search(title) or re.search(
+        r"^(?:новогодний базар|[её]лочный базар|терапевтическая группа|christmas market)\b", title, re.I)
+        for title in titles)
 
 
 def event_dates(ev):
@@ -347,7 +356,8 @@ def fetch_telegram(username, seen, discovered=None):
         pid = w.get("data-post")  # "username/123"
         if not pid:
             continue
-        key = "tg:" + pid
+        # Перечитываем доступные за 21 день анонсы старого парсера один раз.
+        key = "tg:v2:" + pid
         if key in seen:
             continue
         t = w.select_one(".tgme_widget_message_date time")
@@ -467,13 +477,14 @@ def cloudflare_text(prompt):
     global _paused
     # Оставляем запас на второй сбор и уточнение времени.
     budget = 3900 if os.environ.get("UPDATE_SCHEDULE") != "43 9 * * *" else 750
-    if _paused or cf_cost() >= budget or (_quick and _cf_usage["requests"] >= 5):
+    if _paused or cf_cost() + 100 * _cf_usage["unreported"] >= budget or (_quick and _cf_usage["requests"] >= 5):
         _paused = True
         raise ModelPaused("лимит текущего запуска")
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
     if not re.fullmatch(r"[a-fA-F0-9]{32}", account) or not token:
-        raise RuntimeError("Для Workers AI нужны CLOUDFLARE_ACCOUNT_ID и CLOUDFLARE_API_TOKEN")
+        _paused = True
+        raise ModelPaused("Для Workers AI нужны CLOUDFLARE_ACCOUNT_ID и CLOUDFLARE_API_TOKEN")
     _cf_usage["requests"] += 1
     response = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CF_MODEL}",
         headers={"Authorization": f"Bearer {token}"}, timeout=(10, 150),
@@ -483,6 +494,11 @@ def cloudflare_text(prompt):
         raise ModelPaused(f"Workers AI HTTP {response.status_code}, проверьте доступ и лимит")
     response.raise_for_status()
     result = response.json()["result"]
+    if isinstance(result, list):
+        _cf_usage["unreported"] += 1
+        return json.dumps(result, ensure_ascii=False)
+    if not isinstance(result, dict):
+        raise ValueError("Неизвестный ответ Workers AI")
     usage = result.get("usage") or {}
     if "prompt_tokens" in usage and "completion_tokens" in usage:
         for field in ("prompt_tokens", "completion_tokens"):
@@ -638,6 +654,8 @@ def extract(items, region, done=None, stats=None):
                 stats["неполные данные"] += 1
                 continue
             if not valid(ev):
+                if current_event(ev) and not outside_scope(ev):
+                    retry.add(idx)
                 stats["вне срока или темы"] += 1
                 continue
             events.append(ev)
@@ -669,15 +687,29 @@ def valid(ev):
 
 
 def same_exhibition(a, b):
+    """Сверяем интервалы выставок. Отдельные сеансы и гастроли сохраняются."""
     if a.get("city") != b.get("city") or not {a.get("cat"), b.get("cat")} <= {"gallery", "media", "soundart"}:
         return False
-    if not (a.get("end") and b.get("end")):
+    if not (a.get("end") and b.get("end") and a.get("start") and b.get("start")):
         return False
-    if not a.get("start") or not b.get("start") or a["start"] > b["end"] or b["start"] > a["end"]:
+    first, last = max(a["start"], b["start"]), min(a["end"], b["end"])
+    if not all(pdate(e[k]) for e in (a, b) for k in ("start", "end")) or (pdate(last) - pdate(first)).days < 7:
         return False
+
     def name(ev):
-        return norm_title(re.sub(r"^\s*(?:выставка|проект)\s+|\bи\b", "", ev["title"], flags=re.I))
-    return len(name(a)) >= 8 and name(a) == name(b)
+        title = re.sub(r"^\s*(?:выставка|проект)\s+|\bи\b", "", ev["title"], flags=re.I)
+        return re.sub(r"[^a-zа-я0-9]+", "", title.lower().replace("ё", "е"))
+
+    if not name(a) or name(a) != name(b):
+        return False
+    # Для коротких названий проверяем также галерею в описании принимающей площадки.
+    def venue_in(x, y):
+        venue = re.sub(r"^галерея\s+", "", x.get("venue") or "", flags=re.I).strip("«» ")
+        return len(venue) >= 3 and bool(re.search(r"(?<!\w)" + re.escape(venue) + r"(?!\w)",
+            (y.get("venue") or "") + " " + (y.get("desc") or ""), re.I))
+
+    return (venue_in(a, b) or venue_in(b, a) or
+            (len(name(a)) >= 12 and abs((pdate(a["end"]) - pdate(b["end"])).days) <= 2))
 
 
 def merge(master, new):
@@ -685,7 +717,9 @@ def merge(master, new):
     for ev in new:
         if not valid(ev):
             continue
-        old = next((x for x in master if same_event(x, ev) or same_exhibition(x, ev)), None)
+        old = next((x for x in master if same_event(x, ev) or same_exhibition(x, ev)
+                    or (ev.get("srcName") == "Московская консерватория" and x.get("src") == ev.get("src")
+                        and x.get("start") == ev.get("start") and x.get("time") == ev.get("time"))), None)
         if old is not None:
             if ev.get("_art_evidence"):
                 old["_art_evidence"] = ev["_art_evidence"]
@@ -959,6 +993,8 @@ Keep proper names (venues, artists) transliterated as they are commonly written 
 def translate_missing(master, limit=120):
     todo = [e for e in master if not e.get("desc_en") or not e.get("title_en")][:limit]
     for i in range(0, len(todo), 25):
+        if _paused:
+            break
         chunk = todo[i:i + 25]
         items = json.dumps({e["id"]: {"title": e["title"], "desc": e.get("desc", ""), "city": e.get("city"),
                                       "country": e.get("country")} for e in chunk}, ensure_ascii=False)
@@ -1030,14 +1066,16 @@ def fill_times(master, limit=72):
         try:
             res = json.loads(m.group(0)) if m else {}
         except ValueError:
-            res = {}
+            continue
         for e in chunk:
+            if not isinstance(res, dict) or not isinstance(res.get(e["id"]), dict):
+                continue
             tried.add(e["id"])
-            r = res.get(e["id"]) or {}
+            r = res[e["id"]]
             tm = r.get("time")
             if isinstance(tm, str) and re.fullmatch(r"\d{1,2}:\d{2}", tm.strip()):
                 e["time"] = tm.strip().zfill(5); n += 1
-                tms = {d: t for d, t in (r.get("times") or {}).items()
+                tms = {d: t for d, t in (r["times"] if isinstance(r.get("times"), dict) else {}).items()
                        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d)) and re.fullmatch(r"\d{1,2}:\d{2}", str(t))}
                 if tms:
                     e["times"] = {d: t.zfill(5) for d, t in tms.items()}
@@ -1076,11 +1114,10 @@ def expand_festivals(master, limit=8):
         except Exception as ex:
             log("  ! программа:", ex)
             break
-        m = re.search(r"\[.*\]", text, re.S)
         try:
-            subs = json.loads(m.group(0)) if m else []
+            subs = parse_events(text)
         except ValueError:
-            subs = []
+            continue
         tried.add(parent["id"])
         kids = []
         first, last = event_dates(parent)
@@ -1121,6 +1158,14 @@ def build():
             master.append(ev)
     for ev in master:
         normalize_stage_city(ev)
+        if ev.get("time") == "null":
+            ev["time"] = None
+        if ev.get("srcName") == "Московская консерватория" and ev.get("title") == ev.get("who"):
+            description = (ev.get("desc") or "").strip()
+            if description and len(description) <= 135:
+                ev["title"] = description
+            elif not description:
+                ev["desc"] = "Программа концерта уточняется."
     for ev in master:                      # клубная электроника и саунд-арт — свои рубрики
         if ev.get("cat") == "music" and is_club(ev):
             ev["cat"] = "club"
@@ -1152,6 +1197,9 @@ def build():
         elif not fits_art_focus(ev):
             continue
         live.append(ev)
+    # Сопоставляем только видимые карточки после применения редакторских поправок.
+    live = [dict(ev) for ev in live]
+    dedupe(live, exhibitions=True)
     if os.environ.get("AFISHA_IMAGES", "1") == "1":
         fetch_images(live)
     save_json(EVENTS_FILE, master)  # запоминаем noimg/img
