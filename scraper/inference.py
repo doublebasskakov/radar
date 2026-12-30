@@ -97,7 +97,7 @@ def options(item):
 
 def start_times(text):
     return {f"{int(m[1]):02d}:{m[2]}" for m in a.CLOCK.finditer(text)
-            if not re.search(r"(?:[-–—]|\bдо|\buntil|\bto|\bконец|\bокончание)\s*:?\s*$", text[:m.start()], re.I)}
+            if not re.search(r"(?:\d:\d\d\s*[-–—]|\bдо|\buntil|\bto|\bконец|\bокончание)\s*:?\s*$", text[:m.start()], re.I)}
 
 
 def infer(client, item, compact=False):
@@ -228,6 +228,29 @@ def location(item, source, venue, city):
                         country_en=country, region="world", tz=zone)
 
 
+def same_session(item, text, day, clock):
+    """Время другого показа или уже прошедшего вернисажа не переносим."""
+    facts = a.dates(text, r.pdate(item.get("date")))
+    if len({date for date, _ in facts}) <= 1:
+        return True
+    for token in a.CLOCK.finditer(text):
+        if token[0].zfill(5) != clock:
+            continue
+        earlier = [(date, match) for date, match in facts if match.end() <= token.start()]
+        if earlier and earlier[-1][0].isoformat() == day:
+            return True
+    return False
+
+
+def event_kind(cat, title, text):
+    if cat in {"performance", "music", "club"}:
+        if re.search(r"вечеринк|club night|диджей-сет|DJ[- ]сет|\bтехно\b", text, re.I):
+            return "club"
+        if re.search(r"концерт[еа]?\s*[«“\"]?\s*" + re.escape(title), text, re.I):
+            return "music"
+    return cat
+
+
 def verify(item, fields, single_program=False):
     title, cat, venue, city, day, clock, quote = [s.strip() for s in fields]
     text = " ".join(re.sub(r"^\(Город площадки:[^\n]*\)\s*", "", item["text"]).split())
@@ -258,6 +281,12 @@ def verify(item, fields, single_program=False):
     if clock and clock.zfill(5) not in clocks:
         return
     clock = clock.zfill(5) if clock else None
+    if clock and not single_program and not same_session(item, text, day, clock):
+        if cat in {"gallery", "media", "fair", "biennial"}:
+            clock = None
+        else:
+            return
+    cat = event_kind(cat, title, text)
     if cat not in {"gallery", "media", "biennial", "fair"} and not clock:
         return
     if len(choices) > 1 and not single_program:
@@ -316,6 +345,25 @@ def structured(item):
     return rows
 
 
+def missing_fact(item, status):
+    if status == "retry":
+        return "model_error"
+    if status == "partial":
+        return "partial"
+    text = item["text"]
+    if a.NO_SHOW.search(text) or a.CALL.search(text):
+        return "change_or_open_call"
+    if not options(item):
+        return "no_confirmed_start"
+    if not (a.PROGRAM.search(text) or a.DETAIL.search(text)):
+        return "no_event_signal"
+    if not (r._ART_FOCUS.search(text) or r._METHOD.search(text)):
+        return "no_art_signal"
+    if not start_times(text) and not re.search(r"выставк|инсталляц|экспозиц|exhibition|installation|biennial", text, re.I):
+        return "no_confirmed_time"
+    return "unverified_fields"
+
+
 def combine():
     rows = json.loads(QUEUE.read_text())
     digest = local_api.snapshot(rows)
@@ -339,6 +387,7 @@ def combine():
     summary = r.load_json(r.DATA / "collection.json", {})
     counts, decisions, remaining = Counter(), {}, []
     awaiting = {"partial", "insufficient_evidence", "retry"}
+    reasons = Counter()
     additions = 0
     for item in rows:
         kid = local_api.identity(item["key"])
@@ -365,6 +414,7 @@ def combine():
                 print("Прошёл проверки", kid, len(found))
         if status in awaiting:
             remaining.append(item)
+            reasons[missing_fact(item, status)] += 1
             if re.fullmatch(r"https://t\.me/[A-Za-z0-9_]+/\d+", item["url"]):
                 print("Повторная сверка", item["url"])
         else:
@@ -376,9 +426,10 @@ def combine():
     report = dict(checked=a.dt.datetime.now(a.dt.timezone.utc).isoformat(), model=MODEL, revision=REV,
                   snapshot=digest, content=content, received=len(rows), analyzed=len(results)+len(reused),
                   fresh=len(results), reused=len(reused), pending=len(remaining),
-                  added=additions, decisions=counts)
+                  added=additions, decisions=counts, pending_reasons=reasons)
     r.report(f"Qwen — разобрано {len(results)+len(reused)} из {len(rows)} (новых ответов {len(results)}), добавлено {additions}, повторить {len(remaining)}")
     r.report(str(dict(counts)))
+    r.report(f"Причины дополнительной сверки — {dict(reasons)}")
     waiting_keys = {it["key"] for it in remaining}
     state["seen"] = [k for k in dict.fromkeys(state["seen"]) if k not in waiting_keys][-20000:]
     state["retry"] = sorted(set(state.get("retry", []))-set(state["seen"]))
