@@ -546,7 +546,91 @@ def grm(get):
                                tz="Europe/Paris", title=row["name"], title_en=row["name"], who="INA GRM", cat="music",
                                venue=row["location"]["name"], start=when.date().isoformat(), time=when.strftime("%H:%M"), end=None,
                                src=url, srcName="CENTQUATRE Paris", importance=4, tba=False, tg=False, press=False,
-                               desc="Программа электроакустической музыки INA GRM в Париже.", _art_evidence="INA GRM")
+                               desc="Программа электроакустической музыки INA GRM в Париже.", _art_evidence="Электроакустическая музыка INA GRM")
+
+
+EFLUX = "https://www.e-flux.com"
+# Сопоставление сразу двух полей защищает от одноимённых городов в разных странах.
+_PLACES = {
+    ("Seoul", "South Korea"): ("Сеул", "Южная Корея", "Asia/Seoul"),
+    ("Aspen", "United States"): ("Аспен", "США", "America/Denver"),
+    ("New York", "United States"): ("Нью-Йорк", "США", "America/New_York"),
+    ("Los Angeles", "United States"): ("Лос-Анджелес", "США", "America/Los_Angeles"),
+    ("Milan", "Italy"): ("Милан", "Италия", "Europe/Rome"),
+    ("Rome", "Italy"): ("Рим", "Италия", "Europe/Rome"),
+    ("Venice", "Italy"): ("Венеция", "Италия", "Europe/Rome"),
+    ("Berlin", "Germany"): ("Берлин", "Германия", "Europe/Berlin"),
+    ("Munich", "Germany"): ("Мюнхен", "Германия", "Europe/Berlin"),
+    ("London", "United Kingdom"): ("Лондон", "Великобритания", "Europe/London"),
+    ("Paris", "France"): ("Париж", "Франция", "Europe/Paris"),
+    ("Amsterdam", "Netherlands"): ("Амстердам", "Нидерланды", "Europe/Amsterdam"),
+    ("Brussels", "Belgium"): ("Брюссель", "Бельгия", "Europe/Brussels"),
+    ("Vienna", "Austria"): ("Вена", "Австрия", "Europe/Vienna"),
+    ("Tokyo", "Japan"): ("Токио", "Япония", "Asia/Tokyo"),
+    ("Hong Kong", "China"): ("Гонконг", "Китай", "Asia/Hong_Kong"),
+    ("Barcelona", "Spain"): ("Барселона", "Испания", "Europe/Madrid"),
+    ("Madrid", "Spain"): ("Мадрид", "Испания", "Europe/Madrid"),
+}
+
+
+def announcement(row, url):
+    if row.get("@type") != "Event" or row.get("url", url).rstrip("/") != url.rstrip("/"):
+        return
+    if row.get("eventStatus") and not row["eventStatus"].endswith("EventScheduled"):
+        return
+    start, end = (dt.date.fromisoformat(row[k]) for k in ("startDate", "endDate"))
+    location = row["location"]
+    address = location["address"]
+    city = address["addressLocality"].strip()
+    country = (address.get("addressCountry") or address.get("addressRegion") or "").strip()
+    if country in ("USA", "US", "United States of America"):
+        country = "United States"
+    if (city, country) not in _PLACES or start > end or not location.get("name"):
+        return
+    ru_city, ru_country, zone = _PLACES[city, country]
+    title = row["name"].strip()
+    desc = BeautifulSoup(row.get("description") or "", "html.parser").get_text(" ", strip=True)
+    if not re.search(r"exhibition|installation|bienni?ale|biennial|retrospective", desc, re.I) or re.search(
+            r"open call|deadline|applications?|fellowship|residency|symposium|call for", desc, re.I):
+        return
+    evidence = re.search(r"sound art|sound installation|media art|video art|site.specific|conceptual|experimental|interdisciplinary|digital art|light installation|contemporary art\b(?! museum| center| centre)", desc, re.I)
+    if not evidence:
+        return
+    cat = "gallery"
+    if re.search(r"sound art|sound installation", desc, re.I):
+        cat = "soundart"
+    elif re.search(r"video art|media art|digital art|light installation", desc, re.I):
+        cat = "media"
+    elif re.search(r"biennale|biennial", title, re.I):
+        cat = "biennial"
+    return dict(title=title, title_en=title, city=ru_city, city_en=city, country=ru_country,
+                country_en=country, venue=location["name"], region="world", tz=zone, cat=cat,
+                start=start.isoformat(), end=end.isoformat(), time=None, importance=3, src=url,
+                srcName="e-flux", desc="", desc_en=desc[:420], _art_evidence=evidence.group())
+
+
+def eflux(get):
+    archive = BeautifulSoup(get(EFLUX + "/archive").content, "html.parser")
+    links = dict.fromkeys(a["href"] for a in archive.select("a[href]")
+                          if re.fullmatch(r"/announcements/\d+/[\w-]+/?", a["href"]))
+    failures = 0
+    for path in list(links)[:18]:
+        url = EFLUX + path
+        try:
+            soup = BeautifulSoup(get(url).content, "html.parser")
+        except requests.RequestException:
+            failures += 1
+            if failures >= 2:
+                raise
+            continue
+        for tag in soup.select('script[type="application/ld+json"]'):
+            try:
+                for row in json.loads(tag.get_text()).get("@graph", []):
+                    event = announcement(row, url)
+                    if event:
+                        yield event
+            except (TypeError, KeyError, ValueError, AttributeError):
+                continue
 
 
 def read_feeds(headers, report):
@@ -573,6 +657,6 @@ def read_feeds(headers, report):
 
     # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm)):
+        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm, eflux)):
             yield from rows
     yield from read(digest)  # Используем уже прочитанные страницы консерватории.
