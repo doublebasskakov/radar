@@ -364,7 +364,8 @@ def missing_fact(item, status):
     return "unverified_fields"
 
 
-def combine():
+def combine(*, research=False):
+    from . import evidence
     rows = json.loads(QUEUE.read_text())
     digest = local_api.snapshot(rows)
     content = content_digest(rows)
@@ -389,10 +390,12 @@ def combine():
     awaiting = {"partial", "insufficient_evidence", "retry"}
     reasons = Counter()
     additions = 0
+    # Ранее классифицированный текст всё равно сверяем с актуальной программой.
+    candidates, audit = evidence.recover(rows, master, missing_fact) if research else ({}, {})
     for item in rows:
         kid = local_api.identity(item["key"])
         answers = results.get(kid)
-        exact = structured(item)
+        exact = candidates.get(kid) or structured(item)
         if kid in reused:
             status = reused[kid]
             if exact:
@@ -412,6 +415,19 @@ def combine():
             additions += added
             if found:
                 print("Прошёл проверки", kid, len(found))
+        if kid in audit:
+            record = audit[kid]
+            if kid in candidates and status != "retry":
+                record["state"] = status
+                record["added"] = added
+                record["cards"] = [dict(title=c["title"], start=c["start"], time=c.get("time"), city=c["city"]) for c in exact]
+            elif record.get("known") and status == "insufficient_evidence":
+                # Однозначная ссылка на одну уже опубликованную выставку. Дайджест остаётся на проверке.
+                dates = {d for d, _ in a.dates(item["text"], r.pdate(item.get("date"))) if d >= r.TODAY}
+                if len(record["known"]) == 1 and len(dates) == 1 and len(a.CLOCK.findall(item["text"])) <= 1:
+                    known = next((c for c in master if c.get("id") == record["known"][0]), None)
+                    if known and known.get("end") == next(iter(dates)).isoformat() and not a.CLOCK.search(item["text"]):
+                        status = record["state"] = "existing"
         if status in awaiting:
             remaining.append(item)
             reasons[missing_fact(item, status)] += 1
@@ -434,6 +450,7 @@ def combine():
     state["seen"] = [k for k in dict.fromkeys(state["seen"]) if k not in waiting_keys][-20000:]
     state["retry"] = sorted(set(state.get("retry", []))-set(state["seen"]))
     summary.update(pending=len(remaining), second_pass=report)
+    evidence.report(audit)
     r.save_json(r.DATA / "collection.json", summary)
     saved = {local_api.identity(it["key"]): fingerprint(it) for it in remaining}
     r.save_json(r.DATA / "inference.json", dict(report, outcomes=decisions, fingerprints=saved))
@@ -448,4 +465,4 @@ if __name__ == "__main__":
     elif sys.argv[1] == "prepare":
         prepare()
     elif sys.argv[1] == "merge":
-        combine()
+        combine(research=True)
