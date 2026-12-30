@@ -242,3 +242,51 @@ def test_limit_stops_following_batches_without_ack(monkeypatch):
     state = {"seen": [], "pages": {}}
     assert robot.process_queue({"ru": [rows]}, state, []) == 0
     assert calls == [1] and state["seen"] == []
+
+
+def test_venue_schedule_does_not_invent_show_days():
+    from scraper.direct_feeds import schedule_event
+    row = {"Type": "Performance", "Name": "Мотылек", "Url": "/performance/show/#tracking",
+           "Notice": {"Place": {"Url": "/spb/theatre/black-box/", "Name": "Black Box"}},
+           "ScheduleInfo": {"TimeZoneOffset": "+03:00", "MinScheduleDate": "2027-01-23T19:00:00",
+                            "MaxScheduleDate": "2027-02-27T17:00:00"},
+           "Genres": {"Links": [{"ShortName": "contemp_dance", "Name": "Современный танец"}]}}
+    assert schedule_event(row, "msk") is None
+    assert schedule_event(dict(row, IsItemFromAnotherCity=True), "spb") is None
+    show = schedule_event(row, "spb")
+    assert robot.valid(show) and show["start"] == "2027-01-23" and show["time"] == "19:00"
+    assert show["city"] == "Санкт-Петербург" and show["end"] is None
+    assert "#" not in show["src"]
+
+
+def test_structured_calendar_checks_location_status_and_topic():
+    import json
+    src = {"city": "Москва", "region": "ru", "url": "https://example.org/program"}
+    event = {"@type": "MusicEvent", "name": "Электроакустическая музыка", "url": "/show",
+             "location": {"name": "Зал", "address": {"addressLocality": "Москва"}},
+             "startDate": "2027-02-20T20:00:00+03:00", "eventStatus": "https://schema.org/EventScheduled"}
+    def parse(row):
+        data = json.dumps({"@graph": [row]})
+        return list(robot.structured_events('<script type="application/ld+json">' + data + '</script>', src))
+    rows = parse(event)
+    assert len(rows) == 1 and robot.valid(rows[0]) and rows[0]["time"] == "20:00"
+    assert not parse(dict(event, eventStatus="EventCancelled"))
+    assert not parse(dict(event, name="Классическая музыка"))
+    assert not parse(dict(event, url="https://other.invalid/"))
+    src["city"] = "Казань"
+    assert not parse(event)
+
+
+def test_compact_feed_calendar_matches_legacy(tmp_path, monkeypatch):
+    import urllib.parse
+    monkeypatch.setattr(robot, "SITE", tmp_path / "site")
+    monkeypatch.setattr(robot, "EVENTS_FILE", tmp_path / "events.json")
+    monkeypatch.setenv("AFISHA_IMAGES", "0")
+    monkeypatch.setattr(robot, "editor_rules", lambda: {"events": [], "pin": [], "hide": [], "reviewed": {}})
+    robot.save_json(robot.EVENTS_FILE, [{"id": "test-show", "title": "Новая музыка", "region": "ru", "city": "Москва",
+                       "cat": "music", "start": "2027-01-13", "time": "19:00", "src": "https://example.org/"}])
+    robot.build()
+    old = robot.load_json(robot.SITE / "data/events.json", {})["events"][0]
+    new = robot.load_json(robot.SITE / "data/listings.json", {})["events"][0]
+    assert new["id"] == old["id"] and "gcal" not in new
+    assert new["calDates"] == urllib.parse.parse_qs(urllib.parse.urlsplit(old["gcal"]).query)["dates"][0]
