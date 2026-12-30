@@ -22,8 +22,8 @@ permissions:
   id-token: write
 
 concurrency:
-  # правки сайта (push) публикуются сразу и не ждут долгого сбора
-  group: afisha-${{ (inputs.mode == 'api' && 'api') || (github.event_name == 'push' && 'publish') || 'collect' }}
+  # Сайт, бот и календари публикуются из одной версии базы. Параллельное слияние JSON недопустимо.
+  group: afisha-${{ inputs.mode == 'api' && 'api' || 'update' }}
   cancel-in-progress: false
 
 jobs:
@@ -52,6 +52,7 @@ jobs:
       generated: ${{ steps.manifest.outputs.generated }}
     steps:
       - uses: actions/checkout@v5
+        with: {ref: main}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
       - run: python -m pip install -r requirements.txt pytest==8.4.2
@@ -101,13 +102,18 @@ jobs:
         run: |
           git config user.name "afisha-robot"
           git config user.email "afisha-robot@users.noreply.github.com"
+          # Обновляем только незатронутые файлы. При конфликте с правкой данных останавливаем публикацию.
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
+            git merge --ff-only FETCH_HEAD
+            python -m pytest -q
+            node --check site/app.js
+            node --check site/sw.js
+          fi
+          jq -e --slurpfile legacy site/data/events.json '.count == (.events | length) and .count == ($legacy[0].events | length) and .count == (.events | map(.id) | unique | length) and (.events | map(.id)) == ($legacy[0].events | map(.id))' site/data/listings.json >/dev/null
           git add -A data site
           git diff --cached --quiet || git commit -m "Обновление афиши $(date -u +%F)"
-          for attempt in 1 2 3; do
-            if git push; then exit 0; fi
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            git pull --rebase -X theirs || { git rebase --abort; git pull --no-rebase -X ours; }
-          done
+          git push origin HEAD:main
 
       - uses: actions/configure-pages@v5
       - name: Выбрать имя пакета
