@@ -680,6 +680,68 @@ def eflux(get):
                 continue
 
 
+WINZAVOD = "https://winzavod.ru/calendar/exhibitions/"
+
+
+def winzavod_event(item, page, url):
+    """Сверка с календарём ЦСИ. Год начала всегда берём из полной даты API."""
+    dates = item["dates"]
+    start = dt.datetime.fromisoformat(dates["start"]).date()
+    end = dt.datetime.fromisoformat(dates["end"]).date()
+    if not (0 < (end-start).days < 366):
+        return
+    title = item["title"].strip()
+    heading = page.select_one(".exhibition-type__name")
+    span = page.select_one(".exhibition-type__date")
+    point = page.select_one(".exhibition-type__point")
+    if not (heading and point and span and title and title.casefold() in heading.get_text(" ", strip=True).casefold()):
+        return
+    raw = " ".join(span.get_text(" ", strip=True).lower().split())
+    if not re.fullmatch(rf"0?{start.day} {MONTHS[start.month-1]}(?: {start.year})?\s*[-–—]\s*"
+                        rf"0?{end.day} {MONTHS[end.month-1]} {end.year}", raw):
+        return
+    venue = point.get_text(" ", strip=True)
+    body = " ".join(page.get_text(" ", strip=True).split()).split(heading.get_text(" ", strip=True), 1)[-1][:5500]
+    if re.search(r"дихроичн\w+ пл[её]нк", body, re.I) and re.search(r"зеркал", body, re.I):
+        detail = "Оптический эксперимент с зеркалами и дихроичной плёнкой. Цвет меняется при движении зрителя."
+    elif all(part in body.lower() for part in ("резиденци", "интервью", "дневник", "альманах", "фотоснимк")):
+        detail = "Междисциплинарное исследование. Художники соединяют фотографии, интервью и дневники в выставке и альманахе."
+    elif (signal := re.search(r"видеоарт|звуков\w+ инсталляц|медиаарт|генеративн\w+ график|цифров\w+ искусств", body, re.I)):
+        detail = next((s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if signal[0] in s and len(s) <= 310), "")
+        if not detail:
+            return
+    else:
+        return
+    who = ", ".join(x["title"] for x in (item.get("artists") or [])[:4])
+    return dict(MOSCOW, title=title, cat="gallery", who=who, venue=venue + ", ЦСИ Винзавод",
+                start=start.isoformat(), end=end.isoformat(), time=None, src=url, srcName="ЦСИ Винзавод",
+                desc=detail, _art_evidence=detail)
+
+
+def winzavod(get):
+    page = BeautifulSoup(get(WINZAVOD).content, "html.parser")
+    links = {a["href"].strip("/").split("/")[-1]: urljoin(WINZAVOD, a["href"]) for a in page.select('a[href]')
+             if re.fullmatch(r"/calendar/exhibitions/[a-z0-9_-]+/", a["href"])}
+    failures = 0
+    for item in get(EWERT).json()["items"]:
+        slug = (item.get("url") or "").rstrip("/").split("/")[-1]
+        if slug not in links or item.get("status") not in {"current", "last-chance", "upcoming"}:
+            continue
+        try:
+            if exhibition(item):  # already covered by the main map feed
+                continue
+            res = get(links[slug])
+            record = winzavod_event(item, BeautifulSoup(res.content, "html.parser"), links[slug])
+            if record:
+                yield record
+        except requests.RequestException:
+            failures += 1
+            if failures >= 2:
+                raise
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+
+
 def read_feeds(headers, report):
     cache = {}
 
@@ -704,6 +766,6 @@ def read_feeds(headers, report):
 
     # Площадки не ждут друг друга. Для сохранения стабильных id объединяем в порядке списка.
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm, eflux, biomechanics)):
+        for rows in pool.map(read, (afisha, new_stage, bdt, teatrdoc, exhibitions, conservatory, sound_museum, myth, ircam, ceam, philharmonic, grm, eflux, biomechanics, winzavod)):
             yield from rows
     yield from read(digest)  # Используем уже прочитанные страницы консерватории.
