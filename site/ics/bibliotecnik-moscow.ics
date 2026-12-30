@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bibliotecnik-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART:20270214T160000Z
+DTEND:20270214T180000Z
+SUMMARY:Библиотечник
+LOCATION:Театр на Трубной\, Неглинная\, 29\, ст
+ р. 1\, Москва
+DESCRIPTION:Перформанс.\n\nhttps://www.afisha.ru/performance/bi
+ bliotechnik-1005933/
+URL:https://doublebasskakov.github.io/radar/#e=bibliotecnik-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Библиотечник
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

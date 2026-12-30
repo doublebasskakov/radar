@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ceam-fantomy-roboty@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261113T130000Z
 DTEND:20261113T150000Z
 SUMMARY:Открытие: «Фантомы. Партитура для р
@@ -34,7 +34,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-as-the-world-gathers-saint-peters@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261113T080000Z
 DTEND:20261113T100000Z
 SUMMARY:Открытие: Выставка «Пока собираетс
@@ -58,7 +58,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lez-electricity-st-petersbur@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261115T130000Z
 DTEND:20261115T150000Z
 SUMMARY:Открытие: ЛЭЗ: Электричество
@@ -78,8 +78,31 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:interactive-exhibition-cultural-code-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART:20261115T090000Z
+DTEND:20261115T110000Z
+SUMMARY:Открытие: Интерактивная выставка «
+ Культурный КОД»
+LOCATION:Центр современного искусства М'АРС
+ \, Пушкарев пер.\, 5\, Москва
+DESCRIPTION:Пространство технологических эк
+ спериментов\, где посетители могут взаи
+ модействовать с объектами и наблюдать з
+ а творческими процессами.\n\nhttps://kudago.com/msk
+ /event/vyistavka-kulturnyij-kod-m-ars/
+URL:https://doublebasskakov.github.io/radar/#e=interactive-exhibition-cul
+ tural-code-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Интерактивная выставка
+  «Культурный КОД»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:aivazovsky-living-canvases-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261114T080000Z
 DTEND:20261114T100000Z
 SUMMARY:Открытие: Айвазовский. Ожившие поло
@@ -104,7 +127,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:multimedia-exhibition-the-mysterious-worlds-of-hieronymus-bo-moscow@a
  fisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261125T080000Z
 DTEND:20261125T100000Z
 SUMMARY:Открытие: Мультимедийная выставка 
@@ -128,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:frida-kahlo-unbroken-photo-exhibition-and-immersive-show-moscow@afish
  a-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261125T080000Z
 DTEND:20261125T100000Z
 SUMMARY:Открытие: Фотовыставка и иммерсивн
@@ -151,7 +174,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kandinsky-and-scriabin-hearing-color-and-seeing-sound-moscow@afisha-a
  rt
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Последний день: Кандинский и Скряби
@@ -177,7 +200,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:styles-and-movements-from-avant-garde-to-digital-art-moscow-2@afisha-
  art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Последний день: Выставка «Стили и н
@@ -202,7 +225,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:rad-slucai-nyh-socetanii-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Последний день: Ряд случайных сочет
@@ -227,7 +250,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-ma-space-between-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Последний день: Выставка «МА (間): ПР
@@ -251,7 +274,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:anna-kaz-mina-topografia-vidimogo-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Анна Казьмина. Топо
@@ -273,7 +296,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iz-materii-snovidenii-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Последний день: Из материи сновиден
@@ -294,7 +317,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:videoigry-afry-safik-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Видеоигры Афры Шафи
@@ -316,7 +339,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:msk-muzey-moskvy-reflections@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Последний день: Никола Мельников. REF
@@ -341,7 +364,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bardo-001-panterra-art-group-exhibition-nizhny-novgo@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: BARDO 001 — выставка ар
@@ -363,7 +386,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mou-sen@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: Моу Сэнь. Божествен
@@ -380,6 +403,176 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Последний день: Моу Сэнь. Божеств
  енная комедия
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mecta-prostranstvo-vozmojnogo-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Последний день: Мечта. Пространство
+  возможного
+LOCATION:Музей-заповедник «Горки Ленинские
+ »\, Ленинский р-н\, пос. Горки Ленинские\, 
+ Москва
+DESCRIPTION:Видео\, Фотография\, Живопись\, Инс
+ талляция\, Новые медиа\, Смешанные техни
+ ки\, Современное искусство.\n\nhttps://www.afisha.r
+ u/exhibition/mechta-prostranstvo-vozmozhnogo-1017256/
+URL:https://doublebasskakov.github.io/radar/#e=mecta-prostranstvo-vozmojn
+ ogo-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Мечта. Пространст
+ во возможного
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:laboratoria-cveta-2-0-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Открытие: Лаборатория цвета 2.0
+LOCATION:Центр цифрового искусства Внутри\, 
+ Новодмитровская\, 1\, стр. 4\, Хлебозавод №
+ 9\, пространство «Ангар»\, Москва
+DESCRIPTION:Видео\, Инсталляция\, Новые медиа\,
+  Перформанс\, Интерактивная\, Современно
+ е искусство.\n\nhttps://www.afisha.ru/exhibition/laboratoriya-c
+ veta-2-0-289397/
+URL:https://doublebasskakov.github.io/radar/#e=laboratoria-cveta-2-0-mosc
+ ow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Лаборатория цвета 2.0
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pergamskii-altar-glitc-vremen-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Открытие: Пергамский алтарь. Глитч 
+ времен
+LOCATION:Центр цифрового искусства Внутри\, 
+ Новодмитровская\, 1\, стр. 4\, Хлебозавод №
+ 9\, пространство «Ангар»\, Москва
+DESCRIPTION:Инсталляция\, Новые медиа\, Перфор
+ манс\, Интерактивная\, Современное искус
+ ство.\n\nhttps://www.afisha.ru/exhibition/pergamskiy-altar-glitch-vre
+ men-1005679/
+URL:https://doublebasskakov.github.io/radar/#e=pergamskii-altar-glitc-vre
+ men-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Пергамский алтарь. Глит
+ ч времен
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sens-evolucia-stihii-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Последний день: Сенс. Эволюция стих
+ ий
+LOCATION:Центр «Марс»\, Пушкарев пер.\, 5\, Мос
+ ква
+DESCRIPTION:Инсталляция\, Новые медиа\, Интера
+ ктивная\, Современное искусство.\n\nhttps://ww
+ w.afisha.ru/exhibition/sens-evolyuciya-stihiy-303804/
+URL:https://doublebasskakov.github.io/radar/#e=sens-evolucia-stihii-mosco
+ w
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Сенс. Эволюция ст
+ ихий
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:arkadii-ognev-metafiziceskie-kuby-saint-peters@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270119
+SUMMARY:Аркадий Огнев. Метафизические кубы
+LOCATION:Центр книги и графики\, Литейный пр
+ осп.\, 55\, Санкт-Петербург
+DESCRIPTION:Графика\, Новые медиа\, Смешанные 
+ техники\, Современное искусство.\n\nhttps://ww
+ w.afisha.ru/exhibition/arkadiy-ognev-metafizicheskie-kuby-1018182/
+URL:https://doublebasskakov.github.io/radar/#e=arkadii-ognev-metafizicesk
+ ie-kuby-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Аркадий Огнев. Метафизические ку
+ бы
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:klimt-i-van-gog-ojivsie-polotna-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Открытие: Климт и Ван Гог. Ожившие п
+ олотна
+LOCATION:Пространство «Люмьер-холл»\, Берсе
+ невский пер.\, 2\, стр. 1\, арт-кластер «Крас
+ ный Октябрь»\, Москва
+DESCRIPTION:Новые медиа\, Интерактивная\, Клас
+ сическое искусство.\n\nhttps://www.afisha.ru/exhibition/
+ klimt-i-van-gog-ozhivshie-polotna-1018412/
+URL:https://doublebasskakov.github.io/radar/#e=klimt-i-van-gog-ojivsie-po
+ lotna-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Климт и Ван Гог. Ожившие
+  полотна
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:virtual-naa-installacia-jives-lis-odnajdy-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Последний день: Виртуальная инстал
+ ляция «Живешь лишь однажды»
+LOCATION:Центр «Марс»\, Пушкарев пер.\, 5\, Мос
+ ква
+DESCRIPTION:Инсталляция\, Новые медиа\, Соврем
+ енное искусство.\n\nhttps://www.afisha.ru/exhibition/virtua
+ lnaya-installyaciya-zhivesh-lish-odnazhdy-262208/
+URL:https://doublebasskakov.github.io/radar/#e=virtual-naa-installacia-ji
+ ves-lis-odnajdy-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Виртуальная инст
+ алляция «Живешь лишь однажды»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:futurione-emotions-saint-peters@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Последний день: Futurione Emotions
+LOCATION:Пространство Futurione Emotions\, Ефимова\, 2
+ \, ТРЦ «Пик»\, 5 этаж\, Санкт-Петербург
+DESCRIPTION:Видео\, Инсталляция\, Перформанс\, 
+ Интерактивная.\n\nhttps://www.afisha.ru/exhibition/futurione
+ -emotions-1007743/
+URL:https://doublebasskakov.github.io/radar/#e=futurione-emotions-saint-p
+ eters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Futurione Emotions
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

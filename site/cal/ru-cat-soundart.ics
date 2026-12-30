@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:sound-installation-by-alina-gutkina-vladimir@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART:20261128T070000Z
 DTEND:20261128T090000Z
 SUMMARY:Открытие: Звуковая инсталляция Али
@@ -28,8 +28,49 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:improv-sessions-vol-50-saint-peters@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART:20270104T173000Z
+DTEND:20270104T193000Z
+SUMMARY:IMPROV SESSIONS Vol.50
+LOCATION:Музей звука\, Санкт-Петербург
+DESCRIPTION:Программа экспериментальной муз
+ ыки в Музее звука.\nМаксим Позин (электро
+ гитара)\, Дмитрий Сопыряев (труба\, грану
+ лярный синтез)\, Дмитрий Шубин (объекты\, 
+ электроника)\nhttps://soundmuseumspb.ru/events/2027/improv-ses
+ sions-vol-50
+URL:https://doublebasskakov.github.io/radar/#e=improv-sessions-vol-50-sai
+ nt-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMPROV SESSIONS Vol.50
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:improv-sessions-vol-51-saint-peters@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART:20270109T173000Z
+DTEND:20270109T193000Z
+SUMMARY:Improv Sessions Vol.51
+LOCATION:Музей звука\, Санкт-Петербург
+DESCRIPTION:Программа экспериментальной муз
+ ыки в Музее звука.\nИгнат Хлобыстин\, Але
+ ксандра Листова\, Дмитрий Шубин\, Салава
+ т Сафиуллин\, Ольга Круковская\nhttps://soundmus
+ eumspb.ru/events/2027/improv-sessions-vol-51
+URL:https://doublebasskakov.github.io/radar/#e=improv-sessions-vol-51-sai
+ nt-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Improv Sessions Vol.51
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:the-gaze-of-our-hearing-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Последний день: Взгляд нашего слуха
@@ -50,7 +91,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:polifonia-form-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Последний день: Полифония форм
@@ -68,7 +109,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:drugaa-jizn-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Другая жизнь
@@ -86,7 +127,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vadim-fiskin-slovar-voobrajaemyh-mest-moscow@afisha-art
-DTSTAMP:20261230T144927Z
+DTSTAMP:20261230T144932Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Вадим Фишкин. Слова

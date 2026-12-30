@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:snegopady-saint-peters@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART:20261230T160000Z
+DTEND:20261230T180000Z
+SUMMARY:Снегопады
+LOCATION:Упсала-Цирк\, Свердловская наб.\, 44\, 
+ литера Ю\, Санкт-Петербург
+DESCRIPTION:Экспериментальный.\n\nhttps://www.afisha.ru/
+ performance/snegopady-311171/
+URL:https://doublebasskakov.github.io/radar/#e=snegopady-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Снегопады
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

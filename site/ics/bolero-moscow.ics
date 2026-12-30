@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bolero-moscow@afisha-art
+DTSTAMP:20261230T144932Z
+DTSTART:20270211T160000Z
+DTEND:20270211T180000Z
+SUMMARY:Болеро+
+LOCATION:Новая Опера им. Колобова\, Каретный 
+ Ряд\, 3\, стр. 2\, сад «Эрмитаж»\, Москва
+DESCRIPTION:Танцевальный\, Современный танец.
+ \n\nhttps://www.afisha.ru/performance/bolero-310788/
+URL:https://doublebasskakov.github.io/radar/#e=bolero-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Болеро+
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
