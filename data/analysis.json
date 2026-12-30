@@ -1,40 +1,39 @@
 {
- "checked": "2026-12-30T20:39:41.579359+00:00",
+ "checked": "2026-12-30T21:33:41.578797+00:00",
  "model": "Xenova/multilingual-e5-small",
  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
- "snapshot": "359c8922d9c562f197c9c98a81fb696fdeb387f17c2cfee0d5094a17c3929fca",
+ "snapshot": "0a00ea99459aaa870f32601369e460d15539e2c50eb78cdc351269e447c0dac5",
  "received": 708,
  "analyzed": 708,
- "elapsed_seconds": 23.1,
+ "elapsed_seconds": 36.0,
  "decisions": {
-  "event_check": 486,
-  "date_check": 209,
-  "existing": 5,
-  "unrelated": 1,
-  "expired": 3,
+  "event_check": 456,
+  "date_check": 222,
+  "expired": 20,
+  "no_announcement": 6,
   "no_art_evidence": 1,
   "change": 2,
-  "no_date": 1
+  "wellness": 1
  },
  "topics": {
-  "lecture": 160,
-  "media": 46,
-  "gallery": 27,
-  "other": 128,
-  "performance": 19,
-  "theatre": 142,
-  "biennial": 14,
-  "soundart": 35,
-  "club": 41,
-  "music": 80,
-  "cinema": 13,
+  "lecture": 164,
+  "media": 42,
+  "gallery": 29,
+  "other": 124,
+  "performance": 18,
+  "theatre": 143,
+  "biennial": 16,
+  "soundart": 37,
+  "club": 43,
+  "music": 77,
+  "cinema": 12,
   "fair": 3
  },
  "sources": {
-  "ru": 581,
-  "world": 127
+  "ru": 577,
+  "world": 131
  },
- "review": 697,
+ "review": 680,
  "outcomes": {
   "1fcb84bb9113a7d0b5770cb5": [
    "event_check",
@@ -85,7 +84,7 @@
    "media"
   ],
   "a9f03a71622c098b30e2fe00": [
-   "event_check",
+   "expired",
    "theatre"
   ],
   "68e765b8832e8d4e3b5ffe9d": [
@@ -93,7 +92,7 @@
    "lecture"
   ],
   "27d91d699ef0fd6cccc74f93": [
-   "event_check",
+   "expired",
    "lecture"
   ],
   "44d86386594280e7efc78ddc": [
@@ -229,7 +228,7 @@
    "lecture"
   ],
   "181ae2bf91b39f9e37e4036c": [
-   "event_check",
+   "expired",
    "theatre"
   ],
   "6a1b2c7210e49dd7a8c09ed2": [
@@ -302,7 +301,7 @@
   ],
   "bba441683c2e4f90041161a9": [
    "event_check",
-   "lecture"
+   "gallery"
   ],
   "69669aa943b637f1b0ae8271": [
    "event_check",
@@ -317,7 +316,7 @@
    "lecture"
   ],
   "7f6b3616acf30ae3625759ef": [
-   "event_check",
+   "no_announcement",
    "performance"
   ],
   "fe18bbb7ddd5876f7547b887": [
@@ -398,11 +397,7 @@
   ],
   "1b9d60e0d3f5253d79d950aa": [
    "event_check",
-   "cinema"
-  ],
-  "83cce233b754031ad79679b2": [
-   "existing",
-   "club"
+   "lecture"
   ],
   "ce747504b3b30d49d923a4e7": [
    "date_check",
@@ -416,10 +411,6 @@
    "event_check",
    "music"
   ],
-  "4771408bf9ed2fb1e93c38f6": [
-   "event_check",
-   "music"
-  ],
   "051aa2bb66d19ff4fadde2f7": [
    "event_check",
    "club"
@@ -427,6 +418,14 @@
   "ad1952b68b925a4e45037a79": [
    "date_check",
    "biennial"
+  ],
+  "ef5691399d9efbf75149be48": [
+   "no_art_evidence",
+   "theatre"
+  ],
+  "3e4621b5a593e4f5a1fc5e8d": [
+   "event_check",
+   "club"
   ],
   "f5a852fda7ffe86e77b59a59": [
    "event_check",
@@ -437,7 +436,7 @@
    "theatre"
   ],
   "3ddc5c733935607deafda89f": [
-   "event_check",
+   "no_announcement",
    "music"
   ],
   "e1fe904bf8b9cff82ccc83ee": [
@@ -517,7 +516,7 @@
    "theatre"
   ],
   "7506614667d4087fe8ad74df": [
-   "event_check",
+   "date_check",
    "theatre"
   ],
   "361caa7e88631de4e41f1636": [
@@ -537,23 +536,19 @@
    "theatre"
   ],
   "e3ee7f532ae330e756807af3": [
-   "event_check",
+   "expired",
    "club"
-  ],
-  "8a2d6db1b6a3113bcad62dee": [
-   "unrelated",
-   "performance"
   ],
   "479a08c7e8f692f97b8826a5": [
    "event_check",
    "performance"
   ],
   "3f343098c9d99007158cd10c": [
-   "event_check",
+   "expired",
    "music"
   ],
   "5173e0ff7773ff53f24dc0e9": [
-   "event_check",
+   "expired",
    "theatre"
   ],
   "1629c944324d3135f26fecc7": [
@@ -626,7 +621,7 @@
   ],
   "c7c8225cac07b130df000da3": [
    "event_check",
-   "lecture"
+   "gallery"
   ],
   "d6bbd7a9d6e9b084765ae058": [
    "event_check",
@@ -650,7 +645,7 @@
   ],
   "badcb04799148277e56afa40": [
    "event_check",
-   "lecture"
+   "performance"
   ],
   "11bb229c29ed1f4777e2b265": [
    "event_check",
@@ -685,8 +680,8 @@
    "lecture"
   ],
   "6e0ad313dcc59bd3d961cc87": [
-   "event_check",
-   "theatre"
+   "date_check",
+   "lecture"
   ],
   "9a856e92ab3e06b6652647a4": [
    "event_check",
@@ -738,7 +733,7 @@
   ],
   "5c50356552f5282465918ac1": [
    "date_check",
-   "performance"
+   "theatre"
   ],
   "c0e97ff9fbfa35fa89286df0": [
    "event_check",
@@ -766,7 +761,7 @@
   ],
   "3007cd9a304a6f1f5ca5aaae": [
    "event_check",
-   "theatre"
+   "music"
   ],
   "8888be9831a8fe27f7133ece": [
    "date_check",
@@ -781,7 +776,7 @@
    "music"
   ],
   "f8f91222be7ffcc7570ad19d": [
-   "event_check",
+   "date_check",
    "soundart"
   ],
   "f204defc80d8d464ddb0f826": [
@@ -853,7 +848,7 @@
    "music"
   ],
   "4b0b2539b872988c2b01c97c": [
-   "event_check",
+   "expired",
    "club"
   ],
   "3f6336353d98ad98c0a60542": [
@@ -978,7 +973,7 @@
   ],
   "948fe12f14c9eb954128e3de": [
    "date_check",
-   "cinema"
+   "theatre"
   ],
   "5c5e78eedecefd914c68d677": [
    "date_check",
@@ -990,7 +985,7 @@
   ],
   "dda10dbf19a9ba5208666b85": [
    "date_check",
-   "theatre"
+   "club"
   ],
   "47564a995b94646f08647b7a": [
    "event_check",
@@ -1069,7 +1064,7 @@
    "cinema"
   ],
   "c3f3b84f1434a59360593039": [
-   "event_check",
+   "expired",
    "theatre"
   ],
   "9cce239593a783fdde55c87b": [
@@ -1122,7 +1117,7 @@
   ],
   "015ed26e5bab8bf23d136a1a": [
    "date_check",
-   "theatre"
+   "lecture"
   ],
   "536d3bf806830651fdbeaf64": [
    "event_check",
@@ -1142,7 +1137,7 @@
   ],
   "1f814e4db86c4d3e14a0eb8c": [
    "event_check",
-   "lecture"
+   "theatre"
   ],
   "5e4939ed217bd736528d4e09": [
    "event_check",
@@ -1174,7 +1169,7 @@
   ],
   "0d09d5a303a68f5f3733181e": [
    "event_check",
-   "lecture"
+   "theatre"
   ],
   "c4860ed3281dce70244de2d7": [
    "event_check",
@@ -1256,21 +1251,9 @@
    "event_check",
    "theatre"
   ],
-  "ac0dcce3e1a0259449a7e0f5": [
-   "existing",
-   "music"
-  ],
-  "5d620cc204b2a99b72da4c61": [
-   "existing",
-   "music"
-  ],
-  "cd51fc2db1bf55650441686c": [
-   "existing",
-   "music"
-  ],
   "d31c0d06898733e723a3dc98": [
-   "event_check",
-   "music"
+   "date_check",
+   "soundart"
   ],
   "2ae7fc51daf96987f6df6207": [
    "event_check",
@@ -1285,7 +1268,7 @@
    "music"
   ],
   "767ff21ab4013cc44977d4b8": [
-   "event_check",
+   "expired",
    "lecture"
   ],
   "27b78b4ea207f51bacb39ff7": [
@@ -1314,7 +1297,7 @@
   ],
   "64cf8232b2de2de62f54eb08": [
    "event_check",
-   "music"
+   "club"
   ],
   "543402c1d3de2556ead8b0c6": [
    "event_check",
@@ -1397,7 +1380,7 @@
    "music"
   ],
   "9a267bbc5502196dd946332a": [
-   "event_check",
+   "expired",
    "music"
   ],
   "cf0d278ce1fe33011a5cbc19": [
@@ -1468,25 +1451,13 @@
    "date_check",
    "soundart"
   ],
-  "62f3fbfd6585fa9b5f46ffb1": [
-   "expired",
-   "fair"
-  ],
-  "d3086d917971cc56860e988c": [
-   "expired",
-   "soundart"
-  ],
-  "735f85f6dcbbcebfccc4d54c": [
-   "expired",
-   "club"
-  ],
   "88b866c6412fb23ec8e40866": [
    "date_check",
    "club"
   ],
   "78d4d97e003769924c76ad37": [
-   "event_check",
-   "theatre"
+   "expired",
+   "club"
   ],
   "ed737fa9fff80e042f42a700": [
    "event_check",
@@ -1501,12 +1472,8 @@
    "club"
   ],
   "a36d2e8c126a53c26b86425c": [
-   "event_check",
+   "expired",
    "lecture"
-  ],
-  "a52142e829222bf3de8e61e2": [
-   "no_art_evidence",
-   "theatre"
   ],
   "387d84d7dd743eafb350ca17": [
    "event_check",
@@ -1552,13 +1519,33 @@
    "event_check",
    "soundart"
   ],
+  "626071c425fecb59296372d4": [
+   "event_check",
+   "music"
+  ],
+  "868f4bed8969e9d7c94e98d7": [
+   "event_check",
+   "music"
+  ],
+  "4c238079bec655b62d259500": [
+   "expired",
+   "lecture"
+  ],
+  "158d5793e20fb95e8b32f177": [
+   "wellness",
+   "soundart"
+  ],
+  "709a97377fc2f635f1a98ef8": [
+   "event_check",
+   "music"
+  ],
   "ca581205f634c54006cf5039": [
    "event_check",
    "music"
   ],
   "2f83239a95d694c59c7071d5": [
    "event_check",
-   "music"
+   "media"
   ],
   "825f2ff6a25379a4ca137900": [
    "event_check",
@@ -1586,7 +1573,7 @@
   ],
   "dff8832cb4d7fa49e1bafe26": [
    "event_check",
-   "performance"
+   "media"
   ],
   "c85416886f083616813cca5d": [
    "event_check",
@@ -1611,10 +1598,6 @@
   "c4322f38ef20af5afead1f93": [
    "event_check",
    "media"
-  ],
-  "2b852d63ed4b13da8ff16c9d": [
-   "existing",
-   "lecture"
   ],
   "ff0ca9a2a5ae496257424e70": [
    "date_check",
@@ -1697,7 +1680,7 @@
    "performance"
   ],
   "cdea83f4e7546428498d32e9": [
-   "event_check",
+   "date_check",
    "media"
   ],
   "52550af42af516d85f63d810": [
@@ -1738,7 +1721,7 @@
   ],
   "a45ea2705513792f694986ce": [
    "event_check",
-   "media"
+   "theatre"
   ],
   "e4fdfeba03fea04c159d8ba3": [
    "event_check",
@@ -1765,7 +1748,7 @@
    "theatre"
   ],
   "ae7eb39ef43595c533b35bd2": [
-   "event_check",
+   "no_announcement",
    "theatre"
   ],
   "07d81106525aa9b859665640": [
@@ -1782,10 +1765,10 @@
   ],
   "03455ba693995491ed46a19f": [
    "event_check",
-   "gallery"
+   "lecture"
   ],
   "54606093d4399778e1061397": [
-   "event_check",
+   "date_check",
    "theatre"
   ],
   "55cc13c8f28e411c2b25be5d": [
@@ -1809,11 +1792,11 @@
    "media"
   ],
   "4f2faa651626c9cd0e25effd": [
-   "event_check",
+   "date_check",
    "performance"
   ],
   "3cf5ef404def30119273b8a6": [
-   "event_check",
+   "expired",
    "lecture"
   ],
   "ee9df7707b6606a34c8c8547": [
@@ -1837,7 +1820,7 @@
    "gallery"
   ],
   "750305128b21af662cc4e88e": [
-   "event_check",
+   "no_announcement",
    "lecture"
   ],
   "9d745c0188c65a79e912c9f1": [
@@ -1857,8 +1840,8 @@
    "performance"
   ],
   "3428d3c04b243b6ddfb2439f": [
-   "event_check",
-   "media"
+   "expired",
+   "lecture"
   ],
   "a79460d5437dae56f621f8b6": [
    "event_check",
@@ -2014,11 +1997,11 @@
   ],
   "5f75d4a4c520372d087f1e09": [
    "date_check",
-   "media"
+   "lecture"
   ],
   "266c8104f9fa64c3d91b6d54": [
    "event_check",
-   "music"
+   "theatre"
   ],
   "500ab316c1b82f82234c2cf9": [
    "event_check",
@@ -2074,7 +2057,7 @@
   ],
   "09320f39fa724071917d1477": [
    "event_check",
-   "media"
+   "club"
   ],
   "8cc75cbe7eafa649c22b3a28": [
    "event_check",
@@ -2110,7 +2093,7 @@
   ],
   "4b4542a3e2e85932cb32c073": [
    "date_check",
-   "media"
+   "lecture"
   ],
   "16034f17682e7c6f6c682755": [
    "event_check",
@@ -2185,7 +2168,7 @@
    "performance"
   ],
   "5e7213d6cd8d49742e6d0928": [
-   "event_check",
+   "date_check",
    "cinema"
   ],
   "946d249e094c87a5b8c793d1": [
@@ -2217,7 +2200,7 @@
    "media"
   ],
   "2c3f43eb66e5aa35a5a630a5": [
-   "event_check",
+   "expired",
    "lecture"
   ],
   "afbd03d43a03612cf1d04fed": [
@@ -2234,11 +2217,11 @@
   ],
   "c54944555daa7b4586643320": [
    "date_check",
-   "lecture"
+   "theatre"
   ],
   "1a89daa684ddb83585265234": [
    "event_check",
-   "media"
+   "gallery"
   ],
   "21e07f8efad4e551ce5c5753": [
    "date_check",
@@ -2285,7 +2268,7 @@
    "theatre"
   ],
   "c92beda0c2c8a6df553621db": [
-   "event_check",
+   "date_check",
    "media"
   ],
   "d698cb2c9b19896aabad9e41": [
@@ -2301,7 +2284,7 @@
    "lecture"
   ],
   "d526a3f5759b24a4b229e624": [
-   "event_check",
+   "expired",
    "media"
   ],
   "a1120b8b2e83b800edef2c58": [
@@ -2310,7 +2293,7 @@
   ],
   "1529b88750c3eee5989a71f9": [
    "event_check",
-   "lecture"
+   "soundart"
   ],
   "2222118833ecdf32d4853ea4": [
    "event_check",
@@ -2349,16 +2332,16 @@
    "lecture"
   ],
   "f28f2ae33b1d6fd9f1a7b1ec": [
-   "event_check",
-   "lecture"
+   "expired",
+   "theatre"
   ],
   "b6d4bb30a6136787b0605a68": [
    "date_check",
    "club"
   ],
   "a630d27aafe4c4f7d76cd874": [
-   "event_check",
-   "lecture"
+   "expired",
+   "music"
   ],
   "1a6800f3cce379bc5e932445": [
    "date_check",
@@ -2366,10 +2349,10 @@
   ],
   "f66c7412402dda15c93b4efc": [
    "event_check",
-   "theatre"
+   "media"
   ],
   "54eb52778df19d2f50153ba0": [
-   "event_check",
+   "date_check",
    "theatre"
   ],
   "f5075e1cf1d5b2597083b385": [
@@ -2466,7 +2449,7 @@
   ],
   "78866b67929e9a661984de70": [
    "event_check",
-   "performance"
+   "media"
   ],
   "bf428919de6f12d38e2d13ed": [
    "event_check",
@@ -2538,7 +2521,7 @@
   ],
   "edc62d987cde464d347c5e92": [
    "event_check",
-   "theatre"
+   "club"
   ],
   "e80a87c464df0b487d29900d": [
    "event_check",
@@ -2566,7 +2549,7 @@
   ],
   "ec7b7d796bea2086997aabed": [
    "date_check",
-   "theatre"
+   "cinema"
   ],
   "dc6c476d7d6d3f1d6a92454e": [
    "date_check",
@@ -2605,7 +2588,7 @@
    "theatre"
   ],
   "a39c3840eef4c408bf237303": [
-   "event_check",
+   "no_announcement",
    "theatre"
   ],
   "cb74198ec1718641dabff53f": [
@@ -2678,11 +2661,11 @@
   ],
   "27a137fe5eeb2ee3809e3047": [
    "date_check",
-   "club"
+   "music"
   ],
   "4c1dde3bb8535e941d983574": [
    "event_check",
-   "theatre"
+   "soundart"
   ],
   "fffc94a7bbb1ac350c9365f1": [
    "date_check",
@@ -2702,7 +2685,7 @@
   ],
   "89abc39beb8b7b34923ce6fd": [
    "date_check",
-   "theatre"
+   "lecture"
   ],
   "3eaa816f57d7993acb699b7e": [
    "date_check",
@@ -2744,13 +2727,9 @@
    "event_check",
    "theatre"
   ],
-  "8e120954687f5606671bdbed": [
-   "no_date",
-   "lecture"
-  ],
   "2377c1da3b9a29798faf7e34": [
    "event_check",
-   "theatre"
+   "media"
   ],
   "2aaf702b758264d125ea97c2": [
    "date_check",
@@ -2818,7 +2797,7 @@
   ],
   "8d443611e71eae393d92b0f1": [
    "event_check",
-   "media"
+   "lecture"
   ],
   "8eb795cf7d708c97d5509d5f": [
    "date_check",
@@ -2848,17 +2827,37 @@
    "date_check",
    "gallery"
   ],
+  "e7a20c6f2354c01786f560a4": [
+   "expired",
+   "biennial"
+  ],
+  "59fc87de00a6aa18495662f9": [
+   "date_check",
+   "gallery"
+  ],
+  "faf325869ada3a236fd9e02b": [
+   "event_check",
+   "biennial"
+  ],
+  "8e2d87e4ddbfb58d38727bdb": [
+   "date_check",
+   "lecture"
+  ],
   "b94e63ee42fd5da5907a91b6": [
    "event_check",
    "fair"
   ],
   "f18277f488876f64786a4074": [
-   "event_check",
+   "date_check",
    "lecture"
   ],
   "f28fcc78b2369d6ebd38a7d6": [
    "date_check",
    "lecture"
+  ],
+  "3bc4b113372f15a753e13460": [
+   "no_announcement",
+   "soundart"
   ],
   "e23b40430f0ac8f740af5016": [
    "date_check",
@@ -2870,5 +2869,5 @@
   ]
  },
  "added": 0,
- "resolved": 11
+ "resolved": 28
 }
