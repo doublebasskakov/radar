@@ -128,3 +128,82 @@ def test_bot_date_search():
     assert 'Выставка' in result and 'Другой город' not in result and 'Без даты' not in result
     assert 'событий нет' in bot.date_reply(rows, 'Москва', ['2026-11-28'])
     assert 'Проверьте дату' in bot.date_reply(rows, 'Москва', ['31.11.2026'])
+
+
+def test_model_formats_and_truncated_batches():
+    row = {"title": "Новая музыка"}
+    assert robot.parse_events([row]) == [row]
+    assert robot.parse_events('[{"title":"A"}]\n[{"title":"B"}]') == [{"title":"A"}, {"title":"B"}]
+    assert robot.parse_events('[]') == []
+    for invalid in ("", "not JSON", "[{}]", "[]\n[{", "{\"error\":1}"):
+        with pytest.raises(ValueError):
+            robot.parse_events(invalid)
+
+
+def test_cloudflare_can_return_native_list(monkeypatch):
+    class Reply:
+        status_code, ok = 200, True
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"result": {"response": [{"title": "Концерт"}]}}
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "0" * 32)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test")
+    monkeypatch.setattr(robot.requests, "post", lambda *a, **k: Reply())
+    monkeypatch.setattr(robot, "_cf_usage", dict(robot._cf_usage))
+    assert robot.parse_events(robot.cloudflare_text("test")) == [{"title": "Концерт"}]
+
+
+def test_retry_until_page_verified(monkeypatch):
+    state = {"seen": [], "pages": {}}
+    source = {"url": "https://example.org/program"}
+    class Page:
+        text = "<p>Концерт. Экспериментальная музыка. 13 января 2027</p>"
+
+        def raise_for_status(self):
+            pass
+    monkeypatch.setattr(robot.requests, "get", lambda *a, **k: Page())
+    batch = robot.fetch_page(source, state)
+    assert batch and state["pages"] == {}
+    master = []
+    item = dict(title="Концерт", city="Москва", cat="music", start="2027-01-13", end="null",
+                time="null", src_index="0", art_evidence="Экспериментальная музыка", date_quote="14 января 2027")
+    monkeypatch.setattr(robot, "llm_text", lambda _: "broken")
+    assert robot.process_queue({"ru": [batch]}, state, master) == 0
+    assert robot.fetch_page(source, state) == batch
+    monkeypatch.setattr(robot, "llm_text", lambda _: [item])
+    assert robot.process_queue({"ru": [batch]}, state, master) == 0
+    assert robot.fetch_page(source, state) == batch
+    item["date_quote"] = "13 января 2027"
+    assert robot.process_queue({"ru": [batch]}, state, master) == 1
+    assert not master[0].get("end") and not master[0].get("time")
+    assert robot.fetch_page(source, state) == []
+
+
+def test_separate_performances_same_year():
+    master = []
+    show = dict(title="Экспериментальный театр", city="Москва", cat="theatre", start="2026-12-01", time="16:00")
+    assert robot.merge(master, [show.copy(), dict(show, time="19:00"), dict(show, start="2026-12-08"), show.copy()]) == 3
+    assert robot.dedupe(master) == 0
+
+
+def test_queue_and_year_boundary():
+    posts = [{"text": "January 19, 2027", "date": "2026-11-24"}, {"text": "2027-01-17", "date": "2026-11-25"}]
+    assert robot.fair_queue([posts]) == posts[::-1]
+    src = {"text": "20 декабря — 15 января 2027"}
+    assert robot.source_confirms_date({"date_quote": src["text"], "start": "2026-12-20", "end": "2027-01-15"}, src)
+    assert not robot.source_confirms_date({"date_quote": "15 января 2027", "start": "2027-02-11"}, src)
+
+
+def test_exhibition_requires_explicit_medium_and_city():
+    from scraper.direct_feeds import exhibition
+    row = dict(status="current", title="Из материи сновидений", url="https://ewert.ru/exhibition/test/",
+               dates={"start": "2026-12-18 00:00:00", "end": "2027-01-24 23:59:59"},
+               institution={"title": "Триумф", "city": [{"slug": "moscow"}]}, eventTypes=[{"slug": "exhibition"}],
+               mediums=[{"slug": "videoart", "name": "Видеоарт"}, {"slug": "installation", "name": "Инсталляция"}])
+    ev = exhibition(row)
+    assert robot.valid(ev) and ev["cat"] == "media" and ev["end"] == "2027-01-24"
+    assert not exhibition(dict(row, mediums=[{"slug": "painting", "name": "Живопись"}]))
+    assert not exhibition(dict(row, institution={"city": [{"slug": "spb"}]}))
