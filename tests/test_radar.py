@@ -290,3 +290,58 @@ def test_compact_feed_calendar_matches_legacy(tmp_path, monkeypatch):
     new = robot.load_json(robot.SITE / "data/listings.json", {})["events"][0]
     assert new["id"] == old["id"] and "gcal" not in new
     assert new["calDates"] == urllib.parse.parse_qs(urllib.parse.urlsplit(old["gcal"]).query)["dates"][0]
+
+
+def test_plain_announcement_near_new_year():
+    text = "13 января в 19:30 на Новой сцене Александринского театра экспериментальный спектакль «Поток света»"
+    post = dict(key="tg:v2:venue/1", date="2026-11-25", text=text, srcName="Telegram", url="https://t.me/venue/1")
+    show = robot.plain_event(post)
+    assert robot.valid(show) and (show["start"], show["city"], show["cat"]) == ("2027-01-13", "Санкт-Петербург", "theatre")
+    for wrong in [text.replace("января", "января 2026"), text + " и 20 января", text + " в Москве",
+                  text + " практика йоги", text.replace("19:30", "вечером"), text.replace("января", "февраля 2025")]:
+        assert robot.plain_event(dict(post, text=wrong)) is None
+
+
+def test_use_reserve_only_on_failure(monkeypatch):
+    src = dict(url="https://primary.invalid/", fallback="https://backup.invalid/")
+    def fetch(target, state):
+        if target["url"] == src["url"]:
+            raise robot.requests.HTTPError()
+        return [target["url"]]
+    monkeypatch.setattr(robot, "fetch_page", fetch)
+    assert robot.read_endpoint("pages", src, {}, set()) == ([src["fallback"]], src["fallback"])
+    monkeypatch.setattr(robot, "fetch_page", lambda *a: [])
+    assert robot.read_endpoint("pages", src, {}, set()) == ([], None)
+
+
+def test_partial_response_and_resume(tmp_path, monkeypatch):
+    path = tmp_path / "pending.json"
+    posts = [dict(key=f"tg:v2:venue/{n}", text="Концерт 4 декабря в 19:30", date="2026-11-25",
+                  url=f"https://t.me/venue/{n}", srcName="Telegram", img="not cached") for n in (1, 2)]
+    done = set()
+    monkeypatch.setattr(robot, "_paused", False)
+    monkeypatch.setattr(robot, "call_llm", lambda _: [{"src_index": 0, "title": "", "skip": True}])
+    assert robot.extract(posts, "ru", done) == []
+    assert done == {posts[0]["key"]}
+    assert robot.save_pending({"ru": [posts]}, done, path) == 1
+    pool = {"ru": []}
+    assert robot.restore_pending(pool, done, {"venue"}, path) == 1
+    assert pool["ru"][0][0]["key"] == posts[1]["key"] and "img" not in pool["ru"][0][0]
+    assert robot.restore_pending(pool, done, {"venue"}, path) == 0
+    monkeypatch.setattr(robot, "call_llm", lambda _: [])
+    assert robot.extract(posts, "ru", done) == [] and done == {posts[0]["key"]}
+    monkeypatch.setattr(robot, "TODAY", dt.date(2027, 1, 20))
+    assert robot.restore_pending({"ru": []}, done, {"venue"}, path) == 0
+
+
+def test_world_announcement_needs_real_location():
+    from scraper.direct_feeds import announcement
+    url = "https://www.e-flux.com/announcements/6785865/sound-always-alive"
+    row = {"@type": "Event", "name": "Sound Always Alive", "description": "An international sound art exhibition",
+           "startDate": "2026-12-10", "endDate": "2027-03-21", "url": url,
+           "location": {"name": "SeMA", "address": {"addressLocality": "Seoul", "addressCountry": "South Korea"}}}
+    event = announcement(row, url)
+    assert robot.valid(event) and event["city"] == "Сеул" and event["cat"] == "soundart"
+    assert not announcement(dict(row, eventStatus="EventCancelled"), url)
+    row["location"]["address"]["addressCountry"] = "France"
+    assert not announcement(row, url)
