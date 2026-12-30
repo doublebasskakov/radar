@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:oblast-kontakta-moscow@afisha-art
+DTSTAMP:20261230T203343Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Последний день: Область контакта
+LOCATION:C8 Галерея PENNLAB\, ЦСИ Винзавод\, Москв
+ а
+DESCRIPTION:Междисциплинарное исследование. 
+ Художники соединяют фотографии\, интерв
+ ью и дневники в выставке и альманахе.\nЕл
+ ена Аносова\, Александр Верёвкин\, Роман 
+ Мокров\, Дмитрий Печурин\nhttps://winzavod.ru/calenda
+ r/exhibitions/oblast-kontakta/
+URL:https://doublebasskakov.github.io/radar/#e=oblast-kontakta-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Область контакта
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

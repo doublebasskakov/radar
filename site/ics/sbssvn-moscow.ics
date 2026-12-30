@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sbssvn-moscow@afisha-art
+DTSTAMP:20261230T203343Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Последний день: [СБССВН]
+LOCATION:H8 БУДУЩЕЕ/FUTURO\, ЦСИ Винзавод\, Москв
+ а
+DESCRIPTION:Оптический эксперимент с зеркала
+ ми и дихроичной плёнкой. Цвет меняется п
+ ри движении зрителя.\nСергей Колосов\nhttps
+ ://winzavod.ru/calendar/exhibitions/sbssvn/
+URL:https://doublebasskakov.github.io/radar/#e=sbssvn-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: [СБССВН]
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
