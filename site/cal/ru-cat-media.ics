@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ceam-fantomy-roboty@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261113T130000Z
 DTEND:20261113T150000Z
 SUMMARY:Открытие: «Фантомы. Партитура для р
@@ -34,7 +34,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-phantoms-score-for-robots-moscow@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261114T130000Z
 DTEND:20261114T150000Z
 SUMMARY:Открытие: Выставка «Фантомы. Партит
@@ -57,7 +57,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-as-the-world-gathers-saint-peters@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261113T080000Z
 DTEND:20261113T100000Z
 SUMMARY:Открытие: Выставка «Пока собираетс
@@ -81,7 +81,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:lez-electricity-st-petersbur@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261115T130000Z
 DTEND:20261115T150000Z
 SUMMARY:Открытие: ЛЭЗ: Электричество
@@ -102,7 +102,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aivazovsky-living-canvases-moscow@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261114T080000Z
 DTEND:20261114T100000Z
 SUMMARY:Открытие: Айвазовский. Ожившие поло
@@ -127,7 +127,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:multimedia-exhibition-the-mysterious-worlds-of-hieronymus-bo-moscow@a
  fisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261125T080000Z
 DTEND:20261125T100000Z
 SUMMARY:Открытие: Мультимедийная выставка 
@@ -151,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:frida-kahlo-unbroken-photo-exhibition-and-immersive-show-moscow@afish
  a-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART:20261125T080000Z
 DTEND:20261125T100000Z
 SUMMARY:Открытие: Фотовыставка и иммерсивн
@@ -174,7 +174,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kandinsky-and-scriabin-hearing-color-and-seeing-sound-moscow@afisha-a
  rt
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Последний день: Кандинский и Скряби
@@ -200,7 +200,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:styles-and-movements-from-avant-garde-to-digital-art-moscow-2@afisha-
  art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Последний день: Выставка «Стили и н
@@ -224,8 +224,33 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:rad-slucai-nyh-socetanii-moscow@afisha-art
+DTSTAMP:20261230T143547Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Последний день: Ряд случайных сочет
+ аний
+LOCATION:Галерея Агентство.ArtRu\, Москва\, Озе
+ рковская набережная\, 26\, Москва
+DESCRIPTION:Дмитрий Каварга\, Северин Инфантэ
+ \, Алина Глазун\, Александр Харитонов\, Фе
+ дор Максимишин. Цифровое искусство\, Инс
+ талляция\, Объекты\, Живопись.\nДмитрий К
+ аварга\, Северин Инфантэ\, Алина Глазун\, 
+ Александр Харитонов\, Федор Максимишин\n
+ https://ewert.ru/exhibition/ryad-sluchajnyh-sochetanij/
+URL:https://doublebasskakov.github.io/radar/#e=rad-slucai-nyh-socetanii-m
+ oscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Ряд случайных соч
+ етаний
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:exhibition-ma-space-between-moscow@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:Последний день: Выставка «МА (間): ПР
@@ -248,8 +273,73 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:anna-kaz-mina-topografia-vidimogo-moscow@afisha-art
+DTSTAMP:20261230T143547Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Последний день: Анна Казьмина. Топо
+ графия видимого
+LOCATION:Галерея PA\, Москва\, ул. Тверская\, д. 
+ 3\, Москва
+DESCRIPTION:Анна Казьмина. Инсталляция\, Кера
+ мика\, Объекты\, Живопись\, Текстиль\, Вид
+ еоарт.\nАнна Казьмина\nhttps://ewert.ru/exhibition/anna-
+ kazmina-topografiya-vidimogo/
+URL:https://doublebasskakov.github.io/radar/#e=anna-kaz-mina-topografia-v
+ idimogo-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Анна Казьмина. То
+ пография видимого
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:iz-materii-snovidenii-moscow@afisha-art
+DTSTAMP:20261230T143547Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Последний день: Из материи сновиден
+ ий
+LOCATION:Галерея Триумф (Triumph Gallery)\, Москва\, 
+ ул. Ильинка\, 3/8\, стр. 5\, Москва
+DESCRIPTION:AES+F. Цифровое искусство\, Графика\,
+  Инсталляция\, Живопись\, Видеоарт.\nAES+F\nht
+ tps://ewert.ru/exhibition/iz-materii-snovidenij/
+URL:https://doublebasskakov.github.io/radar/#e=iz-materii-snovidenii-mosc
+ ow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Из материи сновид
+ ений
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:videoigry-afry-safik-moscow@afisha-art
+DTSTAMP:20261230T143547Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Последний день: Видеоигры Афры Шафи
+ к
+LOCATION:Музей современного искусства «Гар
+ аж»\, Москва\, ул. Крымский Вал\, д. 9\, стр. 3
+ 2\, Москва
+DESCRIPTION:Афра Шафик. Цифровое искусство\, И
+ нсталляция.\nАфра Шафик\nhttps://ewert.ru/exhibition/v
+ ideoigry-afry-shafik/
+URL:https://doublebasskakov.github.io/radar/#e=videoigry-afry-safik-mosco
+ w
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Последний день: Видеоигры Афры Ша
+ фик
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:msk-muzey-moskvy-reflections@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Последний день: Никола Мельников. REF
@@ -274,7 +364,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bardo-001-panterra-art-group-exhibition-nizhny-novgo@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: BARDO 001 — выставка ар
@@ -296,7 +386,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mou-sen@afisha-art
-DTSTAMP:20261230T143502Z
+DTSTAMP:20261230T143547Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Последний день: Моу Сэнь. Божествен
@@ -313,96 +403,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Последний день: Моу Сэнь. Божеств
  енная комедия
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:rad-slucai-nyh-socetanii-moscow@afisha-art
-DTSTAMP:20261230T143502Z
-DTSTART;VALUE=DATE:20270226
-DTEND;VALUE=DATE:20270227
-SUMMARY:Последний день: Ряд случайных сочет
- аний
-LOCATION:Галерея Агентство.ArtRu\, Москва\, Озе
- рковская набережная\, 26\, Москва
-DESCRIPTION:Дмитрий Каварга\, Северин Инфантэ
- \, Алина Глазун\, Александр Харитонов\, Фе
- дор Максимишин. Цифровое искусство\, Инс
- талляция\, Объекты\, Живопись.\nДмитрий К
- аварга\, Северин Инфантэ\, Алина Глазун\, 
- Александр Харитонов\, Федор Максимишин\n
- https://ewert.ru/exhibition/ryad-sluchajnyh-sochetanij/
-URL:https://doublebasskakov.github.io/radar/#e=rad-slucai-nyh-socetanii-m
- oscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Ряд случайных соч
- етаний
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:anna-kaz-mina-topografia-vidimogo-moscow@afisha-art
-DTSTAMP:20261230T143502Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:Последний день: Анна Казьмина. Топо
- графия видимого
-LOCATION:Галерея PA\, Москва\, ул. Тверская\, д. 
- 3\, Москва
-DESCRIPTION:Анна Казьмина. Инсталляция\, Кера
- мика\, Объекты\, Живопись\, Текстиль\, Вид
- еоарт.\nАнна Казьмина\nhttps://ewert.ru/exhibition/anna-
- kazmina-topografiya-vidimogo/
-URL:https://doublebasskakov.github.io/radar/#e=anna-kaz-mina-topografia-v
- idimogo-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Анна Казьмина. То
- пография видимого
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:iz-materii-snovidenii-moscow@afisha-art
-DTSTAMP:20261230T143502Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
-SUMMARY:Последний день: Из материи сновиден
- ий
-LOCATION:Галерея Триумф (Triumph Gallery)\, Москва\, 
- ул. Ильинка\, 3/8\, стр. 5\, Москва
-DESCRIPTION:AES+F. Цифровое искусство\, Графика\,
-  Инсталляция\, Живопись\, Видеоарт.\nAES+F\nht
- tps://ewert.ru/exhibition/iz-materii-snovidenij/
-URL:https://doublebasskakov.github.io/radar/#e=iz-materii-snovidenii-mosc
- ow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Из материи сновид
- ений
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:videoigry-afry-safik-moscow@afisha-art
-DTSTAMP:20261230T143502Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
-SUMMARY:Последний день: Видеоигры Афры Шафи
- к
-LOCATION:Музей современного искусства «Гар
- аж»\, Москва\, ул. Крымский Вал\, д. 9\, стр. 3
- 2\, Москва
-DESCRIPTION:Афра Шафик. Цифровое искусство\, И
- нсталляция.\nАфра Шафик\nhttps://ewert.ru/exhibition/v
- ideoigry-afry-shafik/
-URL:https://doublebasskakov.github.io/radar/#e=videoigry-afry-safik-mosco
- w
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Последний день: Видеоигры Афры Ша
- фик
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
