@@ -162,6 +162,11 @@ def same_event(a, b):
             return False
     if a.get("festival") and b.get("festival") and a.get("venue") and b.get("venue") and a["venue"] != b["venue"]:
         return False
+    # При совпадении сеанса и его прямой ссылки название цикла не делает концерт отдельным фестивалем.
+    if (sa and sa == sb and ta and ta == tb and a.get("venue") and a["venue"] == b.get("venue")
+            and a.get("src") and a["src"] == b.get("src") and a.get("cat") == b.get("cat")
+            and a.get("title") and a["title"].casefold() == (b.get("title") or "").casefold()):
+        return True
     # Фестиваль и отдельный концерт открытия могут совпадать по дате и цитате в заголовке.
     if _multi(a) != _multi(b):
         parent, child = (a, b) if _multi(a) else (b, a)
