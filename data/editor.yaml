@@ -89,6 +89,19 @@ hide:   # джаз, эстрада, блюз и не-события — не н�
   - atelier-jolie-art-residency-opening-tba
 
 corrections:
+  # Дни посещения по сообщениям организаторов t.me/didiartgallery/3937 и t.me/experimentallaboratory/367.
+  ne-smotret-saint-peters:
+    desc: "Группа «Кружок» исследует, как запрет смотреть меняет восприятие искусства. После перерыва галерея открывается 12 января."
+  lez-electricity-st-petersbur:
+    desc: "На выставке Лаборатории экспериментального звука можно услышать сигналы за пределами человеческого слуха. С 31 декабря по 7 января включительно выставка закрыта. 31 января с 16:00 открыта экспозиция, в 19:00 начнётся отдельный концерт."
+    src: https://t.me/experimentallaboratory/367
+    srcName: Лаборатория экспериментального звука
+  spb-anna-nova-gart-ozimandiya:
+    src: https://www.annanova-gallery.ru/exhibitions/162/overview/
+    srcName: Anna Nova
+  musica-sacra-nova-lab-i-le-the-le-me-ensemble-moscow:
+    src: https://meloman.ru/concert/kzf-2027-04-04/
+    title: "Священные танцы. Лаборатория Musica Sacra Nova"
   a-l-p-h-a-04-01-ishodnyi-kod-festivala-gamma-saint-peters: {"cat":"club","title":"ALPHA. Исходный код фестиваля GAMMA","venue":"К-30","desc":"Модульная импровизация Bionoid и диджей-сеты участников m_division на двух сценах."}
   hauntology-meets-friends-novogodnaa-vecerinka-ot-nasego-proe-moscow: {"cat":"club","title":"Hauntology meets friends","venue":"ДК Рассвет","desc":"Солисты «Студии новой музыки», Сергей Полтавский и Ник Завриев. В программе сочинения Андриссена и Пярта, экспериментальный лайв и диджей-сеты."}
   proizvodnye-perm: {"cat":"gallery","start":"2027-01-02","end":"2027-02-24","time":null,"venue":"Музей современного искусства ПЕРММ","address":"ул. Крисанова, 4","desc":"Художники резиденции MaxArt исследуют память о заводах Пермского края. В кинетической скульптуре Артёма Киселёва вибрации мостов приводят в движение керамику.","src":"https://artuzel.com/content/so-2-yanvarya-v-muzee-permm-fond-maxart-predstavit-vystavku-proizvodnye","srcName":"Арт Узел"}
@@ -153,6 +166,7 @@ corrections:
 
 # Проверенные редакцией события и их основная рубрика
 reviewed:
+  musica-sacra-nova-lab-berlinsky-quartet-moscow: music
   a-l-p-h-a-04-01-ishodnyi-kod-festivala-gamma-saint-peters: club
   hauntology-meets-friends-novogodnaa-vecerinka-ot-nasego-proe-moscow: club
   proizvodnye-perm: gallery
@@ -185,7 +199,39 @@ reviewed:
   program-of-works-by-alexander-scriabin-moscow: music
   snm-nature: music
 
-events: []
+events:
+  # Начало выставки подтверждено https://www.theartnewspaper.ru/posts/20261214-xths/
+  - id: spb-lakhta-splaces-third-nature
+    title: Третья природа
+    cat: media
+    who: SPLACES
+    venue: Атриум Лахта Центра
+    city: Санкт-Петербург
+    city_en: Saint Petersburg
+    country: Россия
+    country_en: Russia
+    tz: Europe/Moscow
+    start: "2026-10-23"
+    end: "2027-04-30"
+    time: "10:00"
+    desc: "Восемь интерактивных светозвуковых скульптур реагируют на движение воздуха и прикосновения. 31 декабря и 1 января атриум закрыт. Со 2 января открыт до 20:00, вход свободный до 19:00."
+    src: https://t.me/af_1703/4691
+    srcName: Ярмарка искусства 1703
+  - id: moscow-ruarts-triumph-of-melancholy
+    title: Торжество меланхолии
+    cat: gallery
+    venue: Фонд Ruarts
+    city: Москва
+    city_en: Moscow
+    country: Россия
+    country_en: Russia
+    tz: Europe/Moscow
+    start: "2026-06-26"
+    end: "2027-01-10"
+    time: "11:00"
+    desc: "Среди работ выставки есть звуковая инсталляция Всеволода Абазова «Хор мандрагор». У неё отдельное расписание. После новогоднего перерыва фонд открыт 5–10 января с 11:00 до 20:00."
+    src: https://ruarts.foundation/ru/projects/now/78
+    srcName: Фонд Ruarts
 #  - id: my-event-moscow
 #    title: Название
 #    cat: gallery          # music | media | gallery | performance | fair | theatre | biennial
