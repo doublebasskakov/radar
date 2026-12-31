@@ -205,6 +205,8 @@ def dedupe(master, *, exhibitions=False):
             if not twin.get(f) and e.get(f):
                 twin[f] = e[f]
         twin["importance"] = max(twin.get("importance", 3), e.get("importance", 3))
+        if e.get("_art_evidence") and not fits_art_focus(twin) and fits_art_focus({"_art_evidence": e["_art_evidence"]}):
+            twin["_art_evidence"] = e["_art_evidence"]
         twin.setdefault("aliases", [])
         twin["aliases"] = sorted(set(twin["aliases"]) | {e["id"]} | set(e.get("aliases", [])))
         removed += 1
@@ -406,6 +408,9 @@ def fetch_telegram(username, seen, discovered=None, versions=None, scanned=None)
         text = txt_el.get_text("\n", strip=True) if txt_el else ""
         # Номер Telegram сохраняется при редактировании. Сравниваем и текст.
         refs = public_links(txt_el, url)
+        for buttons in w.select(".tgme_widget_message_inline_keyboard, .tgme_widget_message_inline_row"):
+            refs.extend(public_links(buttons, url))
+        refs = list(dict.fromkeys(refs))[:16]
         content_hash = hashlib.sha256(text.encode()).hexdigest()[:24]
         digest = content_hash + (":" + hashlib.sha256("\n".join(refs).encode()).hexdigest()[:16] if refs else ":-")
         if scanned is not None:
@@ -414,7 +419,7 @@ def fetch_telegram(username, seen, discovered=None, versions=None, scanned=None)
             continue
         if discovered is not None:
             note_mentions(w, text, discovered)
-        if len(text) < 60:
+        if len(text) < 60 and not linked_program({"text": text, "refs": refs}):
             continue
         photo = None
         ph = w.select_one(".tgme_widget_message_photo_wrap")
@@ -1541,6 +1546,10 @@ def build():
         elif country not in {"", "онлайн", "online", "tba", "unknown", "неизвестно"}:
             ev["region"] = "world"
         reviewed_cat = rules["reviewed"].get(ev["id"])
+        if not reviewed_cat:
+            categories = {rules["reviewed"][key] for key in ev.get("aliases", []) if key in rules["reviewed"]}
+            if len(categories) == 1:
+                reviewed_cat = categories.pop()
         if ev["id"] in hidden or outside_scope(ev) or not current_event(ev):
             continue
         if reviewed_cat in CATS:
