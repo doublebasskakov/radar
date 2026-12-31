@@ -1,49 +1,49 @@
 {
- "checked": "2026-12-31T11:15:53.707696+00:00",
- "new": 0,
- "direct": 0,
+ "checked": "2026-12-31T21:39:30.557128+00:00",
+ "new": 10,
+ "direct": 7,
  "structured": 0,
- "pending": 795,
+ "pending": 798,
  "local_api": {
-  "checked": "2026-12-31T11:15:52.213410+00:00",
+  "checked": "2026-12-31T21:32:15.254943+00:00",
   "model": "Xenova/multilingual-e5-small",
   "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
-  "snapshot": "c990b379a1f87a932d5c2c910834a811002f38d9d809d53b6281ea084cc87311",
-  "received": 865,
-  "analyzed": 865,
-  "elapsed_seconds": 21.8,
+  "snapshot": "5541c5806a95995825256e48ed99dc2a893e5ed2418002e17c9e11a96857809f",
+  "received": 892,
+  "analyzed": 892,
+  "elapsed_seconds": 41.1,
   "decisions": {
-   "event_check": 446,
-   "date_check": 359,
-   "unrelated": 22,
-   "no_art_evidence": 16,
-   "expired": 5,
-   "no_announcement": 12,
-   "wellness": 3,
+   "event_check": 422,
+   "date_check": 376,
+   "expired": 42,
+   "no_announcement": 20,
+   "unrelated": 18,
+   "no_art_evidence": 11,
+   "no_date": 1,
    "applications": 1,
    "change": 1
   },
   "topics": {
-   "lecture": 179,
-   "media": 56,
-   "gallery": 35,
-   "other": 200,
-   "performance": 19,
+   "lecture": 180,
+   "media": 54,
+   "gallery": 37,
+   "other": 213,
+   "performance": 17,
    "fair": 5,
-   "theatre": 166,
-   "biennial": 15,
-   "club": 42,
-   "soundart": 49,
-   "music": 85,
+   "theatre": 168,
+   "biennial": 20,
+   "club": 43,
+   "soundart": 51,
+   "music": 90,
    "cinema": 14
   },
   "sources": {
-   "ru": 701,
-   "world": 164
+   "ru": 722,
+   "world": 170
   },
-  "review": 806,
+  "review": 799,
   "added": 0,
-  "resolved": 59
+  "resolved": 93
  },
  "ai_paused": true,
  "fallbacks": 19,
@@ -68,7 +68,7 @@
   },
   "https://t.me/s/pagallery_official": {
    "status": "ok",
-   "received": 3,
+   "received": 4,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -113,11 +113,11 @@
   },
   "https://t.me/s/futuro_gallery": {
    "status": "ok",
-   "received": 4,
-   "queued": 3,
+   "received": 5,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/shilo_gallery": {
@@ -219,20 +219,18 @@
   },
   "https://t.me/s/piranesilab": {
    "status": "ok",
-   "received": 1,
-   "queued": 1,
+   "received": 0,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/GALLERY_ELEVEN_TWELVE": {
    "status": "ok",
-   "received": 1,
-   "queued": 1,
+   "received": 0,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/Ccc_x124": {
@@ -317,11 +315,10 @@
   },
   "https://t.me/s/astraartgallery": {
    "status": "ok",
-   "received": 1,
-   "queued": 1,
+   "received": 0,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/uralvisionchannel": {
@@ -378,7 +375,7 @@
   },
   "https://t.me/s/anna_nova_gallery": {
    "status": "ok",
-   "received": 5,
+   "received": 4,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -414,11 +411,10 @@
   },
   "https://t.me/s/badgalllery": {
    "status": "ok",
-   "received": 7,
-   "queued": 1,
+   "received": 6,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/fabula_gallery": {
@@ -431,7 +427,7 @@
   },
   "https://t.me/s/substation_art": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -456,11 +452,11 @@
   },
   "https://t.me/s/ruartsfoundation": {
    "status": "ok",
-   "received": 11,
-   "queued": 10,
+   "received": 10,
+   "queued": 9,
    "parsed": 0,
    "structured": 0,
-   "local": 10,
+   "local": 9,
    "failures": 0
   },
   "https://t.me/s/intervals_exhibition": {
@@ -473,16 +469,16 @@
   },
   "https://t.me/s/tavrida_art": {
    "status": "ok",
-   "received": 5,
-   "queued": 1,
+   "received": 8,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/hsedesign": {
    "status": "ok",
-   "received": 4,
+   "received": 5,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -490,10 +486,11 @@
   },
   "https://t.me/s/hse_art": {
    "status": "ok",
-   "received": 3,
-   "queued": 0,
+   "received": 4,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/mediatribeart": {
@@ -547,11 +544,11 @@
   },
   "https://t.me/s/new_soundwave": {
    "status": "ok",
-   "received": 5,
-   "queued": 2,
+   "received": 7,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/whats_that_noise": {
@@ -565,7 +562,7 @@
   },
   "https://t.me/s/m_division": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -582,11 +579,11 @@
   },
   "https://t.me/s/classicalmusicnews": {
    "status": "ok",
-   "received": 10,
-   "queued": 4,
+   "received": 12,
+   "queued": 7,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 7,
    "failures": 0
   },
   "https://t.me/s/into_fucking_classics": {
@@ -615,11 +612,11 @@
   },
   "https://t.me/s/jazz100ru": {
    "status": "ok",
-   "received": 6,
-   "queued": 2,
+   "received": 7,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/juzzlerecords": {
@@ -632,7 +629,7 @@
   },
   "https://t.me/s/technomotel": {
    "status": "ok",
-   "received": 9,
+   "received": 13,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
@@ -667,7 +664,7 @@
   },
   "https://t.me/s/kislotny_d": {
    "status": "ok",
-   "received": 8,
+   "received": 9,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -675,16 +672,16 @@
   },
   "https://t.me/s/orpheusradio": {
    "status": "ok",
-   "received": 17,
-   "queued": 14,
+   "received": 16,
+   "queued": 10,
    "parsed": 0,
    "structured": 0,
-   "local": 14,
+   "local": 10,
    "failures": 0
   },
   "https://t.me/s/baletmoskva": {
    "status": "ok",
-   "received": 6,
+   "received": 7,
    "queued": 4,
    "parsed": 0,
    "structured": 0,
@@ -693,7 +690,7 @@
   },
   "https://t.me/s/bolshoi_theatre": {
    "status": "ok",
-   "received": 7,
+   "received": 8,
    "queued": 5,
    "parsed": 0,
    "structured": 0,
@@ -702,11 +699,11 @@
   },
   "https://t.me/s/ct_pro": {
    "status": "ok",
-   "received": 8,
-   "queued": 4,
+   "received": 12,
+   "queued": 5,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 5,
    "failures": 0
   },
   "https://t.me/s/bnddottxt": {
@@ -719,7 +716,7 @@
   },
   "https://t.me/s/theblueprintru": {
    "status": "ok",
-   "received": 7,
+   "received": 9,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
@@ -728,7 +725,7 @@
   },
   "https://t.me/s/afishadailynews": {
    "status": "ok",
-   "received": 13,
+   "received": 14,
    "queued": 4,
    "parsed": 0,
    "structured": 0,
@@ -737,34 +734,34 @@
   },
   "https://t.me/s/snobru": {
    "status": "ok",
-   "received": 12,
-   "queued": 4,
+   "received": 15,
+   "queued": 6,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 6,
    "failures": 0
   },
   "https://t.me/s/vmuzey": {
    "status": "ok",
    "received": 5,
-   "queued": 3,
-   "parsed": 0,
-   "structured": 0,
-   "local": 3,
-   "failures": 0
-  },
-  "https://t.me/s/dvevmoskve": {
-   "status": "ok",
-   "received": 3,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
    "local": 2,
    "failures": 0
   },
-  "https://t.me/s/ulizabalabanova": {
+  "https://t.me/s/dvevmoskve": {
    "status": "ok",
    "received": 4,
+   "queued": 3,
+   "parsed": 0,
+   "structured": 0,
+   "local": 3,
+   "failures": 0
+  },
+  "https://t.me/s/ulizabalabanova": {
+   "status": "ok",
+   "received": 5,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
@@ -782,7 +779,7 @@
   },
   "https://t.me/s/malepeg": {
    "status": "ok",
-   "received": 13,
+   "received": 15,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -799,7 +796,7 @@
   },
   "https://t.me/s/deziiign_platform": {
    "status": "ok",
-   "received": 5,
+   "received": 6,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -815,7 +812,7 @@
   },
   "https://t.me/s/ooosmenaknigi": {
    "status": "ok",
-   "received": 3,
+   "received": 4,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -842,20 +839,20 @@
   },
   "https://t.me/s/vacges2": {
    "status": "ok",
-   "received": 7,
-   "queued": 5,
+   "received": 8,
+   "queued": 6,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 6,
    "failures": 0
   },
   "https://t.me/s/mmoma": {
    "status": "ok",
-   "received": 5,
-   "queued": 3,
+   "received": 6,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/theartsmuseum": {
@@ -869,10 +866,11 @@
   },
   "https://t.me/s/newhollandsp": {
    "status": "ok",
-   "received": 1,
-   "queued": 0,
+   "received": 3,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/koihm": {
@@ -904,11 +902,10 @@
   },
   "https://t.me/s/malzoffsgallery": {
    "status": "ok",
-   "received": 9,
-   "queued": 1,
+   "received": 8,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/graffitiural": {
@@ -930,7 +927,7 @@
   },
   "https://t.me/s/cc19_art": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/stzv_afisha": {
    "status": "ok",
@@ -951,11 +948,11 @@
   },
   "https://t.me/s/mgcons": {
    "status": "ok",
-   "received": 6,
-   "queued": 4,
+   "received": 8,
+   "queued": 6,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 6,
    "failures": 0
   },
   "https://t.me/s/ArtFragment": {
@@ -969,7 +966,7 @@
   },
   "https://t.me/s/seance_light": {
    "status": "ok",
-   "received": 3,
+   "received": 4,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -994,25 +991,25 @@
   },
   "https://t.me/s/wordswithmusic": {
    "status": "ok",
-   "received": 10,
-   "queued": 3,
+   "received": 11,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/gzsmsk": {
    "status": "ok",
-   "received": 12,
-   "queued": 8,
+   "received": 5,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 8,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/sadwave": {
    "status": "ok",
-   "received": 10,
+   "received": 11,
    "queued": 5,
    "parsed": 0,
    "structured": 0,
@@ -1021,33 +1018,32 @@
   },
   "https://t.me/s/cityofthefuture": {
    "status": "ok",
-   "received": 7,
-   "queued": 3,
+   "received": 9,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/porebrik": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/shozhu": {
    "status": "ok",
-   "received": 4,
-   "queued": 1,
+   "received": 5,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/shozhu_msk": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 1,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/tripsoup": {
@@ -1070,7 +1066,7 @@
   },
   "https://t.me/s/culturalmsk": {
    "status": "ok",
-   "received": 4,
+   "received": 5,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -1079,11 +1075,11 @@
   },
   "https://t.me/s/mcktime": {
    "status": "ok",
-   "received": 7,
-   "queued": 4,
+   "received": 4,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/roadtoekb": {
@@ -1113,11 +1109,11 @@
   },
   "https://t.me/s/nnafisha": {
    "status": "ok",
-   "received": 5,
-   "queued": 3,
+   "received": 7,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/mmmperm": {
@@ -1130,7 +1126,7 @@
   },
   "https://t.me/s/afisha59ru": {
    "status": "ok",
-   "received": 8,
+   "received": 7,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
@@ -1140,10 +1136,10 @@
   "https://t.me/s/afisha_samara": {
    "status": "ok",
    "received": 5,
-   "queued": 5,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/cultkrd": {
@@ -1208,11 +1204,11 @@
   },
   "https://t.me/s/gosfilmofond": {
    "status": "ok",
-   "received": 6,
-   "queued": 5,
+   "received": 4,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/novembercinema": {
@@ -1242,7 +1238,7 @@
   },
   "https://t.me/s/alkadr_cinema": {
    "status": "ok",
-   "received": 2,
+   "received": 1,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -1258,11 +1254,11 @@
   },
   "https://t.me/s/kinospectrums": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/gazefemclub1": {
    "status": "ok",
-   "received": 0,
+   "received": 1,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -1270,11 +1266,11 @@
   },
   "https://t.me/s/ergosummsk": {
    "status": "ok",
-   "received": 5,
-   "queued": 4,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/Kinoclub_Verticals": {
@@ -1296,15 +1292,16 @@
   },
   "https://t.me/s/opia_me": {
    "status": "ok",
-   "received": 2,
-   "queued": 0,
+   "received": 3,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/odmospace": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -1313,7 +1310,7 @@
   },
   "https://t.me/s/la_communee": {
    "status": "ok",
-   "received": 8,
+   "received": 9,
    "queued": 3,
    "parsed": 0,
    "structured": 0,
@@ -1366,16 +1363,16 @@
   },
   "https://t.me/s/kinoklub_oge": {
    "status": "ok",
-   "received": 6,
-   "queued": 5,
+   "received": 8,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/kinoclubmoscow": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/kinemaclub": {
    "status": "ok",
@@ -1387,7 +1384,7 @@
   },
   "https://t.me/s/kinoklub21": {
    "status": "ok",
-   "received": 1,
+   "received": 2,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -1448,11 +1445,11 @@
   },
   "https://t.me/s/tochkasborkiperm": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/ANTIPA_DOMPRICHTA": {
    "status": "ok",
-   "received": 4,
+   "received": 5,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -1461,11 +1458,11 @@
   },
   "https://t.me/s/ladnospot": {
    "status": "ok",
-   "received": 7,
-   "queued": 6,
+   "received": 5,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 6,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/yauza_place": {
@@ -1479,10 +1476,11 @@
   },
   "https://t.me/s/vspyshkafriends": {
    "status": "ok",
-   "received": 1,
-   "queued": 0,
+   "received": 2,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/guideyerevan": {
@@ -1496,11 +1494,11 @@
   },
   "https://t.me/s/tbilisistilllovesme": {
    "status": "ok",
-   "received": 6,
-   "queued": 4,
+   "received": 5,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/nateli_tbilisi": {
@@ -1522,29 +1520,29 @@
   },
   "https://t.me/s/genau": {
    "status": "ok",
-   "received": 3,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "local": 1,
-   "failures": 0
-  },
-  "https://t.me/s/zimamagazine": {
-   "status": "ok",
-   "received": 4,
+   "received": 7,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
    "local": 2,
    "failures": 0
   },
+  "https://t.me/s/zimamagazine": {
+   "status": "ok",
+   "received": 6,
+   "queued": 5,
+   "parsed": 0,
+   "structured": 0,
+   "local": 5,
+   "failures": 0
+  },
   "https://t.me/s/volnaglobal": {
    "status": "ok",
    "received": 9,
-   "queued": 1,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/volna_lt": {
@@ -1567,7 +1565,7 @@
   },
   "https://t.me/s/rusmuseum": {
    "status": "ok",
-   "received": 4,
+   "received": 5,
    "queued": 3,
    "parsed": 0,
    "structured": 0,
@@ -1576,6 +1574,15 @@
   },
   "https://t.me/s/hermitage_museum": {
    "status": "ok",
+   "received": 4,
+   "queued": 2,
+   "parsed": 0,
+   "structured": 0,
+   "local": 2,
+   "failures": 0
+  },
+  "https://t.me/s/kuryokhincenter": {
+   "status": "ok",
    "received": 7,
    "queued": 5,
    "parsed": 0,
@@ -1583,18 +1590,9 @@
    "local": 5,
    "failures": 0
   },
-  "https://t.me/s/kuryokhincenter": {
-   "status": "ok",
-   "received": 6,
-   "queued": 4,
-   "parsed": 0,
-   "structured": 0,
-   "local": 4,
-   "failures": 0
-  },
   "https://t.me/s/sevcableport": {
    "status": "ok",
-   "received": 5,
+   "received": 6,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -1604,27 +1602,28 @@
   "https://t.me/s/yeltsincenter": {
    "status": "ok",
    "received": 2,
-   "queued": 2,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/mayakfest": {
    "status": "ok",
-   "received": 3,
-   "queued": 0,
+   "received": 4,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/dokerfest": {
    "status": "ok",
-   "received": 6,
-   "queued": 2,
+   "received": 7,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/territoryfest": {
@@ -1654,11 +1653,11 @@
   },
   "https://t.me/s/wearemodul": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/OFF_RUSSIA": {
@@ -1705,10 +1704,10 @@
   "https://t.me/s/acdfuz": {
    "status": "ok",
    "received": 4,
-   "queued": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/eflux": {
@@ -1747,7 +1746,7 @@
   },
   "https://t.me/s/colta_ru": {
    "status": "ok",
-   "received": 1,
+   "received": 2,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -1773,25 +1772,25 @@
   },
   "https://t.me/s/ceam_artists": {
    "status": "ok",
-   "received": 1,
-   "queued": 1,
+   "received": 2,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/studionewmusic": {
    "status": "ok",
    "received": 5,
-   "queued": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/opensoundorchestra": {
    "status": "ok",
-   "received": 0,
+   "received": 1,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -1799,11 +1798,11 @@
   },
   "https://t.me/s/dkrassvet": {
    "status": "ok",
-   "received": 5,
-   "queued": 5,
+   "received": 2,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/gnesinweek": {
@@ -1867,11 +1866,11 @@
   },
   "https://t.me/s/ilkhomtheatre": {
    "status": "ok",
-   "received": 4,
-   "queued": 2,
+   "received": 3,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/cca_tashkent": {
@@ -1893,29 +1892,28 @@
   },
   "https://t.me/s/afishauz": {
    "status": "ok",
-   "received": 8,
-   "queued": 8,
+   "received": 6,
+   "queued": 5,
    "parsed": 0,
    "structured": 0,
-   "local": 8,
+   "local": 5,
    "failures": 0
   },
   "https://t.me/s/the_steppe": {
    "status": "ok",
-   "received": 10,
-   "queued": 3,
+   "received": 8,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
    "failures": 0
   },
   "https://t.me/s/paperkartuli": {
    "status": "ok",
-   "received": 7,
-   "queued": 3,
+   "received": 8,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/dubai_afisha": {
@@ -1937,16 +1935,16 @@
   },
   "https://t.me/s/afishalondon": {
    "status": "ok",
-   "received": 14,
-   "queued": 3,
+   "received": 15,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/spectate_ru": {
    "status": "ok",
-   "received": 8,
+   "received": 7,
    "queued": 3,
    "parsed": 0,
    "structured": 0,
@@ -1955,20 +1953,20 @@
   },
   "https://t.me/s/afishadaily": {
    "status": "ok",
-   "received": 8,
-   "queued": 5,
+   "received": 7,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/theblueprintnews": {
    "status": "ok",
    "received": 13,
-   "queued": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/sdvigspace": {
@@ -1991,23 +1989,14 @@
   },
   "https://t.me/s/lumierehall": {
    "status": "ok",
-   "received": 4,
-   "queued": 4,
-   "parsed": 0,
-   "structured": 0,
-   "local": 4,
-   "failures": 0
-  },
-  "https://t.me/s/toncentermoscow": {
-   "status": "ok",
-   "received": 4,
+   "received": 3,
    "queued": 3,
    "parsed": 0,
    "structured": 0,
    "local": 3,
    "failures": 0
   },
-  "https://t.me/s/mosfilarmonia": {
+  "https://t.me/s/toncentermoscow": {
    "status": "ok",
    "received": 5,
    "queued": 4,
@@ -2016,9 +2005,18 @@
    "local": 4,
    "failures": 0
   },
+  "https://t.me/s/mosfilarmonia": {
+   "status": "ok",
+   "received": 7,
+   "queued": 5,
+   "parsed": 0,
+   "structured": 0,
+   "local": 5,
+   "failures": 0
+  },
   "https://t.me/s/muzlifemagazine": {
    "status": "ok",
-   "received": 10,
+   "received": 11,
    "queued": 7,
    "parsed": 0,
    "structured": 0,
@@ -2036,7 +2034,7 @@
   },
   "https://t.me/s/mosconsv": {
    "status": "ok",
-   "received": 6,
+   "received": 7,
    "queued": 6,
    "parsed": 0,
    "structured": 0,
@@ -2054,11 +2052,11 @@
   },
   "https://t.me/s/gnesinafisha": {
    "status": "ok",
-   "received": 7,
-   "queued": 7,
+   "received": 6,
+   "queued": 6,
    "parsed": 0,
    "structured": 0,
-   "local": 7,
+   "local": 6,
    "failures": 0
   },
   "https://t.me/s/altrocoro": {
@@ -2071,7 +2069,7 @@
   },
   "https://t.me/s/kazancons": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -2080,11 +2078,11 @@
   },
   "https://t.me/s/nsglinka": {
    "status": "ok",
-   "received": 5,
-   "queued": 2,
+   "received": 4,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/rostcons": {
@@ -2131,11 +2129,11 @@
   },
   "https://t.me/s/f5noisegraph": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/kurs_radio": {
@@ -2164,11 +2162,11 @@
   },
   "https://t.me/s/monasteriomoscow": {
    "status": "ok",
-   "received": 5,
-   "queued": 2,
+   "received": 9,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/lympro": {
@@ -2181,7 +2179,7 @@
   },
   "https://t.me/s/dezignzavod": {
    "status": "ok",
-   "received": 3,
+   "received": 6,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -2217,20 +2215,20 @@
   },
   "https://t.me/s/tsvetsvetsvet": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 5,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/system108": {
    "status": "ok",
-   "received": 6,
-   "queued": 4,
+   "received": 7,
+   "queued": 5,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 5,
    "failures": 0
   },
   "https://t.me/s/techno_ru": {
@@ -2276,19 +2274,18 @@
   "https://t.me/s/cca_winzavod": {
    "status": "ok",
    "received": 5,
-   "queued": 2,
-   "parsed": 0,
-   "structured": 0,
-   "local": 2,
-   "failures": 0
-  },
-  "https://t.me/s/cci_fabrika": {
-   "status": "ok",
-   "received": 4,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
    "local": 1,
+   "failures": 0
+  },
+  "https://t.me/s/cci_fabrika": {
+   "status": "ok",
+   "received": 3,
+   "queued": 0,
+   "parsed": 0,
+   "structured": 0,
    "failures": 0
   },
   "https://t.me/s/multimediaartmuseum": {
@@ -2320,24 +2317,6 @@
   },
   "https://t.me/s/maxart_foundation": {
    "status": "ok",
-   "received": 3,
-   "queued": 2,
-   "parsed": 0,
-   "structured": 0,
-   "local": 2,
-   "failures": 0
-  },
-  "https://t.me/s/artguide_com": {
-   "status": "ok",
-   "received": 6,
-   "queued": 2,
-   "parsed": 0,
-   "structured": 0,
-   "local": 2,
-   "failures": 0
-  },
-  "https://t.me/s/garagemca_academy": {
-   "status": "ok",
    "received": 4,
    "queued": 3,
    "parsed": 0,
@@ -2345,13 +2324,31 @@
    "local": 3,
    "failures": 0
   },
-  "https://t.me/s/af_1703": {
+  "https://t.me/s/artguide_com": {
    "status": "ok",
-   "received": 5,
-   "queued": 4,
+   "received": 7,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 3,
+   "failures": 0
+  },
+  "https://t.me/s/garagemca_academy": {
+   "status": "ok",
+   "received": 4,
+   "queued": 2,
+   "parsed": 0,
+   "structured": 0,
+   "local": 2,
+   "failures": 0
+  },
+  "https://t.me/s/af_1703": {
+   "status": "ok",
+   "received": 4,
+   "queued": 3,
+   "parsed": 0,
+   "structured": 0,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/ica_moscow": {
@@ -2373,7 +2370,7 @@
   },
   "https://t.me/s/sistema_gallery": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -2398,7 +2395,7 @@
   },
   "https://t.me/s/soundclusterchannel": {
    "status": "ok",
-   "received": 4,
+   "received": 3,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -2423,11 +2420,11 @@
   },
   "https://t.me/s/galereyabomba": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/mosmuseum": {
@@ -2441,16 +2438,16 @@
   },
   "https://t.me/s/ile_theleme": {
    "status": "ok",
-   "received": 1,
-   "queued": 1,
+   "received": 2,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/zverevcenter": {
    "status": "ok",
-   "received": 2,
+   "received": 4,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
@@ -2459,11 +2456,11 @@
   },
   "https://t.me/s/zaryadyehall": {
    "status": "ok",
-   "received": 11,
-   "queued": 9,
+   "received": 10,
+   "queued": 8,
    "parsed": 0,
    "structured": 0,
-   "local": 9,
+   "local": 8,
    "failures": 0
   },
   "https://t.me/s/nurfestival": {
@@ -2495,7 +2492,7 @@
   },
   "https://t.me/s/mestnost_label": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -2531,10 +2528,10 @@
   "https://t.me/s/novayaopera": {
    "status": "ok",
    "received": 5,
-   "queued": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/nakashirke": {
@@ -2565,11 +2562,11 @@
   },
   "https://t.me/s/newstageprojects": {
    "status": "ok",
-   "received": 5,
-   "queued": 5,
+   "received": 6,
+   "queued": 6,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 6,
    "failures": 0
   },
   "https://t.me/s/nizinafest": {
@@ -2591,7 +2588,7 @@
   },
   "https://t.me/s/vykhino_vzgallery": {
    "status": "ok",
-   "received": 4,
+   "received": 5,
    "queued": 4,
    "parsed": 0,
    "structured": 0,
@@ -2609,7 +2606,7 @@
   },
   "https://t.me/s/levashovsky": {
    "status": "ok",
-   "received": 3,
+   "received": 4,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
@@ -2618,11 +2615,11 @@
   },
   "https://t.me/s/spbmanege": {
    "status": "ok",
-   "received": 7,
-   "queued": 3,
+   "received": 5,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/pushkinmuseum_northwest": {
@@ -2636,10 +2633,10 @@
   "https://t.me/s/philharmoniaspb": {
    "status": "ok",
    "received": 6,
-   "queued": 2,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/elektrozavodgallery": {
@@ -2668,16 +2665,16 @@
   },
   "https://t.me/s/erarta_museum": {
    "status": "ok",
-   "received": 4,
-   "queued": 3,
+   "received": 5,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/outcinema": {
    "status": "ok",
-   "received": 3,
+   "received": 4,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -2694,11 +2691,10 @@
   },
   "https://t.me/s/mispspb": {
    "status": "ok",
-   "received": 3,
-   "queued": 1,
+   "received": 2,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/beriozkagallery": {
@@ -2757,46 +2753,45 @@
   "https://t.me/s/uespb": {
    "status": "ok",
    "received": 9,
-   "queued": 3,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/hermitageyouth": {
    "status": "ok",
-   "received": 2,
+   "received": 1,
+   "queued": 1,
+   "parsed": 0,
+   "structured": 0,
+   "local": 1,
+   "failures": 0
+  },
+  "https://t.me/s/orientmuseum": {
+   "status": "ok",
+   "received": 3,
    "queued": 2,
    "parsed": 0,
    "structured": 0,
    "local": 2,
    "failures": 0
   },
-  "https://t.me/s/orientmuseum": {
-   "status": "ok",
-   "received": 2,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "local": 1,
-   "failures": 0
-  },
   "https://t.me/s/teobycosmoscow1": {
    "status": "ok",
-   "received": 5,
-   "queued": 1,
+   "received": 4,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
    "failures": 0
   },
   "https://t.me/s/asylummoscow": {
    "status": "ok",
-   "received": 12,
-   "queued": 11,
+   "received": 13,
+   "queued": 12,
    "parsed": 0,
    "structured": 0,
-   "local": 11,
+   "local": 12,
    "failures": 0
   },
   "https://t.me/s/pm_mag": {
@@ -2817,7 +2812,7 @@
   },
   "https://t.me/s/pavilion_rus": {
    "status": "ok",
-   "received": 5,
+   "received": 4,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -2884,15 +2879,16 @@
   },
   "https://t.me/s/insonicspace": {
    "status": "ok",
-   "received": 2,
-   "queued": 0,
+   "received": 3,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/synesthesialab": {
    "status": "ok",
-   "received": 1,
+   "received": 2,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -2917,10 +2913,10 @@
   "https://t.me/s/generativegallery": {
    "status": "ok",
    "received": 7,
-   "queued": 7,
+   "queued": 6,
    "parsed": 0,
    "structured": 0,
-   "local": 7,
+   "local": 6,
    "failures": 0
   },
   "https://t.me/s/media_lacuna": {
@@ -2933,7 +2929,7 @@
   },
   "https://t.me/s/noodome": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -3026,19 +3022,20 @@
   },
   "https://t.me/s/offlineberlin": {
    "status": "ok",
-   "received": 0,
-   "queued": 0,
+   "received": 1,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/reforumspaceberlin": {
    "status": "ok",
-   "received": 6,
-   "queued": 4,
+   "received": 5,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/ReforumTbilisi": {
@@ -3108,7 +3105,7 @@
   },
   "https://t.me/s/kazakhart": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/nomad_lectorium": {
    "status": "ok",
@@ -3121,11 +3118,11 @@
   },
   "https://t.me/s/sxodim": {
    "status": "ok",
-   "received": 8,
-   "queued": 4,
+   "received": 6,
+   "queued": 3,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 3,
    "failures": 0
   },
   "https://t.me/s/kettuz": {
@@ -3139,7 +3136,7 @@
   },
   "https://t.me/s/tashkent_gogo": {
    "status": "ok",
-   "received": 9,
+   "received": 10,
    "queued": 8,
    "parsed": 0,
    "structured": 0,
@@ -3148,7 +3145,7 @@
   },
   "https://t.me/s/humanhouse_event": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -3156,7 +3153,7 @@
   },
   "https://t.me/s/goetheinstituttaschkent": {
    "status": "ok",
-   "received": 6,
+   "received": 7,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -3164,11 +3161,11 @@
   },
   "https://t.me/s/aydatuda": {
    "status": "ok",
-   "received": 3,
-   "queued": 3,
+   "received": 2,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/ohtndocumentarycenter": {
@@ -3190,11 +3187,10 @@
   },
   "https://t.me/s/artha_uz": {
    "status": "ok",
-   "received": 3,
-   "queued": 3,
+   "received": 0,
+   "queued": 0,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
    "failures": 0
   },
   "https://t.me/s/georgiaafisha": {
@@ -3216,11 +3212,11 @@
   },
   "https://t.me/s/auditoria_tbilisi": {
    "status": "ok",
-   "received": 11,
-   "queued": 11,
+   "received": 12,
+   "queued": 12,
    "parsed": 0,
    "structured": 0,
-   "local": 11,
+   "local": 12,
    "failures": 0
   },
   "https://t.me/s/eventmeuk": {
@@ -3242,7 +3238,7 @@
   },
   "https://t.me/s/theatreandsuch": {
    "status": "ok",
-   "received": 2,
+   "received": 1,
    "queued": 0,
    "parsed": 0,
    "structured": 0,
@@ -3259,11 +3255,11 @@
   },
   "https://t.me/s/uaeeventscalendar": {
    "status": "ok",
-   "received": 17,
-   "queued": 11,
+   "received": 15,
+   "queued": 10,
    "parsed": 0,
    "structured": 0,
-   "local": 11,
+   "local": 10,
    "failures": 0
   },
   "https://t.me/s/Dubainsider": {
@@ -3345,16 +3341,16 @@
   },
   "https://t.me/s/gdeart": {
    "status": "ok",
-   "received": 5,
-   "queued": 5,
+   "received": 4,
+   "queued": 4,
    "parsed": 0,
    "structured": 0,
-   "local": 5,
+   "local": 4,
    "failures": 0
   },
   "https://t.me/s/clubidm": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://t.me/s/unioncomposers": {
    "status": "ok",
@@ -3376,25 +3372,25 @@
   },
   "https://t.me/s/voznesenskycenter": {
    "status": "ok",
-   "received": 9,
-   "queued": 4,
+   "received": 5,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 4,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/pschgallery": {
    "status": "ok",
-   "received": 6,
-   "queued": 6,
+   "received": 5,
+   "queued": 5,
    "parsed": 0,
    "structured": 0,
-   "local": 6,
+   "local": 5,
    "failures": 0
   },
   "https://t.me/s/DAFES_platform": {
    "status": "ok",
-   "received": 4,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -3414,7 +3410,7 @@
    "status": "ok",
    "received": 8,
    "queued": 6,
-   "parsed": 0,
+   "parsed": 1,
    "structured": 0,
    "local": 6,
    "failures": 0
@@ -3448,20 +3444,20 @@
   },
   "https://t.me/s/a3gallery": {
    "status": "ok",
-   "received": 4,
-   "queued": 3,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/skbprometheus": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/KaretnikovFoundation": {
@@ -3484,15 +3480,15 @@
   "https://t.me/s/essejazzclub": {
    "status": "ok",
    "received": 3,
-   "queued": 2,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/CulturMoscow": {
    "status": "ok",
-   "received": 8,
+   "received": 9,
    "queued": 7,
    "parsed": 0,
    "structured": 0,
@@ -3501,18 +3497,20 @@
   },
   "https://t.me/s/cyclops_lab": {
    "status": "ok",
-   "received": 0,
-   "queued": 0,
+   "received": 1,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/digitalrain_art": {
    "status": "ok",
-   "received": 2,
-   "queued": 0,
+   "received": 3,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/sonicevents": {
@@ -3533,7 +3531,7 @@
   },
   "https://t.me/s/MODALFIELD": {
    "status": "ok",
-   "received": 2,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -3585,7 +3583,7 @@
   },
   "https://t.me/s/Conservateur_ru": {
    "status": "ok",
-   "received": 4,
+   "received": 3,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -3594,20 +3592,20 @@
   },
   "https://t.me/s/uuMSCA": {
    "status": "ok",
-   "received": 5,
-   "queued": 2,
+   "received": 4,
+   "queued": 1,
    "parsed": 0,
    "structured": 0,
-   "local": 2,
+   "local": 1,
    "failures": 0
   },
   "https://t.me/s/sashafrolovaart": {
    "status": "ok",
-   "received": 4,
-   "queued": 3,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 3,
+   "local": 2,
    "failures": 0
   },
   "https://t.me/s/soundartist_ru": {
@@ -3628,7 +3626,7 @@
   },
   "https://t.me/s/fieldrecordinglibrary": {
    "status": "ok",
-   "received": 1,
+   "received": 4,
    "queued": 1,
    "parsed": 0,
    "structured": 0,
@@ -3741,7 +3739,7 @@
   },
   "https://berlin-atonal.com/": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.rewirefestival.nl/": {
    "status": "ok",
@@ -3761,7 +3759,7 @@
   },
   "https://sonicacts.com/": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.transmediale.de/": {
    "status": "ok",
@@ -3805,7 +3803,7 @@
   },
   "https://www.lightfestival.amsterdam/": {
    "status": "HTTP 421",
-   "failures": 5
+   "failures": 6
   },
   "https://www.teamlab.art/e/": {
    "status": "ok",
@@ -3817,7 +3815,7 @@
   },
   "https://www.signal-fest.ru/": {
    "status": "ConnectionError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.conservatory.ru/concerts": {
    "status": "ok",
@@ -3853,7 +3851,7 @@
   },
   "https://uralconsv.org/": {
    "status": "HTTP 555",
-   "failures": 5
+   "failures": 6
   },
   "https://www.nsglinka.ru/": {
    "status": "ok",
@@ -3864,12 +3862,8 @@
    "failures": 0
   },
   "https://nnovcons.ru/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "HTTP 403",
+   "failures": 1
   },
   "https://rostcons.ru/": {
    "status": "ok",
@@ -3905,7 +3899,7 @@
   },
   "https://dvgii.ru/": {
    "status": "ConnectionError",
-   "failures": 5
+   "failures": 6
   },
   "https://kgii.ru/": {
    "status": "ok",
@@ -3933,7 +3927,7 @@
   },
   "https://ton-center.zapomni.ru/events": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://meloman.ru/calendar/": {
    "status": "ok",
@@ -3992,8 +3986,8 @@
    "failures": 0
   },
   "https://ceammc.tilda.ws": {
-   "status": "HTTP 456",
-   "failures": 5
+   "status": "HTTP 402",
+   "failures": 6
   },
   "https://ceam.space/": {
    "status": "ok",
@@ -4045,11 +4039,11 @@
   },
   "https://inagrm.com/shift": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.maisondelaradioetdelamusique.fr/?mid=402": {
    "status": "ReadTimeout",
-   "failures": 1
+   "failures": 2
   },
   "https://electropresence.com/en/liens/evenement?epoque=futur&page=1": {
    "status": "ok",
@@ -4084,8 +4078,12 @@
    "failures": 0
   },
   "https://www.mantisfestival.com/": {
-   "status": "HTTP 429",
-   "failures": 1
+   "status": "ok",
+   "received": 1,
+   "queued": 1,
+   "parsed": 0,
+   "structured": 0,
+   "failures": 0
   },
   "https://www.bozar.be/en/calendar": {
    "status": "ok",
@@ -4196,19 +4194,23 @@
   },
   "https://kuryokhin.center/events": {
    "status": "ConnectionError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.newhollandsp.ru/events/": {
-   "status": "ConnectTimeout",
-   "failures": 2
+   "status": "ok",
+   "received": 1,
+   "queued": 1,
+   "parsed": 0,
+   "structured": 0,
+   "failures": 0
   },
   "https://sevcableport.ru/ru/events": {
    "status": "HTTP 404",
-   "failures": 5
+   "failures": 6
   },
   "https://arsenal-museum.ru/events/": {
    "status": "ConnectionError",
-   "failures": 5
+   "failures": 6
   },
   "https://yeltsin.ru/affair/": {
    "status": "ok",
@@ -4221,7 +4223,7 @@
   },
   "https://sinaracenter.ru/events/": {
    "status": "ConnectionError",
-   "failures": 5
+   "failures": 6
   },
   "https://s-m-e-n-a.org/events": {
    "status": "ok",
@@ -4241,52 +4243,28 @@
    "failures": 0
   },
   "https://kudago.com/msk/exhibitions/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "ConnectionError",
+   "failures": 1
   },
   "https://kudago.com/spb/exhibitions/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "ConnectionError",
+   "failures": 1
   },
   "https://kudago.com/ekb/exhibitions/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "ConnectionError",
+   "failures": 1
   },
   "https://kudago.com/kzn/exhibitions/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "ConnectionError",
+   "failures": 1
   },
   "https://kudago.com/nnv/exhibitions/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "ConnectionError",
+   "failures": 1
   },
   "https://kudago.com/nsk/exhibitions/": {
-   "status": "ok",
-   "received": 1,
-   "queued": 1,
-   "parsed": 0,
-   "structured": 0,
-   "failures": 0
+   "status": "ConnectionError",
+   "failures": 1
   },
   "https://kudago.com/vlv/exhibitions/": {
    "status": "ok",
@@ -4347,7 +4325,7 @@
   },
   "https://www.frieze.com/fairs": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://www.tate.org.uk/whats-on": {
    "status": "ok",
@@ -4359,7 +4337,7 @@
   },
   "https://www.moma.org/calendar/exhibitions": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://www.mori.art.museum/en/exhibitions/": {
    "status": "ok",
@@ -4387,7 +4365,7 @@
   },
   "https://www.fondationlouisvuitton.fr/en/events": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://www.sharjahart.org/": {
    "status": "ok",
@@ -4511,7 +4489,7 @@
   },
   "https://mira1.ru/": {
    "status": "ConnectTimeout",
-   "failures": 5
+   "failures": 6
   },
   "https://tikhaya.org/": {
    "status": "ok",
@@ -4539,7 +4517,7 @@
   },
   "https://cc19.org/about/": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://c52.space": {
    "status": "ok",
@@ -4550,8 +4528,12 @@
    "failures": 0
   },
   "https://stzv.ru/": {
-   "status": "ConnectTimeout",
-   "failures": 2
+   "status": "ok",
+   "received": 1,
+   "queued": 1,
+   "parsed": 0,
+   "structured": 0,
+   "failures": 0
   },
   "https://8studios.ru/": {
    "status": "ok",
@@ -4618,8 +4600,12 @@
    "failures": 0
   },
   "https://en.beatfilmfestival.ru/programs": {
-   "status": "ConnectTimeout",
-   "failures": 1
+   "status": "ok",
+   "received": 1,
+   "queued": 1,
+   "parsed": 0,
+   "structured": 0,
+   "failures": 0
   },
   "https://mayakfestival.ru/": {
    "status": "ok",
@@ -4855,7 +4841,7 @@
   },
   "https://www.culture.ru/afisha/krasnoyarskiy-kray/vistavki": {
    "status": "ConnectionError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.sobaka.ru/nsk/entertainment/art": {
    "status": "ok",
@@ -4891,7 +4877,7 @@
   },
   "https://v-serbii.com/activities/events": {
    "status": "ConnectTimeout",
-   "failures": 5
+   "failures": 6
   },
   "https://samokatus.ru/belgrad-kultura": {
    "status": "ok",
@@ -4919,7 +4905,7 @@
   },
   "https://yarat.az/en/": {
    "status": "HTTP 404",
-   "failures": 5
+   "failures": 6
   },
   "https://msub.org.rs/en/": {
    "status": "ok",
@@ -4997,15 +4983,15 @@
   },
   "https://ocula.com/institutions/ucca-center-for-contemporary-art/exhibitions/": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://ocula.com/institutions/sema-seoul-museum-of-art/exhibitions/": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://ocula.com/institutions/serpentine-gallery-london/exhibitions/": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://myartguides.com/exhibitions/": {
    "status": "ok",
@@ -5108,7 +5094,7 @@
   },
   "https://www.southbankcentre.co.uk/whats-on": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://transmediale.de/en": {
    "status": "ok",
@@ -5184,7 +5170,7 @@
   },
   "https://www.stedelijk.nl/en/exhibitions": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.eyefilm.nl/en/whats-on": {
    "status": "ok",
@@ -5261,11 +5247,11 @@
   },
   "https://pirellihangarbicocca.org/en/exhibitions/": {
    "status": "ReadTimeout",
-   "failures": 5
+   "failures": 6
   },
   "https://www.fondazioneprada.org/": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://www.triennale.org/en/events": {
    "status": "ok",
@@ -5352,11 +5338,11 @@
   },
   "https://www.powerstationofart.com/en/exhibitions": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.mot-art-museum.jp/en/exhibitions/": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://www.ntticc.or.jp/en/": {
    "status": "ok",
@@ -5367,8 +5353,12 @@
    "failures": 0
   },
   "https://www.mmca.go.kr/eng/": {
-   "status": "ConnectTimeout",
-   "failures": 1
+   "status": "ok",
+   "received": 1,
+   "queued": 1,
+   "parsed": 0,
+   "structured": 0,
+   "failures": 0
   },
   "https://artsonje.org/en/": {
    "status": "ok",
@@ -5380,11 +5370,11 @@
   },
   "https://www.taikwun.hk/en/programme": {
    "status": "ValueError",
-   "failures": 5
+   "failures": 6
   },
   "https://www.louvreabudhabi.ae/en/whats-on": {
    "status": "HTTP 403",
-   "failures": 5
+   "failures": 6
   },
   "https://alserkal.online/whats-on": {
    "status": "ok",
@@ -5405,7 +5395,7 @@
   },
   "https://istanbulmodern.org/en/exhibitions": {
    "status": "ConnectTimeout",
-   "failures": 5
+   "failures": 6
   },
   "https://www.arter.org.tr/en": {
    "status": "ok",
@@ -5418,7 +5408,7 @@
   },
   "https://www.e-flux.com/rss/announcements/": {
    "status": "HTTP 404",
-   "failures": 5
+   "failures": 6
   },
   "https://www.artforum.com/feed/": {
    "status": "ok",
@@ -5438,12 +5428,12 @@
   },
   "https://hyperallergic.com/feed/": {
    "status": "ok",
-   "received": 12,
-   "queued": 8,
+   "received": 11,
+   "queued": 9,
    "parsed": 0,
    "structured": 0,
    "via": "https://hyperallergic.com/latest/rss/",
-   "local": 8,
+   "local": 9,
    "failures": 0
   },
   "https://artreview.com/feed/": {
@@ -5458,7 +5448,7 @@
   },
   "https://www.artnews.com/feed/": {
    "status": "ok",
-   "received": 8,
+   "received": 9,
    "queued": 5,
    "parsed": 0,
    "structured": 0,
@@ -5484,11 +5474,11 @@
   },
   "https://www.contemporaryartdaily.com/feed/": {
    "status": "ok",
-   "received": 2,
-   "queued": 1,
+   "received": 3,
+   "queued": 2,
    "parsed": 0,
    "structured": 0,
-   "local": 1,
+   "local": 2,
    "failures": 0
   },
   "https://thequietus.com/feed": {
@@ -5499,33 +5489,6 @@
    "structured": 0,
    "local": 4,
    "failures": 0
-  }
- },
- "second_pass": {
-  "checked": "2026-12-31T12:50:57.593410+00:00",
-  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
-  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
-  "snapshot": "401761b2d3800bacb842dd86bd81c9bfdbfc73ba29d18c3936d9ef7f4883fd8b",
-  "content": "e86c5b77930d76865c242b0844a59f09a744f4b1233c651661a1e7ff9f2efd64",
-  "received": 806,
-  "analyzed": 806,
-  "fresh": 169,
-  "reused": 637,
-  "pending": 795,
-  "added": 2,
-  "decisions": {
-   "insufficient_evidence": 795,
-   "existing": 3,
-   "new": 1,
-   "no_event": 7
-  },
-  "pending_reasons": {
-   "no_art_signal": 292,
-   "no_confirmed_start": 430,
-   "unverified_fields": 37,
-   "no_event_signal": 10,
-   "no_confirmed_time": 11,
-   "change_or_open_call": 15
   }
  }
 }

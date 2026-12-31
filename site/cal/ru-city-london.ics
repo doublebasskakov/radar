@@ -7,21 +7,58 @@ X-WR-CALNAME:Радар — Россия · city-london
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:edward-enninful-exhibition-london@afisha-art
-DTSTAMP:20261120T180310Z
-DTSTART;VALUE=DATE:20261120
-DTEND;VALUE=DATE:20261121
-SUMMARY:Выставка Эдварда Эннинфула
-LOCATION:Галерея Тейт\, Лондон
-DESCRIPTION:Экспозиция\, посвященная вкладу Э
- дварда Эннинфула в моду и визуальную ку
- льтуру 1990-х годов.\nЭдвард Эннинфул\nhttps://
- theblueprint.ru/culture/art/tate-90s
-URL:https://doublebasskakov.github.io/radar/#e=edward-enninful-exhibition
+UID:architecture-on-stage-onkruid-london@afisha-art
+DTSTAMP:20261231T213939Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Architecture on Stage: Onkruid
+LOCATION:Лондон
+DESCRIPTION:The team behind Belgium’s Horst Arts & Music festival – c
+ elebrated for its experimental stages and pavilions – discuss how they 
+ transformed a former military base into a thriving public space.\n\nhttps
+ ://www.barbican.org.uk/whats-on/art-design
+URL:https://doublebasskakov.github.io/radar/#e=architecture-on-stage-onkr
+ uid-london
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Architecture on Stage: Onkruid
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:talking-fashion-robert-wun-london@afisha-art
+DTSTAMP:20261231T213939Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Talking Fashion: Robert Wun
+LOCATION:Лондон
+DESCRIPTION:Combining sculptural forms and intricate details with concept
+ ual storytelling collections\, designer Robert Wun joins us as the first 
+ speaker in our new live conversations series.\n\nhttps://www.barbican.org
+ .uk/whats-on/art-design
+URL:https://doublebasskakov.github.io/radar/#e=talking-fashion-robert-wun
  -london
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Выставка Эдварда Эннинфула
+DESCRIPTION:Talking Fashion: Robert Wun
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ryman-in-rhythm-soweto-kinch-london@afisha-art
+DTSTAMP:20261231T213939Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Ryman in Rhythm: Soweto Kinch
+LOCATION:Лондон
+DESCRIPTION:Join us for this intimate performance in the gallery by inter
+ disciplinary and movement artist Soweto Kinch as he responds to the work 
+ of Robert Ryman.\n\nhttps://www.barbican.org.uk/whats-on/art-design
+URL:https://doublebasskakov.github.io/radar/#e=ryman-in-rhythm-soweto-kin
+ ch-london
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ryman in Rhythm: Soweto Kinch
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
