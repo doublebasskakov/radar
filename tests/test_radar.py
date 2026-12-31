@@ -563,3 +563,49 @@ def test_primary_program_requires_matching_title_and_local_time():
     show, = e.page_events(announcement_sample("Open Range, Berlin"), page)
     assert (show["city"], show["start"], show["time"]) == ("Берлин", "2027-01-29", "13:00")
     assert not list(e.page_events(announcement_sample("Another title, Berlin"), page))
+
+
+def test_merge_keeps_evidence_and_respects_other_performances():
+    assert not robot.fits_art_focus({"title": "Новогодний музыкальный сюрприз"})
+    assert robot.fits_art_focus({"title": "Фестиваль новой музыки"})
+    base = dict(id="primary", start="2027-04-04", time="19:00", city="Москва", cat="music", venue="Камерный зал",
+                title="Лаборатория Musica sacra nova: Île Thélème Ensemble", who="Île Thélème Ensemble", src="https://venue.test/item")
+    other = dict(base, id="copy", title="Musica sacra nova: Île Thélème Ensemble", festival="Лаборатория Musica sacra nova",
+                 time=None, _art_evidence="Студия новой музыки")
+    events = [other, base, dict(base, id="evening", time="21:00")]
+    assert robot.dedupe(events) == 1
+    assert base["aliases"] == ["copy"] and robot.fits_art_focus(base)
+    assert {e["time"] for e in events} == {"19:00", "21:00"}
+
+
+def test_opera_calendar_anchors_year_and_weekday():
+    from scraper import evidence as e
+    sample = announcement_sample("19 и 20 января 2027 Вайнберг «Портрет» в Новой Опере. Эксперимент с искусственным интеллектом.")
+    url = "https://novayaopera.ru/plays/opera/portret/"
+    html = ('<title>Опера Портрет: купить билет</title> Портрет ближайшие ДАТЫ '
+            '<div class="afisha-list-item-date-num">19.01</div><div class="afisha-list-item-date-num-desc">Вт 19.00</div>'
+            '<div class="afisha-list-item-date-num">20.02</div><div class="afisha-list-item-date-num-desc">Сб 19.00</div>')
+    assert [s["start"] for s in e.page_events(sample, (url, html))] == ["2027-01-19", "2027-02-20"]
+    assert not list(e.page_events(sample, (url, html.replace("Вт", "Чт"))))
+
+
+def test_cached_negative_can_be_resolved_by_source(monkeypatch, tmp_path):
+    from scraper import inference as inf, evidence as e, local_api
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(robot, "DATA", tmp_path)
+    monkeypatch.setattr(robot, "STATE_FILE", tmp_path / "state.json")
+    monkeypatch.setattr(robot, "EVENTS_FILE", tmp_path / "events.json")
+    row = announcement_sample("Программа фестиваля новой музыки")
+    key = local_api.identity(row["key"])
+    robot.save_json(inf.QUEUE, [row])
+    robot.save_json(robot.STATE_FILE, {"seen": []})
+    robot.save_json(robot.EVENTS_FILE, [])
+    robot.save_json(tmp_path / "inference.json", dict(model=inf.MODEL, revision=inf.REV,
+                    outcomes={key: "insufficient_evidence"}, fingerprints={key: inf.fingerprint(row)}))
+    card = e.event("Вечер новой музыки", "music", "Камерный зал", "Москва", dt.date(2027, 1, 23),
+                   "20:00", "https://venue.test/item", "Экспериментальная музыка")
+    monkeypatch.setattr(e, "recover", lambda *args: ({key: [card]}, {key: {"state": "confirmed"}}))
+    inf.combine(research=True)
+    assert robot.load_json(inf.QUEUE, None) == []
+    assert robot.load_json(tmp_path / "source_review.json", None)["outcomes"][key]["added"] == 1
+    assert robot.load_json(robot.EVENTS_FILE, [])[0]["start"] == "2027-01-23"
