@@ -7,8 +7,31 @@ X-WR-CALNAME:Радар — Россия · cat-music
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:sixth-multimedia-festival-biomechanics-moscow@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270215T170000Z
+DTEND:20270215T190000Z
+SUMMARY:Открытие: Шестой мультимедийный фе
+ стиваль «Биомеханика»
+LOCATION:ЦЭАМ / Московская консерватория\, Б
+ ольшая Никитская\, 13/6\, Москва
+DESCRIPTION:Масштабный фестиваль современно
+ й электроакустической музыки и мультим
+ едийного искусства\, организованный Цен
+ тром электроакустической музыки.\nЦЭАМ\n
+ https://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=sixth-multimedia-festival-
+ biomechanics-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Шестой мультимедийный 
+ фестиваль «Биомеханика»
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:biomechanika-6-vacuum@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270309T160000Z
 DTEND:20270309T180000Z
 SUMMARY:Концерт-презентация Игната Красико
@@ -30,8 +53,48 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:otkrytie-festivala-biomehanika-moscow@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270215T170000Z
+DTEND:20270215T190000Z
+SUMMARY:Открытие фестиваля «Биомеханика»
+LOCATION:Рахманиновский зал Московской кон
+ серватории\, Москва
+DESCRIPTION:Концерт фестиваля электроакусти
+ ческой и мультимедийной музыки «Биомех
+ аника».\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=otkrytie-festivala-biomeha
+ nika-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие фестиваля «Биомеханика
+ »
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:zakrytie-festivala-biomehanika-moscow@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270315T120000Z
+DTEND:20270315T140000Z
+SUMMARY:Закрытие фестиваля «Биомеханика»
+LOCATION:Рахманиновский зал Московской кон
+ серватории\, Москва
+DESCRIPTION:Концерт фестиваля электроакусти
+ ческой и мультимедийной музыки «Биомех
+ аника».\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=zakrytie-festivala-biomeha
+ nika-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Закрытие фестиваля «Биомеханика
+ »
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:komorebi-multimedia-concert-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
 SUMMARY:Мультимедийный концерт «Коморэби»
@@ -53,7 +116,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hodi-la-i-zba-acoustic-concert-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270115T163000Z
 DTEND:20270115T183000Z
 SUMMARY:hodíla ízba. Акустический концерт
@@ -73,7 +136,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:biomechanika-6-electric-dreams@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270203T160000Z
 DTEND:20270203T180000Z
 SUMMARY:Электрические сны
@@ -92,7 +155,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kitai-instrukcia-k-garmonii-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270129T163000Z
 DTEND:20270129T183000Z
 SUMMARY:Китай: инструкция к гармонии
@@ -114,7 +177,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sound-up-sense-of-senses-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270214T140000Z
 DTEND:20270214T160000Z
 SUMMARY:SOUND UP sense of senses
@@ -133,7 +196,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sound-up-sense-of-senses-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270214T170000Z
 DTEND:20270214T190000Z
 SUMMARY:SOUND UP sense of senses
@@ -152,7 +215,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:v-starinnom-stile-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270124T160000Z
 DTEND:20270124T180000Z
 SUMMARY:В старинном стиле
@@ -170,7 +233,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:prekrasnoe-zdanie-i-predcuvstvia-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270127T160000Z
 DTEND:20270127T180000Z
 SUMMARY:Прекрасное здание и предчувствия
@@ -189,28 +252,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:otkrytie-festivala-biomehanika-moscow@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART:20270215T170000Z
-DTEND:20270215T190000Z
-SUMMARY:Открытие фестиваля «Биомеханика»
-LOCATION:Рахманиновский зал Московской кон
- серватории\, Москва
-DESCRIPTION:Концерт фестиваля электроакусти
- ческой и мультимедийной музыки «Биомех
- аника».\n\nhttps://ceam.space/biomechanic/
-URL:https://doublebasskakov.github.io/radar/#e=otkrytie-festivala-biomeha
- nika-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Открытие фестиваля «Биомеханика
- »
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:utraty-i-utesenia-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270303T160000Z
 DTEND:20270303T180000Z
 SUMMARY:Утраты и утешения
@@ -228,7 +271,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:debussi-metner-pesson-brams-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270112T163000Z
 DTEND:20270112T183000Z
 SUMMARY:Дебюсси\, Метнер\, Пессон\, Брамс
@@ -243,8 +286,80 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:alessandro-perini-interplay-moscow@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270225T163000Z
+DTEND:20270225T183000Z
+SUMMARY:Алессандро Перини. Interplay
+LOCATION:ДК Рассвет\, Москва
+DESCRIPTION:Программа Центра электроакустич
+ еской музыки Московской консерватории.\
+ nЦЭАМ\nhttps://ceam.space/interplay/
+URL:https://doublebasskakov.github.io/radar/#e=alessandro-perini-interpla
+ y-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Алессандро Перини. Interplay
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:effekt-maatnika-zamedlenie-moscow-2@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270220T170000Z
+DTEND:20270220T190000Z
+SUMMARY:Эффект маятника. Замедление
+LOCATION:Арт-пространство "Артемьев"\, Москв
+ а
+DESCRIPTION:\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=effekt-maatnika-zamedlenie
+ -moscow-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Эффект маятника. Замедление
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:utraty-i-utesenia-moscow-2@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270303T160000Z
+DTEND:20270303T180000Z
+SUMMARY:Утраты и утешения
+LOCATION:Московский театр "Новая опера" им. Е
+ . В. Колобова\, Москва
+DESCRIPTION:\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=utraty-i-utesenia-moscow-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Утраты и утешения
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:koncert-prezentacia-ignata-krasikova-p-esy-dla-klarnetov-sak-moscow-2
+ @afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270309T160000Z
+DTEND:20270309T180000Z
+SUMMARY:Концерт-презентация Игната Красико
+ ва. Пьесы для кларнетов\, саксофонов и эл
+ ектроники
+LOCATION:Московская филармония\, Москва
+DESCRIPTION:\n\nhttps://ceam.space/biomechanic/
+URL:https://doublebasskakov.github.io/radar/#e=koncert-prezentacia-ignata
+ -krasikova-p-esy-dla-klarnetov-sak-moscow-2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Концерт-презентация Игната Краси
+ кова. Пьесы для кларнетов\, саксофонов и 
+ электроники
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:musica-sacra-nova-lab-i-le-the-le-me-ensemble-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270404T160000Z
 DTEND:20270404T180000Z
 SUMMARY:Священные танцы. Лаборатория Musica Sacr
@@ -266,7 +381,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:musica-sacra-nova-lab-n-caged-vacuum-string-quartet-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270305T160000Z
 DTEND:20270305T180000Z
 SUMMARY:Проповеди\, притчи и молитвы. Лабора
@@ -289,7 +404,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:muzyka-peremen-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270122T170000Z
 DTEND:20270122T190000Z
 SUMMARY:Музыка перемен
@@ -308,7 +423,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:muzyka-peremen-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270123T170000Z
 DTEND:20270123T190000Z
 SUMMARY:Музыка перемен
@@ -328,7 +443,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:a-midsummer-night-s-dream-schoenberg-kancheli-desyatnikov-moscow@afis
  ha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270307T160000Z
 DTEND:20270307T180000Z
 SUMMARY:Сон в летнюю ночь: Шёнберг\, Канчели\
@@ -349,26 +464,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:alessandro-perini-interplay-moscow@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART:20270225T163000Z
-DTEND:20270225T183000Z
-SUMMARY:Алессандро Перини. Interplay
-LOCATION:ДК Рассвет\, Москва
-DESCRIPTION:Программа Центра электроакустич
- еской музыки Московской консерватории.\
- nЦЭАМ\nhttps://ceam.space/interplay/
-URL:https://doublebasskakov.github.io/radar/#e=alessandro-perini-interpla
- y-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Алессандро Перини. Interplay
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:effekt-maatnika-zamedlenie-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270220T170000Z
 DTEND:20270220T190000Z
 SUMMARY:Эффект маятника. Замедление
@@ -387,7 +484,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ansambl-solistov-studia-novoi-muzyki-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270121T160000Z
 DTEND:20270121T180000Z
 SUMMARY:Шуберт после Шуберта. К 230-летию со д
@@ -410,7 +507,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:vladimir-martynov-kniga-peremen-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270122T160000Z
 DTEND:20270122T180000Z
 SUMMARY:Владимир Мартынов. Книга перемен
@@ -428,7 +525,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dyhanie-sveta-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270214T160000Z
 DTEND:20270214T180000Z
 SUMMARY:Дыхание света
@@ -446,7 +543,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:drugoe-prostranstvo-k-95-letiu-so-dna-rojdenia-gennadia-rojd-moscow@a
  fisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270217T160000Z
 DTEND:20270217T180000Z
 SUMMARY:Другое пространство. К 95-летию со дн
@@ -467,7 +564,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:moskovskii-ansambl-sovremennoi-muzyki-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270220T160000Z
 DTEND:20270220T180000Z
 SUMMARY:Московский Ансамбль Современной Му
@@ -487,7 +584,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nocnye-metamorfozy-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270221T160000Z
 DTEND:20270221T180000Z
 SUMMARY:Ночные метаморфозы
@@ -504,7 +601,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:novaa-muzyka-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270223T160000Z
 DTEND:20270223T180000Z
 SUMMARY:Новая музыка
@@ -521,7 +618,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mecislav-vai-nberg-vse-kvartety-3-i-god-cikla-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270226T160000Z
 DTEND:20270226T180000Z
 SUMMARY:Мечислав Вайнберг. Все квартеты (3-й 
@@ -541,7 +638,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ansambl-im-spiegel-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270313T160000Z
 DTEND:20270313T180000Z
 SUMMARY:Ансамбль im Spiegel
@@ -558,7 +655,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:novaa-muzyka-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270316T160000Z
 DTEND:20270316T180000Z
 SUMMARY:Новая музыка
@@ -576,7 +673,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:drugoe-prostranstvo-k-95-letiu-so-dna-rojdenia-gennadia-rojd-moscow-2
  @afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270318T160000Z
 DTEND:20270318T180000Z
 SUMMARY:Другое пространство. К 95-летию со дн
@@ -597,7 +694,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:siausee-eho-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270321T160000Z
 DTEND:20270321T180000Z
 SUMMARY:Сияющее эхо
@@ -614,7 +711,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:muzyka-kotoruu-my-poterali-5-i-god-cikla-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270324T160000Z
 DTEND:20270324T180000Z
 SUMMARY:Музыка\, которую мы потеряли (5-й год 
@@ -634,7 +731,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:avangard-i-novaa-prostota-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270326T160000Z
 DTEND:20270326T180000Z
 SUMMARY:Авангард и новая простота
@@ -652,7 +749,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gorod-sad-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270401T160000Z
 DTEND:20270401T180000Z
 SUMMARY:Город-сад
@@ -669,7 +766,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ansambl-im-spiegel-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270413T160000Z
 DTEND:20270413T180000Z
 SUMMARY:Ансамбль im Spiegel
@@ -687,7 +784,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:moskovskii-ansambl-sovremennoi-muzyki-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270419T160000Z
 DTEND:20270419T180000Z
 SUMMARY:Московский Ансамбль Современной Му
@@ -707,7 +804,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:muzyka-kotoruu-my-poterali-5-i-god-cikla-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270421T160000Z
 DTEND:20270421T180000Z
 SUMMARY:Музыка\, которую мы потеряли (5-й год 
@@ -728,7 +825,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:festival-novyi-god-v-konservatorii-happy-new-music-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270113T160000Z
 DTEND:20270113T180000Z
 SUMMARY:Фестиваль «Новый год в консерватор
@@ -751,7 +848,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ansambl-solistov-studia-novoi-muzyki-moscow-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270211T160000Z
 DTEND:20270211T180000Z
 SUMMARY:Ансамбль солистов «Студия новой му
@@ -773,7 +870,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:intuitivnaa-muzyka-stokhauzena-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270118T170000Z
 DTEND:20270118T190000Z
 SUMMARY:Интуитивная музыка Штокхаузена
@@ -790,7 +887,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nedela-sovremennoi-muzyki-prostranstvo-i-dvijenie-immensa-mu-moscow@a
  fisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270115T170000Z
 DTEND:20270115T190000Z
 SUMMARY:Неделя современной музыки «Простра
@@ -809,7 +906,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nedela-sovremennoi-muzyki-pei-zaji-voobrajenia-alina-ejakova-moscow@a
  fisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270116T170000Z
 DTEND:20270116T190000Z
 SUMMARY:Неделя современной музыки «Пейзажи
@@ -829,7 +926,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nedela-sovremennoi-muzyki-karta-golosov-noe-sis-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270117T170000Z
 DTEND:20270117T190000Z
 SUMMARY:Неделя современной музыки «Карта г
@@ -846,51 +943,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sixth-multimedia-festival-biomechanics-moscow@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:Открытие: Шестой мультимедийный фе
- стиваль «Биомеханика»
-LOCATION:ЦЭАМ / Московская консерватория\, Б
- ольшая Никитская\, 13/6\, Москва
-DESCRIPTION:Масштабный фестиваль современно
- й электроакустической музыки и мультим
- едийного искусства\, организованный Цен
- тром электроакустической музыки.\nЦЭАМ\n
- https://ceam.space/biomechanic/
-URL:https://doublebasskakov.github.io/radar/#e=sixth-multimedia-festival-
- biomechanics-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Открытие: Шестой мультимедийный 
- фестиваль «Биомеханика»
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:zakrytie-festivala-biomehanika-moscow@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART;VALUE=DATE:20270315
-DTEND;VALUE=DATE:20270316
-SUMMARY:Закрытие фестиваля «Биомеханика»
-LOCATION:Рахманиновский зал Московской кон
- серватории\, Москва
-DESCRIPTION:Концерт фестиваля электроакусти
- ческой и мультимедийной музыки «Биомех
- аника».\n\nhttps://ceam.space/biomechanic/
-URL:https://doublebasskakov.github.io/radar/#e=zakrytie-festivala-biomeha
- nika-moscow
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Закрытие фестиваля «Биомеханика
- »
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:stravinsky-the-rake-s-progress-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
 SUMMARY:Стравинский. «Похождения повесы»
@@ -913,7 +967,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sveshnikov-chorus-90th-anniversary-knaifel-smirnov-falik-moscow@afish
  a-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:К 90-летию Госхора имени Свешникова: 
@@ -938,7 +992,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sveshnikov-chorus-90th-anniversary-schnittke-shchedrin-shost-moscow@a
  fisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 SUMMARY:К 90-летию Госхора: Шнитке\, Щедрин\, Ш
@@ -962,7 +1016,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:musica-sacra-nova-lab-berlinsky-quartet-moscow@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Лаборатория Musica sacra nova: Квартет имен

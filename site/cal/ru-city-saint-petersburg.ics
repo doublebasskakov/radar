@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:spb-lakhta-splaces-third-nature@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20261023T070000Z
 DTEND:20261023T090000Z
 SUMMARY:Открытие: Третья природа
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-as-the-world-gathers-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20261113T080000Z
 DTEND:20261113T100000Z
 SUMMARY:Открытие: Выставка «Пока собираетс
@@ -54,7 +54,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:erarta-prize-2027-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270205T080000Z
 DTEND:20270205T100000Z
 SUMMARY:Открытие: Эрарта Премия — 2027
@@ -75,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:komorebi-multimedia-concert-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
 SUMMARY:Мультимедийный концерт «Коморэби»
@@ -97,7 +97,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:intertwinings-textile-art-objects-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20260904T080000Z
 DTEND:20260904T100000Z
 SUMMARY:Открытие: Переплетения. Арт-объекты
@@ -123,7 +123,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:elektricestvo-koncert-laboratorii-eksperimental-nogo-zvuka-saint-pete
  rs@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270131T160000Z
 DTEND:20270131T180000Z
 SUMMARY:Электричество. Концерт Лаборатории
@@ -145,7 +145,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:petr-zaytsev-life-forms-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20261107T080000Z
 DTEND:20261107T100000Z
 SUMMARY:Открытие: Петр Зайцев. Формы жизни
@@ -168,7 +168,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a-l-p-h-a-04-01-ishodnyi-kod-festivala-gamma-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270104T200000Z
 DTEND:20270104T220000Z
 SUMMARY:ALPHA. Исходный код фестиваля GAMMA
@@ -185,8 +185,30 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:golova-noga-vystavka-sovremennogo-iskusstva-saint-peters@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270102T080000Z
+DTEND:20270102T100000Z
+SUMMARY:Открытие: Голова-нога. Выставка сов
+ ременного искусства
+LOCATION:Центр книги и графики\, Литейный пр
+ осп.\, 55\, Санкт-Петербург
+DESCRIPTION:Живопись\, Графика\, Скульптура\, И
+ нсталляция\, Объект\, Современное искусс
+ тво.\n\nhttps://www.afisha.ru/exhibition/golova-noga-vystavka-sovremen
+ nogo-iskusstva-1017354/
+URL:https://doublebasskakov.github.io/radar/#e=golova-noga-vystavka-sovre
+ mennogo-iskusstva-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Голова-нога. Выставка с
+ овременного искусства
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:mei-erhol-d-cujoi-teatr-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270105T163000Z
 DTEND:20270105T183000Z
 SUMMARY:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
@@ -205,7 +227,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mei-erhol-d-cujoi-teatr-saint-peters-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270106T163000Z
 DTEND:20270106T183000Z
 SUMMARY:МЕЙЕРХОЛЬД. ЧУЖОЙ ТЕАТР
@@ -224,7 +246,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:piavki-saint-peters-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270112T170000Z
 DTEND:20270112T190000Z
 SUMMARY:ПИЯВКИ
@@ -242,7 +264,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mediaplei-s-dialog-tre-h-media-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270123T160000Z
 DTEND:20270123T180000Z
 SUMMARY:МЕДИАПЛЭЙС: Диалог трёх медиа
@@ -260,8 +282,29 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:zina-nikolaeva-kantatnyi-zoopark-saint-peters@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270104T080000Z
+DTEND:20270104T100000Z
+SUMMARY:Зина Николаева. Кантатный зоопарк
+LOCATION:Концертный зал в здании Екатеринин
+ ского собрания\, наб. канала Грибоедова\,
+  88–90\, Санкт-Петербург
+DESCRIPTION:Инсталляция\, Современное искусс
+ тво.\n\nhttps://www.afisha.ru/exhibition/zina-nikolaeva-kantatniy-zoop
+ ark-1017744/
+URL:https://doublebasskakov.github.io/radar/#e=zina-nikolaeva-kantatnyi-z
+ oopark-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Зина Николаева. Кантатный зоопар
+ к
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:skaz-pro-petra-tvorenie-i-navodnenie-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270130T150000Z
 DTEND:20270130T170000Z
 SUMMARY:Сказ про Петра творение и наводнени
@@ -282,7 +325,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nazlo-gravitacii-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270109T130000Z
 DTEND:20270109T150000Z
 SUMMARY:Назло гравитации
@@ -301,7 +344,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:eto-britni-bic-forum-spektakl-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270122T170000Z
 DTEND:20270122T190000Z
 SUMMARY:Это Бритни\, бич! Форум-спектакль
@@ -320,7 +363,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:piavki-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270111T170000Z
 DTEND:20270111T190000Z
 SUMMARY:Пиявки
@@ -338,7 +381,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a-zdes-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270206T160000Z
 DTEND:20270206T180000Z
 SUMMARY:Я здесь
@@ -355,7 +398,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:severnye-cudesa-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270106T090000Z
 DTEND:20270106T110000Z
 SUMMARY:Северные чудеса
@@ -374,7 +417,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-motylek-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270123T160000Z
 DTEND:20270123T180000Z
 SUMMARY:Каннон Данс. «Мотылек»
@@ -392,7 +435,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-frei-a-paradigma-lubvi-kredo-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270118T160000Z
 DTEND:20270118T180000Z
 SUMMARY:Каннон Данс. «Фрейя. Парадигма любв
@@ -413,7 +456,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bar-oko-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270227T160000Z
 DTEND:20270227T180000Z
 SUMMARY:Бар.око
@@ -430,7 +473,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-besserdecnost-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270227T140000Z
 DTEND:20270227T160000Z
 SUMMARY:Каннон Данс. «Бессердечность»
@@ -448,7 +491,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-spektakl-balet-ki-motylek-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270119T160000Z
 DTEND:20270119T180000Z
 SUMMARY:Каннон Данс. Спектакль-балет «КИ»\, 
@@ -469,7 +512,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kannon-dans-frei-a-paradigma-lubvi-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270123T140000Z
 DTEND:20270123T160000Z
 SUMMARY:Каннон Данс. «Фрейя. Парадигма любв
@@ -489,7 +532,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snegopady-saint-peters-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270102T100000Z
 DTEND:20270102T120000Z
 SUMMARY:Снегопады
@@ -506,7 +549,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:homo-omon-eho-budusego-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270226T163000Z
 DTEND:20270226T183000Z
 SUMMARY:Hоmo Omon. Эхо будущего
@@ -524,7 +567,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pol-skii-kur-er-v-3-0-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270123T170000Z
 DTEND:20270123T190000Z
 SUMMARY:Польский курьер V.3.0
@@ -542,7 +585,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:les-ojidanie-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270217T163000Z
 DTEND:20270217T183000Z
 SUMMARY:Лес. Ожидание
@@ -559,7 +602,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:s-carl-zom-bukovski-za-barnoi-stoi-koi-saint-peters-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270102T160000Z
 DTEND:20270102T180000Z
 SUMMARY:С Чарльзом Буковски за барной стойк
@@ -579,7 +622,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ujin-po-dostoevski-pri-svecah-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270114T163000Z
 DTEND:20270114T183000Z
 SUMMARY:Ужин по-Достоевски при свечах
@@ -598,7 +641,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sentimental-nyi-balet-na-muzyku-sergea-kure-hina-saint-peters@afisha-
  art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270107T160000Z
 DTEND:20270107T180000Z
 SUMMARY:Сентиментальный балет на музыку Се
@@ -619,7 +662,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-2@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270109T160000Z
 DTEND:20270109T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -643,7 +686,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-3@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270110T150000Z
 DTEND:20270110T170000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -667,7 +710,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-4@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270126T160000Z
 DTEND:20270126T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -691,7 +734,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-5@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270203T160000Z
 DTEND:20270203T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -714,7 +757,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-kamennyi-gost-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270205T160000Z
 DTEND:20270205T180000Z
 SUMMARY:Опыты драматических изучений. Каме
@@ -737,7 +780,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-6@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270210T160000Z
 DTEND:20270210T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -761,7 +804,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-7@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270211T160000Z
 DTEND:20270211T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -785,7 +828,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-8@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270222T160000Z
 DTEND:20270222T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -809,7 +852,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-9@afisha-a
  rt
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270305T160000Z
 DTEND:20270305T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -832,7 +875,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-kamennyi-gost-saint-peters-2@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270306T160000Z
 DTEND:20270306T180000Z
 SUMMARY:Опыты драматических изучений. Каме
@@ -855,7 +898,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:opyty-dramaticeskih-izucenii-mocart-i-sal-eri-saint-peters-10@afisha-
  art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270306T160000Z
 DTEND:20270306T180000Z
 SUMMARY:Опыты драматических изучений. Моца
@@ -878,7 +921,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:prizraki-proslogo-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270109T140000Z
 DTEND:20270109T160000Z
 SUMMARY:Призраки прошлого
@@ -896,7 +939,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:retrofuturizm-i-vintajnyi-dizai-n-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270116T140000Z
 DTEND:20270116T160000Z
 SUMMARY:Ретрофутуризм и винтажный дизайн
@@ -913,8 +956,29 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:svetlana-kozlova-v-tvoih-rukah-saint-peters@afisha-art
+DTSTAMP:20261231T173157Z
+DTSTART:20270120T070000Z
+DTEND:20270120T090000Z
+SUMMARY:Открытие: Светлана Козлова. В твоих 
+ руках
+LOCATION:Центр книги и графики\, Литейный пр
+ осп.\, 55\, Санкт-Петербург
+DESCRIPTION:Графика\, Инсталляция\, Объект\, Со
+ временное искусство.\n\nhttps://www.afisha.ru/exhibitio
+ n/svetlana-kozlova-v-tvoih-rukah-1018218/
+URL:https://doublebasskakov.github.io/radar/#e=svetlana-kozlova-v-tvoih-r
+ ukah-saint-peters
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Открытие: Светлана Козлова. В тво
+ их руках
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:improv-sessions-vol-50-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270104T173000Z
 DTEND:20270104T193000Z
 SUMMARY:IMPROV SESSIONS Vol.50
@@ -935,7 +999,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:improv-sessions-vol-51-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270109T173000Z
 DTEND:20270109T193000Z
 SUMMARY:Improv Sessions Vol.51
@@ -956,7 +1020,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:art-mediacia-po-vystavke-andrea-barteneva-pesni-ekle-ra-saint-peters@
  afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART:20270109T130000Z
 DTEND:20270109T150000Z
 SUMMARY:Арт-медиация по выставке Андрея Бар
@@ -976,7 +1040,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spb-manezh-stsena-deystviya@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: «Сцена действия»
@@ -998,7 +1062,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:spb-anna-nova-gart-ozimandiya@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Последний день: Александра Гарт. «О
@@ -1020,7 +1084,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:exhibition-hold-your-breath-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Последний день: Выставка «Задержит
@@ -1043,7 +1107,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:inexpressible-notes-on-loneliness-exhibition-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Выставка «Невырази
@@ -1065,30 +1129,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:golova-noga-vystavka-sovremennogo-iskusstva-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-SUMMARY:Открытие: Голова-нога. Выставка сов
- ременного искусства
-LOCATION:Центр книги и графики\, Литейный пр
- осп.\, 55\, Санкт-Петербург
-DESCRIPTION:Живопись\, Графика\, Скульптура\, И
- нсталляция\, Объект\, Современное искусс
- тво.\n\nhttps://www.afisha.ru/exhibition/golova-noga-vystavka-sovremen
- nogo-iskusstva-1017354/
-URL:https://doublebasskakov.github.io/radar/#e=golova-noga-vystavka-sovre
- mennogo-iskusstva-saint-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Открытие: Голова-нога. Выставка с
- овременного искусства
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:erarta-robino@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Последний день: Массимилиано Робин
@@ -1109,7 +1151,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:futurione-emotions-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Futurione Emotions
@@ -1127,29 +1169,8 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:zina-nikolaeva-kantatnyi-zoopark-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270109
-SUMMARY:Зина Николаева. Кантатный зоопарк
-LOCATION:Концертный зал в здании Екатеринин
- ского собрания\, наб. канала Грибоедова\,
-  88–90\, Санкт-Петербург
-DESCRIPTION:Инсталляция\, Современное искусс
- тво.\n\nhttps://www.afisha.ru/exhibition/zina-nikolaeva-kantatniy-zoop
- ark-1017744/
-URL:https://doublebasskakov.github.io/radar/#e=zina-nikolaeva-kantatnyi-z
- oopark-saint-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Зина Николаева. Кантатный зоопар
- к
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:supergeroi-moego-antidetstva-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Последний день: Супергерои моего ан
@@ -1168,7 +1189,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ne-smotret-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Последний день: Не смотреть
@@ -1187,7 +1208,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:arkadii-ognev-metafiziceskie-kuby-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
+DTSTAMP:20261231T173157Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270119
 SUMMARY:Аркадий Огнев. Метафизические кубы
@@ -1202,27 +1223,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Аркадий Огнев. Метафизические ку
  бы
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:svetlana-kozlova-v-tvoih-rukah-saint-peters@afisha-art
-DTSTAMP:20261231T125100Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:Открытие: Светлана Козлова. В твоих 
- руках
-LOCATION:Центр книги и графики\, Литейный пр
- осп.\, 55\, Санкт-Петербург
-DESCRIPTION:Графика\, Инсталляция\, Объект\, Со
- временное искусство.\n\nhttps://www.afisha.ru/exhibitio
- n/svetlana-kozlova-v-tvoih-rukah-1018218/
-URL:https://doublebasskakov.github.io/radar/#e=svetlana-kozlova-v-tvoih-r
- ukah-saint-peters
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Открытие: Светлана Козлова. В тво
- их руках
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
