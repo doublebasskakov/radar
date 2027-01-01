@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:akov-protazanov-pikovaa-dama-1916-moscow@afisha-art
-DTSTAMP:20270101T024418Z
+DTSTAMP:20270101T113108Z
 DTSTART:20270115T160000Z
 DTEND:20270115T180000Z
 SUMMARY:Яков Протазанов. «Пиковая дама» (1916)
@@ -22,6 +22,23 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Яков Протазанов. «Пиковая дама» (1
  916)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bezzvucnyi-avangard-moscow@afisha-art
+DTSTAMP:20270101T113108Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Беззвучный авангард
+LOCATION:Purba Place\, Москва
+DESCRIPTION:Короткометражные фильмы Кати Кос
+ овой\nКатя Косова\, Роман Балабанов\nhttps://
+ t.me/novembercinema/1360
+URL:https://doublebasskakov.github.io/radar/#e=bezzvucnyi-avangard-moscow
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Беззвучный авангард
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

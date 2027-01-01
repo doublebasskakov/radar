@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Afisha Art//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Радар — Мир / World · country-velikobritania
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:podarite-ne-ves-a-vecer-gala-zve-zd-baleta-v-london-coliseum-london@a
+ fisha-art
+DTSTAMP:20270101T113108Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Подарите не вещь\, а вечер: гала звёз
+ д балета в London Coliseum
+LOCATION:London Coliseum\, Лондон\, Великобритания
+DESCRIPTION:Подарок\, который точно не будет п
+ ылиться на полке и надолго останется в п
+ амяти\, — это вечер в театре.\nКоролевски
+ й балет\, Парижская опера\, Ла Скала\, Бер
+ линский\, Венский и Баварский государст
+ венные балеты\, Нидерландский националь
+ ный балет\, American Ballet Theatre и Les Ballets de Monte-Carlo
+ \nhttps://t.me/afishalondon/11500
+URL:https://doublebasskakov.github.io/radar/#e=podarite-ne-ves-a-vecer-ga
+ la-zve-zd-baleta-v-london-coliseum-london
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Подарите не вещь\, а вечер: гала зв
+ ёзд балета в London Coliseum
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
