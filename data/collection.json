@@ -3,7 +3,7 @@
  "new": 0,
  "direct": 0,
  "structured": 0,
- "pending": 822,
+ "pending": 820,
  "local_api": {
   "checked": "2027-01-01T21:50:20.667113+00:00",
   "model": "Xenova/multilingual-e5-small",
@@ -5270,6 +5270,31 @@
    "structured": 0,
    "local": 4,
    "failures": 0
+  }
+ },
+ "second_pass": {
+  "checked": "2027-01-01T22:32:18.791948+00:00",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "snapshot": "15df2f6970eb5fcb6dbdd97459c7b8314656a7f9c7c84c5639de7c6a5edc7a2b",
+  "content": "b04c97e61b0097600d0139fc041281be63d905ebbd863d5ad4ce47b07978ed5e",
+  "received": 822,
+  "analyzed": 822,
+  "fresh": 36,
+  "reused": 786,
+  "pending": 820,
+  "added": 0,
+  "decisions": {
+   "insufficient_evidence": 820,
+   "no_event": 2
+  },
+  "pending_reasons": {
+   "no_art_signal": 282,
+   "no_confirmed_start": 468,
+   "unverified_fields": 37,
+   "no_confirmed_time": 14,
+   "no_event_signal": 7,
+   "change_or_open_call": 12
   }
  }
 }
