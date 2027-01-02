@@ -5506,5 +5506,29 @@
    "local": 4,
    "failures": 0
   }
+ },
+ "second_pass": {
+  "checked": "2027-01-02T11:52:02.937880+00:00",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "snapshot": "9c54f9f868c02feda8b89eb80877bac392ee40dfcb70eb062cdce97e9f17b936",
+  "content": "1dd14f131ce085c42d199b4b6f38265fc5ae06aa80b8d9c085648a98e87193f2",
+  "received": 855,
+  "analyzed": 855,
+  "fresh": 38,
+  "reused": 817,
+  "pending": 855,
+  "added": 0,
+  "decisions": {
+   "insufficient_evidence": 855
+  },
+  "pending_reasons": {
+   "no_art_signal": 302,
+   "no_confirmed_start": 480,
+   "no_event_signal": 8,
+   "unverified_fields": 39,
+   "no_confirmed_time": 14,
+   "change_or_open_call": 12
+  }
  }
 }
